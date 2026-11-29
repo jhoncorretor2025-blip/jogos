@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111827"><title>STOP! · Adedonha · Jogos do Jhon v1.1</title>
+<meta name="theme-color" content="#111827"><title>STOP! · Adedonha · Jogos do Jhon v1.2</title>
 <style>
 :root{--bg:#101827;--panel:#182438;--panel2:#1f304a;--line:#33465f;--txt:#f1f5f9;--muted:#a9b7c9;--a:#facc15;--b:#22d3ee;--green:#34d399;--red:#fb7185}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(850px 500px at 15% -10%,#164e63 0,transparent 63%),radial-gradient(850px 460px at 95% 0,#312e81 0,transparent 58%),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:15px 12px 36px}.wrap{width:min(100%,1000px);margin:auto}button,input,select{font:inherit}button{cursor:pointer}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.back{color:var(--muted);text-decoration:none;font-size:13px}.version{color:#bae6fd;background:#082f49;border:1px solid #155e75;border-radius:99px;padding:5px 10px;font-size:11px;font-weight:800}
@@ -20,7 +20,7 @@ input:focus-visible, select:focus-visible{
 }
 .start-banner{display:flex;flex-direction:column;align-items:center;gap:6px;margin:10px auto 14px;padding:14px;border:1px solid #3b82f6;border-radius:16px;background:linear-gradient(135deg,#10264a,#151a3a);text-align:center}.start-banner p{margin:0;color:#bfd4ec;font-size:12px;line-height:1.5}.start-now{width:min(100%,430px);min-height:58px;font-size:18px;font-weight:1000;letter-spacing:.5px;box-shadow:0 8px 22px #0006}@media(max-width:560px){.start-banner{padding:10px}.start-now{min-height:64px;font-size:18px;position:relative;z-index:2}}</style></head><body>
 <main class="wrap">
-<div class="top"><a class="back" href="../index.html">← Voltar ao Arcade</a><span class="version">STOP! · v1.1</span></div>
+<div class="top"><a class="back" href="../index.html">← Voltar ao Arcade</a><span class="version">STOP! · v1.2</span></div>
 <header class="hero"><div class="logo">S<span>T</span>OP!</div><p class="tagline">Adedonha: pense rápido e complete as categorias antes do STOP! 🧠</p></header>
 <section id="homeScreen">
 <div class="start-banner"><button class="btn gold start-now" id="startNow">▶ COMEÇAR A JOGAR</button><p>Partida rápida: solo, categorias clássicas, 60 segundos. Tu também pode ajustar as opções abaixo antes de jogar.</p></div>
@@ -73,13 +73,13 @@ input:focus-visible, select:focus-visible{
 </section>
 <div id="passOverlay" class="passOverlay hidden"><div class="passCard"><div class="passEmoji" id="passEmoji">📱</div><h2 id="passTitle">Passe o celular</h2><p id="passText">Agora é a vez do próximo jogador.</p><button class="btn primary" id="readyButton">Estou pronto!</button></div></div>
 <div id="modal" class="modal hidden"><div class="modalCard"><div class="modalHead"><h2 id="modalTitle">Informações</h2><button class="close" id="closeModal">✕</button></div><div id="modalBody"></div></div></div>
-<div class="footer">Jogos do Jhon · STOP! v1.0 · Dados locais neste dispositivo</div>
+<div class="footer">Jogos do Jhon · STOP! v1.2 · Dados locais neste dispositivo</div>
 </main>
 <script>
 (()=>{'use strict';
 
 // Web Audio API - Som Retrô
-let audioCtx=null;function ensureAudio(){if(!audioCtx){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}}function tone(f,d,t='square',v=.05){if(!soundOn||!audioCtx)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+d);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+d)}function sfxMove(){tone(220,.04,'square',.03)}function sfxClick(){tone(440,.08,'triangle',.05)}
+let audioCtx=null,soundOn=true;function ensureAudio(){if(!audioCtx){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}}function tone(f,d,t='square',v=.05){if(!soundOn||!audioCtx)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+d);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+d)}function sfxMove(){tone(220,.04,'square',.03)}function sfxClick(){tone(440,.08,'triangle',.05)}
 
 const $=id=>document.getElementById(id),DATA_KEY='jhonStopDataV1',CFG_KEY='jhonStopConfigV1';
 const BASE=[
@@ -122,16 +122,18 @@ function showScreen(id){['homeScreen','gameScreen','resultScreen','finalScreen']
 function sound(type='tap'){let prefs={};try{prefs=JSON.parse(localStorage.getItem('jhonArcadeSettingsV1')||'{}')}catch(e){}if(prefs.sound===false||config.sound===false)return;if(window.ArcadeCommon&&!window.ArcadeCommon.soundAllowed())return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ctx=new AC(),o=ctx.createOscillator(),g=ctx.createGain(),vol=(window.ArcadeCommon?.volume?.()??.35);o.type='sine';o.frequency.value=type==='stop'?170:type==='good'?720:470;g.gain.value=.045*vol;o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+(type==='stop'?.24:.09));o.onended=()=>ctx.close()}catch(e){}}
 function randomLetter(){let letters=config.hard?'ABCDEFGHIJKLMNOPQRSTUVWXYZ':'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.replace(/[KWYXZQ]/g,'');if(match&&match.usedLetters.length<letters.length)letters=letters.split('').filter(x=>!match.usedLetters.includes(x)).join('');if(!letters)letters=config.hard?'ABCDEFGHIJKLMNOPQRSTUVWXYZ':'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.replace(/[KWYXZQ]/g,'');const letter=letters[Math.floor(Math.random()*letters.length)];if(match)match.usedLetters.push(letter);return letter}
 function startMatch(quick=false){
+ if(timerId){clearInterval(timerId);timerId=null}
+ $('homeMessage').textContent='Preparando sua partida…';
  if(quick){config.mode='solo';config.preset='classic';config.time=60;config.rounds=5;config.hard=false;chosen=PRESETS.classic.slice();$('preset').value='classic';$('timeLimit').value='60';$('roundCount').value='5';$('hardLetters').checked=false;document.querySelector('[data-mode="solo"]').classList.add('active');document.querySelector('[data-mode="family"]').classList.remove('active');$('playersInput').value='Jhon';$('playersField').classList.add('hidden')}
  else{
   config.mode=document.querySelector('[data-mode].active')?.dataset.mode||'solo';config.preset=$('preset').value;config.time=Number($('timeLimit').value);config.rounds=Number($('roundCount').value);config.hard=$('hardLetters').checked;
  }
- if(chosen.length<4||chosen.length>12){$('homeMessage').textContent='Escolha entre 4 e 12 categorias para começar.';return}
+ if(!Array.isArray(chosen)||chosen.length<4||chosen.length>12){$('homeMessage').textContent='Escolha entre 4 e 12 categorias para começar.';return}
  let names=config.mode==='family'?$('playersInput').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,6):[$('playersInput').value.split(',')[0].trim()||'Jhon'];
  if(config.mode==='family'&&names.length<2){$('homeMessage').textContent='Informe pelo menos dois jogadores separados por vírgula.';return}
  if(names.length>6)names=names.slice(0,6);
  config.categories=chosen.slice();save();
- match={mode:config.mode,players:names.map((name,i)=>({name,score:0,rounds:0,answers:[],id:i})),round:1,roundsTotal:config.rounds,letter:'',usedLetters:[],responses:[],turnIndex:0,turnsDone:0,roundScores:[]};
+ match={mode:config.mode,players:names.map((name,i)=>({name,score:0,rounds:0,answers:[],id:i})),categories:activeCategories(),round:1,roundsTotal:Math.max(1,Math.min(10,Number(config.rounds)||5)),letter:'',usedLetters:[],responses:[],turnIndex:0,turnsDone:0,roundScores:[]};
  currentTurn=0;beginRound();
 }
 function beginRound(){if(!match)return;match.letter=randomLetter();match.responses=[];match.turnIndex=0;showPassOrBegin()}
@@ -162,7 +164,7 @@ function submitTurn(timeout=false){
 function scoreRound(){
  const normalizedByCategory=match.categories.map((cat,i)=>match.responses.filter(res=>!res.invalid.includes(i)&&norm(res.answers[i]).startsWith(match.letter)).map(res=>norm(res.answers[i])).filter(Boolean));
  match.roundScores=match.responses.map(res=>({playerId:res.playerId,score:0,details:[]}));
- match.responses.forEach((res,ri)=>{let total=0;res.answers.forEach((answer,ci)=>{const clean=norm(answer),starts=clean.startsWith(match.letter),manualInvalid=res.invalid.includes(ci);let points=0,reason='Em branco';if(clean){if(!starts)reason='Letra incorreta';else if(manualInvalid)reason='Marcada como inválida';else{const count=normalizedByCategory[ci].filter(x=>x===clean).length;points=count>1?5:10;reason=count>1?'Repetida':'Válida'}}total+=points;match.roundScores[ri].details.push({answer,points,reason,valid:points>0})});match.roundScores[ri].score=total;match.players[res.playerId].score+=total;match.players[res.playerId].rounds++});
+ match.responses.forEach((res,ri)=>{let total=0;res.answers.forEach((answer,ci)=>{const clean=norm(answer),starts=clean.startsWith(match.letter),manualInvalid=res.invalid.includes(ci);let points=0,reason='Em branco';if(clean){if(!starts)reason='Letra incorreta';else if(manualInvalid)reason='Marcada como inválida';else{const count=normalizedByCategory[ci].filter(x=>x===clean).length;points=count>1?5:10;reason=count>1?'Repetida':'Válida'}}total+=points;match.roundScores[ri].details.push({answer,points,reason,valid:points>0})});match.roundScores[ri].score=total;match.players[res.playerId].score+=total});
 }
 function showResults(){
  showScreen('resultScreen');$('resultRound').textContent='Rodada '+match.round+' · Letra '+match.letter;$('resultLetter').textContent='Letra '+match.letter;renderRoundResults();
@@ -192,7 +194,7 @@ function showSettings(){modal('⚙️ Configurações','<label class="category">
  $('clearData').onclick=()=>{if(confirm('Tem certeza que deseja apagar estatísticas e histórico do STOP neste dispositivo?')){data={games:0,wins:0,best:0,totalPoints:0,history:[],custom:[],players:{}};save();renderHomeStats();closeModal()}};
 }
 function showHow(){modal('📖 Como jogar STOP','<ol style="color:#dbeafe;line-height:1.8;font-size:13px"><li>Escolha as categorias e o tempo.</li><li>O jogo sorteia uma letra.</li><li>Preencha cada categoria com uma palavra que começa com essa letra.</li><li>Quando terminar, pressione <b>STOP!</b> ou espere o cronômetro.</li><li>No modo família, passe o celular para cada jogador responder.</li><li>Confira as respostas e some os pontos.</li></ol><div class="status"><b>Pontuação:</b> resposta válida e única = 10 pontos; resposta repetida = 5; resposta em branco ou com letra errada = 0. A categoria é revisada pelos jogadores.</div>')}
-function startNext(){if(match.round<match.roundsTotal)nextRound();else finishMatch()}
+function startNext(){if(!match)return;if(match.round<match.roundsTotal)nextRound();else finishMatch()}
 function init(){
  $('playersField').classList.toggle('hidden',config.mode!=='family');document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('active',x.dataset.mode===config.mode));renderPresetChips();renderHomeStats();
  const presetName=PRESETS[config.preset]?config.preset:'classic';chosen=Array.isArray(config.categories)&&config.categories.length?config.categories.filter(x=>BASE.some(b=>b[0]===x)||customCats.includes(x)):PRESETS[presetName].slice();if(chosen.length<4)chosen=PRESETS[presetName].slice();$('preset').value=PRESETS[config.preset]?config.preset:'custom';renderCategoryGrid();if(config.mode==='family')$('playersInput').value='Pai, Irmã, Jhon';else $('playersInput').value='Jhon';
@@ -202,7 +204,8 @@ function init(){
  $('roundCount').addEventListener('change',e=>config.rounds=Number(e.target.value));
  $('hardLetters').addEventListener('change',e=>config.hard=e.target.checked);
  $('addCategory').onclick=()=>{const v=$('newCategory').value.trim();if(!v)return;if(BASE.some(x=>x[0].toLowerCase()===v.toLowerCase())||customCats.some(x=>x.toLowerCase()===v.toLowerCase())){$('homeMessage').textContent='Essa categoria já existe.';return}customCats.push(v);data.custom=customCats;chosen.push(v);$('newCategory').value='';save();renderCategoryGrid();$('preset').value='custom';config.preset='custom'};
- $('startNow').onclick=()=>startMatch(true);$('quickStart').onclick=()=>startMatch(true);$('startGame').onclick=()=>startMatch(false);
+ function safeStart(quick){try{startMatch(quick)}catch(err){console.error('Erro ao iniciar STOP:',err);if(timerId){clearInterval(timerId);timerId=null}match=null;showScreen('homeScreen');$('passOverlay').classList.add('hidden');$('homeMessage').textContent='Ocorreu um erro ao iniciar a partida. Atualize a página e tente novamente. Detalhe: '+(err&&err.message?err.message:'erro inesperado')}}
+ $('startNow').addEventListener('click',()=>safeStart(true));$('quickStart').addEventListener('click',()=>safeStart(true));$('startGame').addEventListener('click',()=>safeStart(false));
  $('readyButton').onclick=startTurn;$('stopButton').onclick=()=>submitTurn(false);$('nextRound').onclick=startNext;$('finishMatch').onclick=finishMatch;
  $('backHome').onclick=()=>{if(confirm('Sair da partida? O progresso desta partida será perdido.')){if(timerId)clearInterval(timerId);$('passOverlay').classList.add('hidden');showScreen('homeScreen')}};
  $('playAgain').onclick=()=>{showScreen('homeScreen');startMatch(false)};$('finalHome').onclick=()=>showScreen('homeScreen');
