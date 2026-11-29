@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080d1c"><title>Mastermind · Jogos do Jhon v1.0</title>
+<meta name="theme-color" content="#080d1c"><title>Mastermind · Jogos do Jhon v1.1</title>
 <style>
 :root{color-scheme:dark;--bg:#080d1c;--panel:#121d32;--line:#263954;--muted:#9aacc5;--cyan:#67e8f9;--gold:#fbbf24}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#18345a 0,transparent 55%),var(--bg);color:#eef5ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;padding:18px 12px calc(22px + env(safe-area-inset-bottom))}
@@ -16,22 +16,69 @@ main{width:min(100%,560px);margin:auto}header{text-align:center;margin:4px 0 16p
 .overlay{position:fixed;inset:0;background:#020617d9;display:grid;place-items:center;padding:18px;z-index:5}.modal{width:min(100%,390px);background:#14233a;border:1px solid #3a5274;border-radius:20px;padding:22px;text-align:center;box-shadow:0 25px 80px #0009}.modal h2{margin:0 0 8px}.modal p{color:#b8c7dc;line-height:1.5;font-size:14px}.hidden{display:none!important}
 footer{text-align:center;color:#64748b;font-size:11px;margin:16px 0 0}
 @media(max-width:360px){body{padding-inline:8px}.panel{padding:11px}.guess{grid-template-columns:1fr 56px;padding:7px}.holes{gap:5px}.palette{gap:6px}.btn,select{padding:10px 9px;font-size:12px}}
+
+/* Ajustes mobile Mastermind v1.1 */
+html{min-height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right));padding-bottom:max(16px,env(safe-area-inset-bottom))}
+button,select{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.panel{min-width:0}
+.guess{min-width:0}
+@media(max-width:600px){
+ body{padding-top:8px;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+ main{width:100%;max-width:480px}
+ header{margin:2px 0 10px}
+ h1{font-size:clamp(25px,7vw,32px)}
+ .panel{padding:10px;border-radius:15px;margin:8px 0}
+ .top{gap:6px}
+ .stat{padding:7px}
+ .stat b{font-size:18px}
+ .controls{gap:7px}
+ .controls label{width:100%;text-align:center}
+ .controls select{flex:1;min-width:0}
+ .btn,select{min-height:42px;padding:9px 10px;font-size:12px}
+ .board{gap:5px}
+ .guess{grid-template-columns:minmax(0,1fr) 44px;gap:5px;padding:5px 7px;border-radius:10px}
+ .holes{gap:4px}
+ .hole{width:min(100%,34px);max-width:34px;border-width:2px}
+ .feedback{gap:3px}
+ .pin{width:8px;height:8px}
+ .palette{gap:5px;margin:9px 0}
+ .peg{width:min(100%,43px);max-width:43px;border-width:2px}
+ .legend{gap:7px 12px;font-size:10px}
+ .message{font-size:12px;line-height:1.35;min-height:32px;margin:7px 0}
+ .actions{gap:7px}
+ .actions .btn{min-height:46px;padding:8px 5px;white-space:normal}
+ .panel strong{font-size:14px}
+ .panel p{line-height:1.4}
+}
+@media(max-width:380px){
+ body{padding-inline:6px}
+ .panel{padding:8px}
+ .guess{grid-template-columns:minmax(0,1fr) 40px;padding:4px 6px}
+ .hole{max-width:30px}
+ .holes{gap:3px}
+ .pin{width:7px;height:7px}
+ .peg{max-width:38px}
+ .palette{gap:4px}
+ .legend{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head>
 <body><main>
-<header><div>🧠 🔐</div><h1>Mastermind</h1><p>Descubra o código secreto usando lógica e dedução.</p><span style="color:#7dd3fc;font-size:11px">JOGOS DO JHON · v1.0</span></header>
+<header><div>🧠 🔐</div><h1>Mastermind</h1><p>Descubra o código secreto usando lógica e dedução.</p><span style="color:#7dd3fc;font-size:11px">JOGOS DO JHON · v1.1</span></header>
 <section class="panel top"><div class="stat"><small>Tentativa</small><b id="attempt">1 / 10</b></div><div class="stat"><small>Recorde</small><b id="best">—</b></div></section>
 <section class="panel">
 <div class="controls"><label for="difficulty" style="font-size:12px;color:#a9bad0">Dificuldade</label><select id="difficulty"><option value="easy">Fácil · 4 cores, sem repetição</option><option value="normal" selected>Normal · 6 cores, pode repetir</option><option value="hard">Difícil · 8 cores, pode repetir</option></select><button class="btn" id="new">Nova partida</button></div>
 </section>
 <section class="panel"><div class="board" id="board" aria-label="Tentativas"></div></section>
 <section class="panel">
-<strong style="font-size:14px">Monte sua combinação</strong><p style="margin:5px 0;color:#9aacc5;font-size:12px">Toque em uma cor e depois em uma posição vazia. São 4 posições.</p>
+<strong style="font-size:14px">Monte sua combinação</strong><p style="margin:5px 0;color:#9aacc5;font-size:12px">Primeiro toque em uma posição vazia; depois escolha uma cor. Repita até preencher as 4 posições.</p>
 <div class="palette" id="palette"></div>
 <div class="legend"><span><i style="background:white"></i> Cor e posição certas</span><span><i style="background:#fbbf24"></i> Cor certa, posição errada</span></div>
 <div class="message" id="message" aria-live="polite">Escolha uma cor para começar.</div>
 <div class="actions"><button class="btn" id="clear">Limpar linha</button><button class="btn primary" id="check" disabled>Conferir tentativa</button></div>
 </section>
-<footer>Jogos do Jhon · Mastermind v1.0 · Recordes salvos neste dispositivo</footer>
+<footer>Jogos do Jhon · Mastermind v1.1 · Recordes salvos neste dispositivo</footer>
 </main>
 <div class="overlay hidden" id="result"><div class="modal"><h2 id="resultTitle">Muito bem!</h2><p id="resultText"></p><div id="secret" class="holes" style="max-width:210px;margin:14px auto"></div><button class="btn primary" id="again">Jogar novamente</button></div></div>
 <script>
@@ -47,9 +94,9 @@ function newGame(){over=false;attempt=0;rows=[];current=Array(4).fill(null);sele
 $('result').classList.add('hidden');$('message').textContent='Escolha uma cor e preencha as quatro posições.';updateBest();render()}
 function render(){ $('attempt').textContent=Math.min(attempt+1,10)+' / 10';const board=$('board');board.innerHTML='';
 for(let r=9;r>=0;r--){const g=document.createElement('div');g.className='guess';const holes=document.createElement('div');holes.className='holes';
-for(let i=0;i<4;i++){const h=document.createElement('button');h.className='hole';h.type='button';h.setAttribute('aria-label','Posição '+(i+1));const val=rows[r]?.guess[i]??(r===attempt?current[i]:null);if(val!==null&&val!==undefined)h.style.background='radial-gradient(circle at 35% 30%,#ffffff99,'+colors[val]+' 38%,'+colors[val]+' 78%,#111827)';if(r===attempt&&!over){h.classList.toggle('active',i===selected);h.addEventListener('click',()=>{selected=i;render()})}else h.disabled=true;holes.append(h)}
+for(let i=0;i<4;i++){const h=document.createElement('button');h.className='hole';h.type='button';h.setAttribute('aria-label','Posição '+(i+1)+(i===selected&&r===attempt?' selecionada':''));const val=rows[r]?.guess[i]??(r===attempt?current[i]:null);if(val!==null&&val!==undefined)h.style.background='radial-gradient(circle at 35% 30%,#ffffff99,'+colors[val]+' 38%,'+colors[val]+' 78%,#111827)';if(r===attempt&&!over){h.classList.toggle('active',i===selected);if(val===null||val===undefined)h.textContent=String(i+1);h.addEventListener('click',()=>{selected=i;$('message').textContent='Posição '+(i+1)+' selecionada. Agora escolha uma cor abaixo.';render()})}else h.disabled=true;holes.append(h)}
 const fb=document.createElement('div');fb.className='feedback';const result=rows[r]?.feedback||[];for(let i=0;i<4;i++){const p=document.createElement('i');p.className='pin '+(result[i]||'');fb.append(p)}g.append(holes,fb);board.append(g)}
-$('check').disabled=over||current.some(x=>x===null);const palette=$('palette');palette.innerHTML='';for(let i=0;i<cfg().count;i++){const b=document.createElement('button');b.className='peg';b.type='button';b.style.background='radial-gradient(circle at 35% 30%,#ffffffaa,'+colors[i]+' 38%,'+colors[i]+' 78%,#111827)';b.setAttribute('aria-label','Selecionar cor '+(i+1));b.addEventListener('click',()=>{if(over)return;current[selected]=i;selected=(selected+1)%4;render()});palette.append(b)}}
+$('check').disabled=over||current.some(x=>x===null);const palette=$('palette');palette.innerHTML='';for(let i=0;i<cfg().count;i++){const b=document.createElement('button');b.className='peg';b.type='button';b.style.background='radial-gradient(circle at 35% 30%,#ffffffaa,'+colors[i]+' 38%,'+colors[i]+' 78%,#111827)';b.setAttribute('aria-label','Selecionar cor '+(i+1));b.addEventListener('click',()=>{if(over)return;const placed=selected+1;current[selected]=i;selected=(selected+1)%4;$('message').textContent='Cor colocada na posição '+placed+'. '+(current.every(x=>x!==null)?'Combinação completa! Toque em Conferir tentativa.':'Escolha a próxima posição ou continue preenchendo.');render()});palette.append(b)}}
 function score(guess){let exact=0,secretRest=[],guessRest=[];for(let i=0;i<4;i++){if(guess[i]===secret[i])exact++;else{secretRest.push(secret[i]);guessRest.push(guess[i])}}let color=0;for(const n of guessRest){const i=secretRest.indexOf(n);if(i>=0){color++;secretRest.splice(i,1)}}return [...Array(exact).fill('exact'),...Array(color).fill('color')]}
 function finish(win){over=true;const key='mastermind_best_'+$('difficulty').value;if(win&&(!best()||attempt<best())){try{localStorage.setItem(key,String(attempt))}catch(e){}}
 $('resultTitle').textContent=win?'🎉 Código descoberto!':'🔐 Fim das tentativas';$('resultText').textContent=win?'Você encontrou a sequência em '+attempt+' tentativa(s)!':'O código secreto era este. Tente novamente e use as pistas para melhorar.';$('secret').innerHTML='';secret.forEach(n=>{const x=document.createElement('i');x.className='hole';x.style.background=colors[n];$('secret').append(x)});$('result').classList.remove('hidden');updateBest();render()}
