@@ -1,4 +1,4 @@
-const CACHE_NAME="jogos-do-jhon-v4.89";
+const CACHE_NAME="jogos-do-jhon-v4.90";
 const CORE=[
  "./",
  "./index.html",
@@ -23,6 +23,10 @@ const CORE=[
  "./games/casa-dos-gatinhos.html",
  "./games/casa-dos-gatinhos/css/style.css",
  "./games/casa-dos-gatinhos/js/game.js",
+ "./games/casa-dos-gatinhos/js/game.js?v=1.8",
+ "./games/casa-dos-gatinhos/css/style.css?v=1.8",
+ "./games/casa-dos-gatinhos/sounds/audio.js",
+ "./games/casa-dos-gatinhos/sounds/audio.js?v=1.8",
  "./games/memoria-felina.html",
  "./games/labirinto-do-gatinho.html",
  "./games/quebra-cabeca.html",
