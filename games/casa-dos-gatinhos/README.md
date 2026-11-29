@@ -1,17 +1,22 @@
-# Casa dos Gatinhos — estrutura v1.7
+# Casa dos Gatinhos — estrutura v1.8
 
-O jogo mantém a página pública em `games/casa-dos-gatinhos.html`, com arquivos de apresentação e lógica separados.
+A página pública permanece em `games/casa-dos-gatinhos.html`. O HTML é o ponto de entrada; estilos, lógica e áudio ficam separados.
 
 ## Pastas
-- `css/style.css`: estilos, layout responsivo, animações e temas sazonais.
-- `js/game.js`: estado, salvamento local, cuidados, treinamento, minijogos, personalização e eventos.
-- `assets/`: imagens, sons e outros recursos estáticos futuros.
+- `css/style.css`: layout responsivo, aparência, animações e temas sazonais.
+- `js/game.js`: dados dos pets, salvamento, personalidade, crescimento, cuidados, passeios, minijogos e eventos.
+- `sounds/audio.js`: música de fundo e sons de miado gerados localmente com Web Audio.
+- `assets/`: espaço para ilustrações, sprites e outros recursos visuais futuros.
 
-## Como trabalhar
-1. Alterações visuais ficam em `css/style.css`.
-2. Regras e interações ficam em `js/game.js`.
-3. Imagens e sons novos devem ficar em `assets/`.
-4. A página HTML deve continuar leve, servindo como estrutura e ponto de entrada.
-5. Atualize as versões nos links dos arquivos e no catálogo quando publicar mudanças.
+## Cuidados ao desenvolver
+1. Mudanças visuais devem ficar em `css/style.css`.
+2. Mecânicas e regras devem ficar em `js/game.js`.
+3. Áudio deve ser tratado em `sounds/audio.js`.
+4. Imagens e sprites adicionais devem ficar em `assets/`.
+5. A página HTML deve continuar leve, apenas ligando os arquivos.
+6. Atualize os parâmetros de versão nos links, no catálogo e no cache offline ao publicar.
 
-O formato físico do gato é salvo por pet em `bodyType`: `magro`, `normal` ou `gordinho`. Salvamentos antigos recebem `normal` automaticamente.
+## Dados e compatibilidade
+O tipo físico é salvo por gato em `bodyType`: `magro`, `normal` ou `gordinho`. Salvamentos antigos recebem `normal` automaticamente. Os acessórios também ficam vinculados individualmente a cada gato. Os dados antigos de acessório global são migrados para o pet selecionado.
+
+A pasta de sons não depende de arquivos de áudio externos. A melodia e os miados são sintetizados no navegador; a música começa desligada e só toca após ação explícita do jogador.
