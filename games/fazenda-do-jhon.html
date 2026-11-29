@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#183b2a"><title>Fazenda do Jhon · Jogos do Jhon v1.8</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#183b2a"><title>Fazenda do Jhon · Jogos do Jhon v1.9</title>
 <style>
 :root{color-scheme:dark;--bg:#10251c;--panel:#1c382a;--line:#41644b;--text:#f3f8ed;--muted:#b4c8b2;--gold:#facc15;--green:#86efac}*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:16px 12px calc(24px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% -15%,#527a42,transparent 58%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{max-width:850px;margin:auto}header{text-align:center;margin:4px 0 15px}h1{font-size:clamp(30px,7vw,42px);margin:0}.sub{color:var(--muted);margin:5px}.version{font-size:11px;color:#bbf7d0}.panel{background:linear-gradient(145deg,#294b35,#1a3327);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 15px 35px #0005}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:13px}.stat{background:#12291e;border:1px solid #41644b;border-radius:12px;padding:8px 4px;text-align:center}.stat b{display:block;font-size:clamp(18px,4vw,24px);font-variant-numeric:tabular-nums}.stat small{font-size:11px;color:var(--muted)}.section-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:13px 2px 8px;font-weight:800}.farm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.plot{position:relative;min-height:112px;border:2px solid #795334;border-radius:15px;background:linear-gradient(145deg,#80542f,#59371f);box-shadow:inset 0 5px 12px #29170f99,0 4px 0 #392719;color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;touch-action:manipulation;padding:8px 4px}.plot:active{transform:scale(.98)}.plot .crop{font-size:clamp(30px,7vw,44px);line-height:1.1;filter:drop-shadow(0 3px 2px #0005)}.plot small{font-size:11px;color:#f4e5ce;text-align:center}.plot.ready{border-color:#facc15;box-shadow:0 0 15px #facc1555,inset 0 5px 12px #29170f99,0 4px 0 #392719}.plot.locked{filter:grayscale(.8);opacity:.55;cursor:not-allowed}.progress{width:75%;height:5px;border-radius:8px;background:#2a1b12;overflow:hidden}.progress i{display:block;height:100%;background:#86efac}.shop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.seed{border:1px solid #53734e;border-radius:13px;background:#173223;color:white;padding:10px 6px;text-align:center;cursor:pointer;touch-action:manipulation}.seed.selected{outline:3px solid #facc15;background:#294b32}.seed:disabled{opacity:.4;cursor:not-allowed}.seed b{display:block;font-size:14px}.seed small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:13px}.btn{border:1px solid #63805f;border-radius:11px;padding:10px 14px;background:#294b35;color:white;font-weight:750;cursor:pointer;touch-action:manipulation}.primary{background:linear-gradient(100deg,#15803d,#0f766e);border:0}.message{text-align:center;min-height:27px;margin:10px 0 2px;color:#d9f99d;font-weight:700}.animal-area{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.animal-card{background:linear-gradient(145deg,#fff,#edf7e5);border:1px solid #c9dfb9;border-radius:15px;padding:10px;text-align:center;color:#315a37;box-shadow:0 3px 8px #345a2915}.animal-card .animal-emoji{font-size:38px}.animal-card b{display:block}.animal-card small{display:block;color:#71856d;margin:3px 0}.animal-card button{margin-top:6px;border:1px solid #a9c69b;border-radius:9px;padding:7px 9px;background:#e8f3df;color:#315b38;font-weight:800}.animal-shop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:9px}.animal-buy{border:1px solid #c9dfb9;border-radius:12px;background:#f4faed;color:#315a37;padding:9px 5px;font-weight:800}.animal-buy small{display:block;color:#71856d;font-weight:600}.hint{text-align:center;color:var(--muted);font-size:12px;line-height:1.5;margin:10px 0 0}.log{background:#12291e;border:1px solid #41644b;border-radius:12px;padding:10px;margin-top:12px;min-height:44px;color:#cfe5c9;font-size:12px}.log b{color:#fef08a}.overlay{position:fixed;inset:0;background:#030712c9;display:grid;place-items:center;padding:18px;z-index:5}.dialog{width:min(100%,390px);background:#1c382a;border:1px solid #63805f;border-radius:18px;padding:22px;text-align:center}.dialog p{color:var(--muted)}.hidden{display:none!important}@media(max-width:470px){.panel{padding:10px}.stats{gap:5px}.plot{min-height:98px;border-radius:12px}.shop{gap:5px}.seed{padding:9px 3px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
@@ -45,7 +45,7 @@ header{color:#17452e;text-shadow:0 1px #fff9}.sub{color:#315f3b}.version{color:#
 .world-help{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
 .world-help span{background:#edf6e4;border:1px solid #d4e6c8;border-radius:20px;padding:4px 8px;font-size:11px;color:#557052}
 
-/* Animações e gráficos v1.8 */
+/* Animações e gráficos v1.9 */
 .scenery{isolation:isolate;background:linear-gradient(180deg,#62c4f0 0%,#b9e9f7 49%,#b6e68a 50%,#76bd61 100%);box-shadow:inset 0 -12px 22px #3b7e3b22,0 9px 22px #315b3438}
 .scenery:before{content:"";position:absolute;z-index:0;inset:0;background:linear-gradient(110deg,transparent 15%,#ffffff26 48%,transparent 75%);background-size:220% 100%;animation:skyShimmer 12s linear infinite}
 .sun{z-index:1;animation:sunPulse 4s ease-in-out infinite;box-shadow:0 0 0 9px #ffe27a33,0 0 28px #fff2a6}
@@ -89,7 +89,7 @@ header{color:#17452e;text-shadow:0 1px #fff9}.sub{color:#315f3b}.version{color:#
 @media(prefers-reduced-motion:reduce){.bird,.bird-two,.tree,.barn,.windmill,.sun,.cloud,.world-tile.water,.tile-occupant,.tile-player,.animal-emoji,.plot .crop,.plot.ready .crop,.scenery:before{animation:none!important}}
 @media(max-width:480px){.windmill{left:38%;font-size:31px}.bird{top:35px}}
 
-/* Mundo vivo, clima e estações v1.8 */
+/* Mundo vivo, clima e estações v1.9 */
 .season-strip{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:0 0 9px;padding:8px 10px;border-radius:12px;background:linear-gradient(90deg,#e9f6d8,#fff8df);border:1px solid #d3e7bd;color:#416a3e;font-size:12px;font-weight:850}
 .scenery{transition:filter 2s,background 2s}
 .fruit-tree{position:absolute;z-index:3;left:30%;bottom:15px;font-size:34px;filter:drop-shadow(0 3px 2px #0003);animation:treeSway 3.8s ease-in-out infinite}
@@ -111,7 +111,13 @@ header{color:#17452e;text-shadow:0 1px #fff9}.sub{color:#315f3b}.version{color:#
 @keyframes animalStep{to{transform:translateY(-3px) scale(1.04)}}
 @media(max-width:480px){.season-strip{font-size:10px;padding:7px}.fruit-tree{font-size:28px;left:30%}}
 @media(prefers-reduced-motion:reduce){.weather-layer,.fruit-tree,.world-tile.animal-walk{animation:none!important}}
-</style></head><body><main class="wrap"><header><h1>🌾 Fazenda do Jhon</h1><p class="sub">Plante, cuide, colha e transforme sua pequena fazenda em um grande negócio!</p><div class="version">Jogos do Jhon · v1.8</div></header><div class="scenery" id="scenery" aria-label="Paisagem dinâmica da fazenda"><span class="sun"></span><span class="bird bird-one">🕊️</span><span class="bird bird-two">🐦</span><span class="cloud c1">☁️</span><span class="cloud c2">☁️</span><span class="hill h1"></span><span class="hill h2"></span><span class="tree">🌳</span><span class="fruit-tree">🍎</span><span class="windmill">🌬️</span><span class="weather-layer"></span><span class="barn">🏡</span><span class="fence"></span></div>
+
+/* Informações úteis dos animais e pets v1.9 */
+.animal-purpose{display:block!important;margin:7px 0!important;padding:7px;border-radius:9px;background:#f0f7e9;color:#456a40!important;font-size:11px!important;line-height:1.4;text-align:left}
+.animal-buy{display:flex;flex-direction:column;gap:4px;align-items:center;line-height:1.35}
+.animal-buy small{font-size:10px;line-height:1.35;text-align:center}
+.feature-card small{line-height:1.45}
+</style></head><body><main class="wrap"><header><h1>🌾 Fazenda do Jhon</h1><p class="sub">Plante, cuide, colha e transforme sua pequena fazenda em um grande negócio!</p><div class="version">Jogos do Jhon · v1.9</div></header><div class="scenery" id="scenery" aria-label="Paisagem dinâmica da fazenda"><span class="sun"></span><span class="bird bird-one">🕊️</span><span class="bird bird-two">🐦</span><span class="cloud c1">☁️</span><span class="cloud c2">☁️</span><span class="hill h1"></span><span class="hill h2"></span><span class="tree">🌳</span><span class="fruit-tree">🍎</span><span class="windmill">🌬️</span><span class="weather-layer"></span><span class="barn">🏡</span><span class="fence"></span></div>
 <section class="panel world-panel">
  <div class="season-strip"><span id="seasonLabel">🌱 Primavera</span><span id="weatherLabel">☀️ Tempo bom</span><span id="clockLabel">🕒 12:00</span></div>
  <div class="section-title"><span>🗺️ Explore sua fazenda</span><small id="worldStatus">Você está no campo</small></div>
@@ -147,10 +153,10 @@ const crops=[
 {id:'watermelon',name:'Melancia',emoji:'🍉',seed:75,sell:180,time:55000,unlock:10,xp:45}
 ];
 const animals=[
-{id:'chicken',name:'Galinha',emoji:'🐔',price:35,babyEmoji:'🐣',feed:5,product:'Ovo',productEmoji:'🥚',value:12,time:20000,unlock:1},
-{id:'cow',name:'Vaca',emoji:'🐄',price:110,babyEmoji:'🐮',feed:12,product:'Leite',productEmoji:'🥛',value:32,time:35000,unlock:2},
-{id:'sheep',name:'Ovelha',emoji:'🐑',price:85,babyEmoji:'🐑',feed:9,product:'Lã',productEmoji:'🧶',value:25,time:30000,unlock:3},
-{id:'pig',name:'Porco',emoji:'🐷',price:70,babyEmoji:'🐷',feed:8,product:'Adubo',productEmoji:'💩',value:22,time:28000,unlock:4}
+{id:'chicken',name:'Galinha',emoji:'🐔',price:35,babyEmoji:'🐣',feed:5,product:'Ovo',productEmoji:'🥚',purpose:'Produz ovos para vender e ganhar moedas. Alimente a galinha e aguarde 20 segundos.',value:12,time:20000,unlock:1},
+{id:'cow',name:'Vaca',emoji:'🐄',price:110,babyEmoji:'🐮',feed:12,product:'Leite',productEmoji:'🥛',purpose:'Produz leite, que vale mais moedas. Alimente a vaca e aguarde 35 segundos.',value:32,time:35000,unlock:2},
+{id:'sheep',name:'Ovelha',emoji:'🐑',price:85,babyEmoji:'🐑',feed:9,product:'Lã',productEmoji:'🧶',purpose:'Fornece lã para vender. Alimente a ovelha e aguarde 30 segundos.',value:25,time:30000,unlock:3},
+{id:'pig',name:'Porco',emoji:'🐷',price:70,babyEmoji:'🐷',feed:8,product:'Adubo',productEmoji:'💩',purpose:'Produz adubo, um recurso que rende moedas. Alimente o porco e aguarde 28 segundos.',value:22,time:28000,unlock:4}
 ];
 let state={coins:30,level:1,xp:0,harvests:0,animals:[],pets:[],buildings:{house:0,barn:0,coop:0},workers:0,truck:false,deliveries:0,claimedMissions:[],tractor:false,driving:false,player:{x:3,y:3},plots:Array.from({length:9},(_,i)=>({unlock:i<6,crop:null,plantedAt:0})),selected:'wheat',dailyAt:0,animals:[],pets:[],buildings:{house:0,barn:0,coop:0},workers:0,truck:false,deliveries:0,claimedMissions:[],log:'Bem-vindo à sua fazenda!'};
 let ticker=null;
@@ -182,7 +188,7 @@ function renderAnimals(){
   const stage=adult?'Adulto':'Filhote · cresce em '+growLeft+'s';
   const production=done?'✨ '+t.product+' pronto!':a.fedAt?'⏳ Produzindo: '+Math.max(0,Math.ceil((t.time-elapsed)/1000))+'s':'🍀 Precisa de ração';
   const breed=adult&&mate&&breedLeft===0;
-  card.innerHTML='<div class="animal-emoji">'+(adult?t.emoji:(t.babyEmoji||'🐣'))+'</div><b>'+t.name+' #'+(i+1)+'</b><small>'+stage+'</small><small>'+(adult?production:'🍼 Filhote em crescimento')+'</small><div class="animal-buttons"></div>';
+  card.innerHTML='<div class="animal-emoji">'+(adult?t.emoji:(t.babyEmoji||'🐣'))+'</div><b>'+t.name+' #'+(i+1)+'</b><small>'+stage+'</small><small>'+(adult?production:'🍼 Filhote em crescimento')+'</small><small class="animal-purpose">'+t.productEmoji+' '+t.purpose+'</small><div class="animal-buttons"></div>';
   const buttons=card.querySelector('.animal-buttons');
   const addButton=(label,action,disabled=false)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.disabled=disabled;b.addEventListener('click',action);buttons.appendChild(b)};
   if(adult){
@@ -194,7 +200,24 @@ function renderAnimals(){
   area.appendChild(card);
  });
  shop.innerHTML='';
- animals.forEach(t=>{const b=document.createElement('button');b.className='animal-buy';b.type='button';b.disabled=state.level<t.unlock||state.coins<t.price;b.innerHTML=t.emoji+' '+t.name+'<small>Comprar: '+t.price+' moedas · Nível '+t.unlock+'</small>';b.addEventListener('click',()=>buyAnimal(t.id));shop.appendChild(b)});
+ animals.forEach(t=>{const b=document.createElement('button');b.className='animal-buy';b.type='button';b.disabled=state.level<t.unlock||state.coins<t.price;b.innerHTML=t.emoji+' '+t.name+'<small>'+t.productEmoji+' Produz '+t.product+' · '+t.value+' moedas</small><small>'+t.purpose+'</small><small>Comprar: '+t.price+' moedas · Nível '+t.unlock+'</small>';b.addEventListener('click',()=>buyAnimal(t.id));shop.appendChild(b)});
+}
+function animalAction(i){
+ const a=state.animals[i],t=a&&animalType(a.type);if(!t||!animalAdult(a))return;
+ const now=Date.now(),elapsed=a.fedAt?now-a.fedAt:0;
+ if(a.fedAt&&elapsed>=t.time){
+  const dogBonus=state.pets.some(p=>p.type==='dog')?1.1:1;
+  const value=Math.round(t.value*dogBonus);
+  state.coins+=value;a.fedAt=0;state.xp+=3;state.log='Você coletou '+t.product+' da '+t.name+' e recebeu '+value+' moedas.';
+  $('message').textContent=t.productEmoji+' '+t.product+' coletado! +'+value+' moedas.'+(dogBonus>1?' Bônus do cachorro incluído!':'');
+  updateLevel();render();save();return;
+ }
+ if(a.fedAt)return;
+ const catDiscount=state.pets.some(p=>p.type==='cat')?2:0,cost=Math.max(1,t.feed-catDiscount);
+ if(state.coins<cost){$('message').textContent='Você precisa de '+cost+' moedas para comprar a ração.';return}
+ state.coins-=cost;a.fedAt=now;state.log='Você alimentou a '+t.name+'. Agora aguarde para coletar '+t.product+'.';
+ $('message').textContent='🌾 '+t.name+' alimentada! Daqui a pouco terá '+t.product+'.'+(catDiscount?' Desconto do gato aplicado!':'');
+ render();save();
 }
 function buyAnimal(id){const t=animalType(id);if(!t||state.level<t.unlock||state.coins<t.price)return;if(state.animals.length>=20){$('message').textContent='Seu espaço comporta até 20 animais. Venda ou organize alguns primeiro.';return}state.coins-=t.price;state.animals.push({type:id,fedAt:0,bornAt:Date.now(),breedAt:0});state.log='Você comprou um filhote de '+t.name+'!';$('message').textContent=(t.babyEmoji||'🐣')+' Filhote chegou à fazenda!';$('mascotText').textContent='Cuide bem do filhote. Ele crescerá em um minuto de jogo.';render();save()}
 function breedAnimal(i){
@@ -213,7 +236,7 @@ function sellAnimal(i){
  state.animals.splice(i,1);state.coins+=value;state.log='Você vendeu '+t.name+' por '+value+' moedas.';$('message').textContent='💰 Animal vendido! +'+value+' moedas.';render();save();
 }
 
-const petTypes=[{id:'dog',name:'Cachorro',emoji:'🐶',price:90,unlock:2,desc:'Companhia fiel da fazenda'},{id:'cat',name:'Gato',emoji:'🐱',price:75,unlock:2,desc:'Ajuda a manter o celeiro tranquilo'}];
+const petTypes=[{id:'dog',name:'Cachorro',emoji:'🐶',price:90,unlock:2,desc:'É o guardião da fazenda! Enquanto estiver com você, aumenta em 10% o valor recebido ao coletar produtos dos animais.'},{id:'cat',name:'Gato',emoji:'🐱',price:75,unlock:2,desc:'É o companheiro do celeiro! Enquanto estiver com você, reduz em 2 moedas o custo de alimentar cada animal.'}];
 const buildingTypes=[{id:'house',name:'Casa',emoji:'🏡',cost:120,desc:'Melhora a estrutura da fazenda'},{id:'barn',name:'Celeiro',emoji:'🏚️',cost:160,desc:'Aumenta o valor das entregas'},{id:'coop',name:'Galinheiro',emoji:'🐓',cost:100,desc:'Melhora a produção das galinhas'}];
 function featureCard(icon,title,desc,buttons=[]){const el=document.createElement('div');el.className='feature-card';el.innerHTML='<div class="big">'+icon+'</div><b>'+title+'</b><small>'+desc+'</small>';buttons.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=x.label;b.disabled=!!x.disabled;b.addEventListener('click',x.action);el.appendChild(b)});return el}
 function renderExtraFeatures(){
