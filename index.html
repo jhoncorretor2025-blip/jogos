@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Jogos do Jhon">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Jogos do Jhon · v4.54</title>
+<title>Jogos do Jhon · v4.55</title>
 <meta property="og:title" content="Jogos do Jhon · Arcade">
 <meta property="og:description" content="Arcade de jogos web do Jhon com jogos para jogar no celular ou PC.">
 <meta property="og:type" content="website">
@@ -689,7 +689,7 @@
     <div class="card" data-category="arcade" data-href="games/acerte-toupeira.html" style="--accent:#84cc16;--glow:rgba(132,204,22,.20)"><span class="tag new">v1.1</span><span class="ico">🔨</span><p class="name">Acerte a Toupeira <em class="new">NOVO</em></p><p class="desc">Teste seus reflexos e acerte as toupeiras antes que desapareçam.</p></div>
     <div class="card" data-category="arcade" data-href="games/quebra-blocos.html" style="--accent:#38bdf8;--glow:rgba(56,189,248,.20)"><span class="tag new">v1.0</span><span class="ico">🧱</span><p class="name">Quebra-Blocos <em class="new">NOVO</em></p><p class="desc">Rebata a bolinha, destrua blocos e avance por fases cada vez mais desafiadoras.</p></div>
     <div class="card" data-category="memoria" data-href="games/sequencia-cores.html" style="--accent:#a78bfa;--glow:rgba(167,139,250,.20)"><span class="tag new">v1.0</span><span class="ico">🌈</span><p class="name">Sequência de Cores <em class="new">NOVO</em></p><p class="desc">Treine a memória observando e repetindo sequências de cores cada vez maiores.</p></div>
-    <div class="card" data-category="simulacao" data-href="games/fazenda-do-jhon.html" style="--accent:#86efac;--glow:rgba(134,239,172,.20)"><span class="tag new">v1.0</span><span class="ico">🌾</span><p class="name">Fazenda do Jhon <em class="new">NOVO</em></p><p class="desc">Plante sementes, espere crescer, colha, venda e expanda sua fazenda.</p></div>
+    <div class="card" data-category="simulacao" data-href="games/fazenda-do-jhon.html" style="--accent:#86efac;--glow:rgba(134,239,172,.20)"><span class="tag new">v1.1</span><span class="ico">🌾</span><p class="name">Fazenda do Jhon <em class="new">NOVO</em></p><p class="desc">Plante sementes, espere crescer, colha, venda e expanda sua fazenda.</p></div>
     <div class="card" data-category="esportes" data-href="games/pingue-pongue.html" style="--accent:#67e8f9;--glow:rgba(103,232,249,.20)"><span class="tag new">v1.0</span><span class="ico">🏓</span><p class="name">Pingue-Pongue <em class="new">NOVO</em></p><p class="desc">Enfrente o computador em partidas de tênis de mesa com três dificuldades.</p></div>
     <div class="card" data-category="arcade" data-href="games/travessia-maluca.html" style="--accent:#34d399;--glow:rgba(52,211,153,.20)"><span class="tag new">v1.2</span><span class="ico">🐸</span><p class="name">Travessia Maluca <em class="new">NOVO</em></p><p class="desc">Atravesse pistas e rios sem ser atingido. Leve o sapinho até as chegadas.</p></div>
     <div class="card" data-category="puzzle" data-href="games/resta-um.html" style="--accent:#38bdf8;--glow:rgba(56,189,248,.20)"><span class="tag new">v1.1</span><span class="ico">🔵</span><p class="name">Resta Um <em class="new">NOVO</em></p><p class="desc">Salte sobre as peças vizinhas até deixar apenas uma no tabuleiro.</p></div>
@@ -1695,7 +1695,7 @@ installBtn.addEventListener('click',async()=>{
  if(deferredInstall){deferredInstall.prompt();const choice=await deferredInstall.userChoice;deferredInstall=null;installBtn.textContent=choice.outcome==='accepted'?'✅ Instalação solicitada':'📲 Instalar app';}
  else alert('Para instalar no celular:\n\nAndroid: abra o menu do navegador e escolha “Instalar aplicativo” ou “Adicionar à tela inicial”.\niPhone/iPad: no Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”.\n\nA opção aparece quando o navegador oferece suporte à instalação.');
 });
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=4.54',{scope:'./',updateViaCache:'none'}).catch(e=>console.warn('PWA: não foi possível registrar o modo offline.',e)))}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=4.55',{scope:'./',updateViaCache:'none'}).catch(e=>console.warn('PWA: não foi possível registrar o modo offline.',e)))}
 renderAll();
 })();
 </script></body>
