@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Jogos do Jhon">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Jogos do Jhon · v4.74</title>
+<title>Jogos do Jhon · v4.75</title>
 <meta property="og:title" content="Jogos do Jhon · Arcade">
 <meta property="og:description" content="Arcade de jogos web do Jhon com jogos para jogar no celular ou PC.">
 <meta property="og:type" content="website">
@@ -1229,11 +1229,15 @@ function renderCards(){
   const ok=matches&&smartMatches&&(!q||hay.includes(q));c.style.display=ok?'':'none';if(ok)shown++;
  });
  const ordered=cards.slice().sort((a,b)=>{
-  const ah=a.dataset.href,bh=b.dataset.href,ap=Number(p.counts[ah])||0,bp=Number(p.counts[bh])||0;
+  const ah=a.dataset.href,bh=b.dataset.href;
+  const af=p.favs.includes(ah),bf=p.favs.includes(bh);
+  // Favoritos sempre vêm primeiro; dentro de cada grupo, respeita a ordenação escolhida.
+  if(af!==bf)return af?-1:1;
+  const ap=Number(p.counts[ah])||0,bp=Number(p.counts[bh])||0;
   if(sortMode==='popular')return bp-ap||catalogOrder.indexOf(ah)-catalogOrder.indexOf(bh);
   if(sortMode==='least')return ap-bp||catalogOrder.indexOf(ah)-catalogOrder.indexOf(bh);
   if(sortMode==='recent'){const ar=p.recent.indexOf(ah),br=p.recent.indexOf(bh);return (ar<0?999:ar)-(br<0?999:br)||catalogOrder.indexOf(ah)-catalogOrder.indexOf(bh)}
-  if(sortMode==='az')return ahName(ah).localeCompare(ahName(bh),'pt-BR');
+  if(sortMode==='az')return ahName(ah).localeCompare(ahName(bh),'pt-BR')||catalogOrder.indexOf(ah)-catalogOrder.indexOf(bh);
   return catalogOrder.indexOf(ah)-catalogOrder.indexOf(bh);
  });
  ordered.forEach(card=>grid.appendChild(card));
