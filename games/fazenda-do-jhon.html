@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#183b2a"><title>Fazenda do Jhon · Jogos do Jhon v2.2</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#183b2a"><title>Fazenda do Jhon · Jogos do Jhon v2.3</title>
 <style>
 :root{color-scheme:dark;--bg:#10251c;--panel:#1c382a;--line:#41644b;--text:#f3f8ed;--muted:#b4c8b2;--gold:#facc15;--green:#86efac}*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:16px 12px calc(24px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% -15%,#527a42,transparent 58%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{max-width:850px;margin:auto}header{text-align:center;margin:4px 0 15px}h1{font-size:clamp(30px,7vw,42px);margin:0}.sub{color:var(--muted);margin:5px}.version{font-size:11px;color:#bbf7d0}.panel{background:linear-gradient(145deg,#294b35,#1a3327);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 15px 35px #0005}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:13px}.stat{background:#12291e;border:1px solid #41644b;border-radius:12px;padding:8px 4px;text-align:center}.stat b{display:block;font-size:clamp(18px,4vw,24px);font-variant-numeric:tabular-nums}.stat small{font-size:11px;color:var(--muted)}.section-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:13px 2px 8px;font-weight:800}.farm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.plot{position:relative;min-height:112px;border:2px solid #795334;border-radius:15px;background:linear-gradient(145deg,#80542f,#59371f);box-shadow:inset 0 5px 12px #29170f99,0 4px 0 #392719;color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;touch-action:manipulation;padding:8px 4px}.plot:active{transform:scale(.98)}.plot .crop{font-size:clamp(30px,7vw,44px);line-height:1.1;filter:drop-shadow(0 3px 2px #0005)}.plot small{font-size:11px;color:#f4e5ce;text-align:center}.plot.ready{border-color:#facc15;box-shadow:0 0 15px #facc1555,inset 0 5px 12px #29170f99,0 4px 0 #392719}.plot.locked{filter:grayscale(.8);opacity:.55;cursor:not-allowed}.progress{width:75%;height:5px;border-radius:8px;background:#2a1b12;overflow:hidden}.progress i{display:block;height:100%;background:#86efac}.shop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.seed{border:1px solid #53734e;border-radius:13px;background:#173223;color:white;padding:10px 6px;text-align:center;cursor:pointer;touch-action:manipulation}.seed.selected{outline:3px solid #facc15;background:#294b32}.seed:disabled{opacity:.4;cursor:not-allowed}.seed b{display:block;font-size:14px}.seed small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:13px}.btn{border:1px solid #63805f;border-radius:11px;padding:10px 14px;background:#294b35;color:white;font-weight:750;cursor:pointer;touch-action:manipulation}.primary{background:linear-gradient(100deg,#15803d,#0f766e);border:0}.message{text-align:center;min-height:27px;margin:10px 0 2px;color:#d9f99d;font-weight:700}.animal-area{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.animal-card{background:linear-gradient(145deg,#fff,#edf7e5);border:1px solid #c9dfb9;border-radius:15px;padding:10px;text-align:center;color:#315a37;box-shadow:0 3px 8px #345a2915}.animal-card .animal-emoji{font-size:38px}.animal-card b{display:block}.animal-card small{display:block;color:#71856d;margin:3px 0}.animal-card button{margin-top:6px;border:1px solid #a9c69b;border-radius:9px;padding:7px 9px;background:#e8f3df;color:#315b38;font-weight:800}.animal-shop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:9px}.animal-buy{border:1px solid #c9dfb9;border-radius:12px;background:#f4faed;color:#315a37;padding:9px 5px;font-weight:800}.animal-buy small{display:block;color:#71856d;font-weight:600}.hint{text-align:center;color:var(--muted);font-size:12px;line-height:1.5;margin:10px 0 0}.log{background:#12291e;border:1px solid #41644b;border-radius:12px;padding:10px;margin-top:12px;min-height:44px;color:#cfe5c9;font-size:12px}.log b{color:#fef08a}.overlay{position:fixed;inset:0;background:#030712c9;display:grid;place-items:center;padding:18px;z-index:5}.dialog{width:min(100%,390px);background:#1c382a;border:1px solid #63805f;border-radius:18px;padding:22px;text-align:center}.dialog p{color:var(--muted)}.hidden{display:none!important}@media(max-width:470px){.panel{padding:10px}.stats{gap:5px}.plot{min-height:98px;border-radius:12px}.shop{gap:5px}.seed{padding:9px 3px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
@@ -45,7 +45,7 @@ header{color:#17452e;text-shadow:0 1px #fff9}.sub{color:#315f3b}.version{color:#
 .world-help{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
 .world-help span{background:#edf6e4;border:1px solid #d4e6c8;border-radius:20px;padding:4px 8px;font-size:11px;color:#557052}
 
-/* Animações e gráficos v2.2 */
+/* Animações e gráficos v2.3 */
 .scenery{isolation:isolate;background:linear-gradient(180deg,#62c4f0 0%,#b9e9f7 49%,#b6e68a 50%,#76bd61 100%);box-shadow:inset 0 -12px 22px #3b7e3b22,0 9px 22px #315b3438}
 .scenery:before{content:"";position:absolute;z-index:0;inset:0;background:linear-gradient(110deg,transparent 15%,#ffffff26 48%,transparent 75%);background-size:220% 100%;animation:skyShimmer 12s linear infinite}
 .sun{z-index:1;animation:sunPulse 4s ease-in-out infinite;box-shadow:0 0 0 9px #ffe27a33,0 0 28px #fff2a6}
@@ -89,7 +89,7 @@ header{color:#17452e;text-shadow:0 1px #fff9}.sub{color:#315f3b}.version{color:#
 @media(prefers-reduced-motion:reduce){.bird,.bird-two,.tree,.barn,.windmill,.sun,.cloud,.world-tile.water,.tile-occupant,.tile-player,.animal-emoji,.plot .crop,.plot.ready .crop,.scenery:before{animation:none!important}}
 @media(max-width:480px){.windmill{left:38%;font-size:31px}.bird{top:35px}}
 
-/* Mundo vivo, clima e estações v2.2 */
+/* Mundo vivo, clima e estações v2.3 */
 .season-strip{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:0 0 9px;padding:8px 10px;border-radius:12px;background:linear-gradient(90deg,#e9f6d8,#fff8df);border:1px solid #d3e7bd;color:#416a3e;font-size:12px;font-weight:850}
 .scenery{transition:filter 2s,background 2s}
 .fruit-tree{position:absolute;z-index:3;left:30%;bottom:15px;font-size:34px;filter:drop-shadow(0 3px 2px #0003);animation:treeSway 3.8s ease-in-out infinite}
@@ -112,13 +112,13 @@ header{color:#17452e;text-shadow:0 1px #fff9}.sub{color:#315f3b}.version{color:#
 @media(max-width:480px){.season-strip{font-size:10px;padding:7px}.fruit-tree{font-size:28px;left:30%}}
 @media(prefers-reduced-motion:reduce){.weather-layer,.fruit-tree,.world-tile.animal-walk{animation:none!important}}
 
-/* Informações úteis dos animais e pets v2.2 */
+/* Informações úteis dos animais e pets v2.3 */
 .animal-purpose{display:block!important;margin:7px 0!important;padding:7px;border-radius:9px;background:#f0f7e9;color:#456a40!important;font-size:11px!important;line-height:1.4;text-align:left}
 .animal-buy{display:flex;flex-direction:column;gap:4px;align-items:center;line-height:1.35}
 .animal-buy small{font-size:10px;line-height:1.35;text-align:center}
 .feature-card small{line-height:1.45}
 
-/* Redesign completo da interface v2.2 */
+/* Redesign completo da interface v2.3 */
 :root{color-scheme:light;--bg:#e7efdf;--panel:#fffdf4;--line:#d4e4c8;--text:#23452e;--muted:#71846a;--gold:#efbd45;--green:#3c9a55}
 body{padding:18px 14px 40px;background:radial-gradient(ellipse at 50% -10%,#c5e8a8 0,transparent 48%),linear-gradient(180deg,#e9f4df,#dcebd1 60%,#d1e4c5);color:#284a31}
 .wrap{max-width:1040px}
@@ -192,7 +192,7 @@ header h1{font-size:clamp(34px,6vw,52px);letter-spacing:-1.5px;color:#245331;tex
 }
 @media(prefers-reduced-motion:reduce){.game-nav a,.feature-card button{transition:none}}
 
-/* Layout de simulador com painel lateral e mapa ampliado v2.2 */
+/* Layout de simulador com painel lateral e mapa ampliado v2.3 */
 body{padding:18px 18px 42px}
 .wrap{max-width:1440px;display:grid;grid-template-columns:244px minmax(0,1fr);grid-template-areas:"header header" "scenery scenery" "sidebar world" "sidebar content";align-items:start;column-gap:18px;row-gap:14px}
 header{grid-area:header;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:4px 6px;margin:0}
@@ -250,7 +250,7 @@ header .version{white-space:nowrap}
  .game-nav a{font-size:11px;padding:8px 9px}
 }
 
-/* Ajustes de usabilidade mobile v2.2 */
+/* Ajustes de usabilidade mobile v2.3 */
 @media(max-width:820px){
  body{padding-left:6px;padding-right:6px}
  .wrap{width:100%;min-width:0;gap:9px}
@@ -286,8 +286,81 @@ header .version{white-space:nowrap}
  .stats{gap:5px}
  .stat small{font-size:10px}
 }
-</style></head><body><main class="wrap"><header><h1>🌾 Fazenda do Jhon</h1><p class="sub">Plante, cuide, colha e transforme sua pequena fazenda em um grande negócio!</p><div class="version">Jogos do Jhon · v2.2</div></header><div class="scenery" id="scenery" aria-label="Paisagem dinâmica da fazenda"><span class="sun"></span><span class="bird bird-one">🕊️</span><span class="bird bird-two">🐦</span><span class="cloud c1">☁️</span><span class="cloud c2">☁️</span><span class="hill h1"></span><span class="hill h2"></span><span class="tree">🌳</span><span class="fruit-tree">🍎</span><span class="windmill">🌬️</span><span class="weather-layer"></span><span class="barn">🏡</span><span class="fence"></span></div>
-<aside class="farm-sidebar"><div class="sidebar-brand"><div class="brand-mark">🌾</div><div><b>FAZENDA<br>DO JHON</b><small>SIMULADOR RURAL</small></div></div><div class="sidebar-caption">MENU PRINCIPAL</div><nav class="game-nav" aria-label="Navegação da fazenda"><a href="#worldMap"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6M3 20h18"/></svg><span>Explorar</span><span class="nav-arrow">›</span></a><a href="#farm"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/></svg><span>Plantação</span><span class="nav-arrow">›</span></a><a href="#animalArea"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12c-2 0-3-2-2-4s3-2 4 0l1 2h8l1-2c1-2 3-2 4 0s0 4-2 4c0 5-3 8-7 8s-7-3-7-8z"/></svg><span>Animais</span><span class="nav-arrow">›</span></a><a href="#petsArea"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.5-7 10-7 10z"/></svg><span>Pets</span><span class="nav-arrow">›</span></a><a href="#buildingsArea"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg><span>Construções</span><span class="nav-arrow">›</span></a><a href="#missionsArea"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12l2 2 4-4M5 4h14v16H5z"/></svg><span>Missões</span><span class="nav-arrow">›</span></a></nav><div class="sidebar-tip"><span>🌤️</span><b>Cuide da sua fazenda</b><small>Plante, crie animais e faça sua propriedade crescer!</small></div><div class="sidebar-version">JOGOS DO JHON · v2.2</div></aside><section class="panel world-panel">
+
+/* Polimento visual e experiência de toque v2.3 */
+:root{scroll-behavior:smooth;scroll-padding-top:86px}
+body{overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+button,a,.world-tile,.plot{ -webkit-tap-highlight-color:transparent}
+button{font:inherit}
+.panel{box-shadow:0 10px 28px #315b3418, inset 0 1px 0 #ffffffb5;transition:box-shadow .2s,border-color .2s}
+.section-title{color:#315d38;font-size:clamp(14px,1.3vw,17px)}
+.section-title small{font-weight:650;color:#84967b}
+.scenery{isolation:isolate;overflow:hidden;border:1px solid #ffffffa8;box-shadow:0 12px 28px #315b3422,inset 0 1px 0 #ffffffa8}
+.scenery:after{content:"";position:absolute;inset:auto 0 0;height:35%;background:linear-gradient(0deg,#315f36a8,transparent);pointer-events:none;z-index:1}
+.farm-sidebar{box-shadow:0 14px 32px #315b3420}
+.game-nav a{border:1px solid transparent;transition:background .18s,border-color .18s,transform .18s}
+.game-nav a:hover,.game-nav a:focus-visible{background:#e5f3dc;border-color:#c9e1bc;transform:translateX(2px);outline:none}
+.world-panel .world-map{border:1px solid #c9dfb9;border-radius:18px;background:linear-gradient(145deg,#d8efc8,#b9dda8);box-shadow:inset 0 2px 10px #3d78301a}
+.world-panel .world-tile{border:2px solid #ffffff80;box-shadow:inset 0 2px 5px #ffffff55,0 3px 0 #4d7b4c55;transition:filter .14s,transform .14s,box-shadow .14s}
+.world-panel .world-tile:focus-visible{outline:3px solid #f3bd42;outline-offset:2px}
+.world-panel .world-tile:not(.blocked):active{transform:scale(.94);filter:brightness(1.08)}
+.farm-scene{border:1px solid #d4e5c8;border-radius:18px;background:linear-gradient(180deg,#d9efc9 0%,#c6e3ad 44%,#a7cc8b 100%);padding:12px;box-shadow:inset 0 2px 8px #4c7c3820}
+.plot{border:2px solid #8b6038;box-shadow:inset 0 5px 12px #29170f55,0 4px 0 #694529;border-radius:14px;transition:transform .16s,filter .16s}
+.plot:active{transform:scale(.97);filter:brightness(1.12)}
+.animal-card,.feature-card,.seed{box-shadow:0 5px 14px #345a2910;transition:transform .16s,box-shadow .16s}
+.animal-card:hover,.feature-card:hover,.seed:hover{transform:translateY(-2px);box-shadow:0 9px 20px #345a2920}
+.btn,.animal-card button,.animal-buy,.dpad button{cursor:pointer;touch-action:manipulation;transition:filter .15s,transform .12s,box-shadow .15s}
+.btn:active,.animal-card button:active,.animal-buy:active,.dpad button:active{transform:scale(.97);filter:brightness(.96)}
+button:focus-visible,a:focus-visible{outline:3px solid #e9b949;outline-offset:3px}
+@media(max-width:820px){
+ :root{scroll-padding-top:78px}
+ body{padding-top:6px;padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+ .farm-sidebar{position:sticky;top:0;z-index:20;background:#fffef4f2;backdrop-filter:blur(12px);box-shadow:0 5px 16px #315b3420}
+ .game-nav{scroll-snap-type:x proximity;scrollbar-width:none}
+ .game-nav::-webkit-scrollbar{display:none}
+ .game-nav a{scroll-snap-align:start;border:1px solid #dcebd3;border-radius:12px;background:#f8fcf3;min-height:46px}
+ .game-nav a:active{background:#e3f2d9}
+ .scenery{height:125px}
+ .world-panel .world-map{border-radius:14px}
+ .world-panel .world-tile{min-height:0;aspect-ratio:1;border-radius:9px;font-size:clamp(18px,5vw,29px)}
+ .world-panel .world-tile .tile-player{font-size:clamp(22px,6vw,34px)}
+ .world-panel .world-tile .tile-occupant{font-size:clamp(14px,4vw,23px)}
+ .world-controls{align-items:center}
+ .dpad{flex:0 0 auto;padding:5px;border-radius:16px;background:#edf6e7;border:1px solid #d4e5c8}
+ .dpad button{width:50px;height:48px;border-radius:12px;font-size:21px;box-shadow:0 2px 0 #bfd4b2}
+ .vehicle-controls{flex:1;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .vehicle-controls .btn{min-height:46px;white-space:normal;line-height:1.2}
+ .vehicle-controls #visitPlace{grid-column:1/-1}
+ .farm-scene{padding:8px;border-radius:14px}
+ .plot{min-height:94px;border-radius:12px}
+ .animal-card,.feature-card{border-radius:14px}
+ .animal-card button,.animal-buy{min-height:44px}
+ .message{position:sticky;bottom:5px;z-index:10;padding:8px 10px;border-radius:12px;background:#234b32ed;color:#f4ffe9;box-shadow:0 4px 14px #183b2a30}
+}
+@media(max-width:420px){
+ header h1{font-size:25px}
+ .scenery{height:108px}
+ .world-panel .world-map{gap:3px;padding:4px}
+ .world-panel .world-tile{border-radius:7px;font-size:18px}
+ .world-controls{align-items:stretch}
+ .dpad button{width:44px;height:44px}
+ .vehicle-controls{gap:5px}
+ .vehicle-controls .btn{font-size:11px;padding:8px 5px}
+ .farm{gap:6px}
+ .plot{min-height:88px;padding:5px}
+ .plot .crop{font-size:27px}
+ .section-title{gap:5px}
+ .section-title small{font-size:10px}
+}
+@media(hover:none){
+ .animal-card:hover,.feature-card:hover,.seed:hover{transform:none;box-shadow:0 5px 14px #345a2910}
+}
+@media(prefers-reduced-motion:reduce){
+ :root{scroll-behavior:auto}
+ .panel,.game-nav a,.world-panel .world-tile,.plot,.animal-card,.feature-card,.seed,.btn{transition:none}
+}
+</style></head><body><main class="wrap"><header><h1>🌾 Fazenda do Jhon</h1><p class="sub">Plante, cuide, colha e transforme sua pequena fazenda em um grande negócio!</p><div class="version">Jogos do Jhon · v2.3</div></header><div class="scenery" id="scenery" aria-label="Paisagem dinâmica da fazenda"><span class="sun"></span><span class="bird bird-one">🕊️</span><span class="bird bird-two">🐦</span><span class="cloud c1">☁️</span><span class="cloud c2">☁️</span><span class="hill h1"></span><span class="hill h2"></span><span class="tree">🌳</span><span class="fruit-tree">🍎</span><span class="windmill">🌬️</span><span class="weather-layer"></span><span class="barn">🏡</span><span class="fence"></span></div>
+<aside class="farm-sidebar"><div class="sidebar-brand"><div class="brand-mark">🌾</div><div><b>FAZENDA<br>DO JHON</b><small>SIMULADOR RURAL</small></div></div><div class="sidebar-caption">MENU PRINCIPAL</div><nav class="game-nav" aria-label="Navegação da fazenda"><a href="#worldMap"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6M3 20h18"/></svg><span>Explorar</span><span class="nav-arrow">›</span></a><a href="#farm"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/></svg><span>Plantação</span><span class="nav-arrow">›</span></a><a href="#animalArea"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12c-2 0-3-2-2-4s3-2 4 0l1 2h8l1-2c1-2 3-2 4 0s0 4-2 4c0 5-3 8-7 8s-7-3-7-8z"/></svg><span>Animais</span><span class="nav-arrow">›</span></a><a href="#petsArea"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.5-7 10-7 10z"/></svg><span>Pets</span><span class="nav-arrow">›</span></a><a href="#buildingsArea"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg><span>Construções</span><span class="nav-arrow">›</span></a><a href="#missionsArea"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12l2 2 4-4M5 4h14v16H5z"/></svg><span>Missões</span><span class="nav-arrow">›</span></a></nav><div class="sidebar-tip"><span>🌤️</span><b>Cuide da sua fazenda</b><small>Plante, crie animais e faça sua propriedade crescer!</small></div><div class="sidebar-version">JOGOS DO JHON · v2.3</div></aside><section class="panel world-panel">
  <div class="season-strip"><span id="seasonLabel">🌱 Primavera</span><span id="weatherLabel">☀️ Tempo bom</span><span id="clockLabel">🕒 12:00</span></div>
  <div class="section-title"><span>🗺️ Explore sua fazenda</span><small id="worldStatus">Você está no campo</small></div>
  <p class="feature-note">Caminhe pelo mapa, visite as construções e explore o lago. Use as setas ou WASD.</p>
