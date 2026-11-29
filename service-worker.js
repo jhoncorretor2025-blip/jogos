@@ -1,4 +1,4 @@
-const CACHE_NAME="jogos-do-jhon-v4.75";
+const CACHE_NAME="jogos-do-jhon-v4.76";
 const CORE=[
  "./",
  "./index.html",
