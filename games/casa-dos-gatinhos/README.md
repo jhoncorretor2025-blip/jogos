@@ -1,4 +1,4 @@
-# Casa dos Gatinhos — estrutura v1.8
+# Casa dos Gatinhos — estrutura v1.9
 
 A página pública permanece em `games/casa-dos-gatinhos.html`. O HTML é o ponto de entrada; estilos, lógica e áudio ficam separados.
 
