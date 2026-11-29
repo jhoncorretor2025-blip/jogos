@@ -1,4 +1,4 @@
-const CACHE_NAME="jogos-do-jhon-v4.48";
+const CACHE_NAME="jogos-do-jhon-v4.49";
 const CORE=[
  "./",
  "./index.html",
@@ -13,6 +13,7 @@ const CORE=[
  "./ninja_forest_run_v4_10.html",
  "./games/2048.html",
  "./games/mastermind.html",
+ "./games/acerte-toupeira.html",
  "./games/quebra-cabeca.html",
  "./games/batalha-naval.html",
  "./games/banco-imobiliario.html",
