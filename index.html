@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Jogos do Jhon">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Jogos do Jhon · v4.81</title>
+<title>Jogos do Jhon · v4.82</title>
 <meta property="og:title" content="Jogos do Jhon · Arcade">
 <meta property="og:description" content="Arcade de jogos web do Jhon com jogos para jogar no celular ou PC.">
 <meta property="og:type" content="website">
@@ -448,7 +448,18 @@
 
 /* v4.27 — XP, níveis e missões diárias */
 .gamification-panel{margin:14px 0 18px;padding:15px;border:1px solid rgba(167,139,250,.3);border-radius:15px;background:linear-gradient(125deg,rgba(34,211,238,.07),rgba(167,139,250,.09))}
-.level-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.level-kicker{font-size:9px;letter-spacing:1px;color:#67e8f9;font-weight:800}.level-head h3{margin:3px 0;font-size:21px}.level-head p{margin:0;color:var(--muted);font-size:11px}.level-emblem{font-size:34px}.xp-caption{margin:6px 0 13px;color:var(--muted);font-size:10px;text-align:right}.mission-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:9px;font-size:12px}.mission-head small{color:var(--muted)}.mission-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mission-item{padding:10px;border:1px solid var(--line);border-radius:11px;background:rgba(5,12,24,.35)}.mission-copy{display:flex;justify-content:space-between;gap:6px;font-size:10px}.mission-copy b{white-space:nowrap;color:#67e8f9}.mission-track{height:5px;margin:8px 0 5px;border-radius:99px;background:#1e293b;overflow:hidden}.mission-track span{display:block;height:100%;background:linear-gradient(90deg,#22d3ee,#a78bfa);border-radius:99px}.mission-item small{font-size:9px;color:var(--muted)}@media(max-width:560px){.mission-list{grid-template-columns:1fr}.mission-item{padding:9px}.mission-copy{font-size:11px}}</style>
+.level-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.level-kicker{font-size:9px;letter-spacing:1px;color:#67e8f9;font-weight:800}.level-head h3{margin:3px 0;font-size:21px}.level-head p{margin:0;color:var(--muted);font-size:11px}.level-emblem{font-size:34px}.xp-caption{margin:6px 0 13px;color:var(--muted);font-size:10px;text-align:right}.mission-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:9px;font-size:12px}.mission-head small{color:var(--muted)}.mission-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mission-item{padding:10px;border:1px solid var(--line);border-radius:11px;background:rgba(5,12,24,.35)}.mission-copy{display:flex;justify-content:space-between;gap:6px;font-size:10px}.mission-copy b{white-space:nowrap;color:#67e8f9}.mission-track{height:5px;margin:8px 0 5px;border-radius:99px;background:#1e293b;overflow:hidden}.mission-track span{display:block;height:100%;background:linear-gradient(90deg,#22d3ee,#a78bfa);border-radius:99px}.mission-item small{font-size:9px;color:var(--muted)}@media(max-width:560px){.mission-list{grid-template-columns:1fr}.mission-item{padding:9px}.mission-copy{font-size:11px}}
+.hidebtn{position:absolute;right:14px;top:88px;z-index:4;border:1px solid var(--line);background:#0b1220;border-radius:9px;color:#cbd5e1;padding:5px 8px;cursor:pointer;font-size:12px;min-height:32px}
+.hidebtn:hover{border-color:#fb7185;color:#fda4af}
+.hidden-games-tools{display:flex;gap:8px;align-items:center;margin:12px 0}
+.hidden-games-toggle{border:1px solid var(--line);border-radius:10px;background:#111b2d;color:var(--txt);padding:9px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.hidden-games-panel{display:none;margin:8px 0 14px;padding:12px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.025)}
+.hidden-games-panel.open{display:block}
+.hidden-game-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(148,163,184,.12);font-size:12px}
+.hidden-game-row:last-child{border-bottom:0}
+.hidden-game-row button{border:1px solid #334155;border-radius:8px;background:#0b1220;color:#a5f3fc;padding:6px 9px;cursor:pointer}
+@media(max-width:700px){.hidebtn{right:9px;top:78px;font-size:11px;padding:5px 7px}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -938,6 +949,15 @@
 <script>
 (()=>{'use strict';
 const grid=document.getElementById('gameGrid'),cards=[...grid.querySelectorAll('.card')],OLD_KEY='jhonArcadeMenuV21',FAMILY_KEY='jhonArcadeFamilyV1',SETTINGS_KEY='jhonArcadeSettingsV1';
+const HIDDEN_KEY='jhonArcadeHiddenGamesV1',HIDDEN_MS=5*24*60*60*1000;
+let hiddenGames={},hiddenPanelOpen=false;
+try{hiddenGames=JSON.parse(localStorage.getItem(HIDDEN_KEY)||'{}')||{}}catch(e){hiddenGames={}}
+function saveHidden(){try{localStorage.setItem(HIDDEN_KEY,JSON.stringify(hiddenGames));return true}catch(e){return false}}
+function hiddenForProfile(){const p=hiddenGames[active().id]||(hiddenGames[active().id]={});let changed=false;const now=Date.now();Object.keys(p).forEach(h=>{if(!Number(p[h])||Number(p[h])<=now){delete p[h];changed=true}});if(changed)saveHidden();return p}
+function hideGame(href){const id=active().id;if(!hiddenGames[id])hiddenGames[id]={};hiddenGames[id][href]=Date.now()+HIDDEN_MS;if(!saveHidden()){delete hiddenGames[id][href];alert('Não foi possível salvar a ocultação.');return}renderCards();playUi()}
+function restoreGame(href){const p=hiddenForProfile();delete p[href];saveHidden();renderCards();playUi()}
+function renderHiddenGames(){let tools=document.getElementById('hiddenGamesTools');if(!tools){tools=document.createElement('div');tools.id='hiddenGamesTools';tools.className='hidden-games-tools';grid.parentNode.insertBefore(tools,grid)}const entries=Object.entries(hiddenForProfile());tools.innerHTML='';const toggle=document.createElement('button');toggle.type='button';toggle.className='hidden-games-toggle';toggle.textContent='🙈 Jogos ocultos ('+entries.length+')';toggle.setAttribute('aria-expanded',String(hiddenPanelOpen));toggle.addEventListener('click',()=>{hiddenPanelOpen=!hiddenPanelOpen;renderHiddenGames()});tools.appendChild(toggle);let panel=document.getElementById('hiddenGamesPanel');if(!panel){panel=document.createElement('div');panel.id='hiddenGamesPanel';panel.className='hidden-games-panel';tools.after(panel)}panel.classList.toggle('open',hiddenPanelOpen);panel.innerHTML='';const note=document.createElement('p');note.textContent=entries.length?'Os jogos voltam automaticamente após 5 dias. Você também pode restaurá-los antes.':'Nenhum jogo oculto neste perfil.';note.style.cssText='margin:0 0 8px;color:var(--muted);font-size:12px';panel.appendChild(note);entries.forEach(([href,expiry])=>{const game=names.find(g=>g.href===href);if(!game)return;const row=document.createElement('div');row.className='hidden-game-row';const label=document.createElement('span');label.textContent=game.icon+' '+game.name+' · volta em '+Math.max(1,Math.ceil((Number(expiry)-Date.now())/86400000))+' dia(s)';const button=document.createElement('button');button.type='button';button.textContent='Mostrar novamente';button.addEventListener('click',()=>restoreGame(href));row.append(label,button);panel.appendChild(row)})}
+
 const HOME_SECTION_DEFS=[
  {id:'featured',elementId:'featuredSection',label:'🌟 Destaque'},
  {id:'continue',elementId:'continueSection',label:'▶️ Continuar jogando'},
@@ -1220,10 +1240,12 @@ function getSmartFilterValues(){
 function ahName(href){const game=names.find(g=>g.href===href);return game?game.name.replace(/<[^>]*>/g,'').trim():href}
 function renderCards(){
  const p=active(),raw=document.getElementById('gameSearch').value.trim(),q=normalizeText(raw);let shown=0;
+ const hidden=hiddenForProfile();
  cards.forEach(c=>{
   const href=c.dataset.href,cat=c.dataset.category||'arcade';
   const hay=normalizeText([c.innerText,categories[cat]||'',classics.has(href)?'melhor idade tranquilos clássicos fácil sem pressa':'',boardGames.has(href)?'tabuleiro jogos de mesa':'',cardGames.has(href)?'cartas paciência baralho':''].join(' '));
-  const matches=filter==='all'||(filter==='favorites'&&p.favs.includes(href))||((filter==='senior'||filter==='classics')&&classics.has(href))||(filter==='board'&&boardGames.has(href))||(filter==='cards'&&cardGames.has(href))||(['puzzle','strategy','arcade','action','racing'].includes(filter)&&cat===filter);
+  const isHidden=Object.prototype.hasOwnProperty.call(hidden,href);
+  const matches=!isHidden&&(filter==='all'||(filter==='favorites'&&p.favs.includes(href))||((filter==='senior'||filter==='classics')&&classics.has(href))||(filter==='board'&&boardGames.has(href))||(filter==='cards'&&cardGames.has(href))||(['puzzle','strategy','arcade','action','racing'].includes(filter)&&cat===filter));
   const smart=getSmartFilterValues(),game=names.find(g=>g.href===href),meta=getGameMeta(game);
   const smartMatches=(!smart.duration||meta.duration===smart.duration)&&(!smart.difficulty||meta.difficulty===smart.difficulty)&&(!smart.players||meta.players===smart.players);
   const ok=matches&&smartMatches&&(!q||hay.includes(q));c.style.display=ok?'':'none';if(ok)shown++;
@@ -1252,6 +1274,7 @@ function renderCards(){
  document.querySelectorAll('.category-chip').forEach(btn=>{const selected=btn.dataset.filter===filter;btn.classList.toggle('active',selected);btn.setAttribute('aria-pressed',String(selected))});
  const empty=document.getElementById('emptyState');grid.hidden=shown===0;empty.hidden=shown!==0;
  if(shown===0){if(filter==='favorites'&&!q){document.getElementById('emptyTitle').textContent='Você ainda não salvou favoritos';document.getElementById('emptyMessage').textContent='Marque a estrela de um jogo para encontrá-lo aqui depois.';document.getElementById('emptyReset').textContent='Explorar todos os jogos'}else{document.getElementById('emptyTitle').textContent='Nenhum jogo encontrado';document.getElementById('emptyMessage').textContent=q?'Não encontramos um jogo com esse termo. Experimente outra palavra ou limpe a busca.':'Não há jogos nesta seleção. Volte para ver o catálogo completo.';document.getElementById('emptyReset').textContent='Ver todos os jogos'}}
+ renderHiddenGames();
  refreshCardMeta();
 }
 
@@ -1379,6 +1402,7 @@ cards.forEach(card=>{
  [...card.children].filter(node=>!node.classList.contains('favbtn')&&!node.classList.contains('card-meta')).forEach(node=>link.appendChild(node));
  link.addEventListener('click',e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();launch(href)});
  card.prepend(link);
+ const hide=document.createElement('button');hide.className='hidebtn';hide.type='button';hide.textContent='🙈 Ocultar';hide.title='Ocultar este jogo por 5 dias';hide.setAttribute('aria-label','Ocultar '+g.name+' por 5 dias');hide.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(confirm('Ocultar '+g.name+' por 5 dias? Ele voltará automaticamente depois desse prazo.'))hideGame(href)});card.appendChild(hide);
  const fav=document.createElement('button');fav.className='favbtn';fav.type='button';fav.setAttribute('aria-label','Adicionar aos favoritos');fav.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggleFavorite(href)});card.appendChild(fav);
  const meta=document.createElement('div');meta.className='card-meta';card.appendChild(meta);
  card.setAttribute('data-game-card','true');
@@ -1704,7 +1728,7 @@ installBtn.addEventListener('click',async()=>{
  if(deferredInstall){deferredInstall.prompt();const choice=await deferredInstall.userChoice;deferredInstall=null;installBtn.textContent=choice.outcome==='accepted'?'✅ Instalação solicitada':'📲 Instalar app';}
  else alert('Para instalar no celular:\n\nAndroid: abra o menu do navegador e escolha “Instalar aplicativo” ou “Adicionar à tela inicial”.\niPhone/iPad: no Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”.\n\nA opção aparece quando o navegador oferece suporte à instalação.');
 });
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=4.81',{scope:'./',updateViaCache:'none'}).catch(e=>console.warn('PWA: não foi possível registrar o modo offline.',e)))}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=4.82',{scope:'./',updateViaCache:'none'}).catch(e=>console.warn('PWA: não foi possível registrar o modo offline.',e)))}
 renderAll();
 })();
 </script></body>
