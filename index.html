@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Jogos do Jhon">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Jogos do Jhon · v4.70</title>
+<title>Jogos do Jhon · v4.71</title>
 <meta property="og:title" content="Jogos do Jhon · Arcade">
 <meta property="og:description" content="Arcade de jogos web do Jhon com jogos para jogar no celular ou PC.">
 <meta property="og:type" content="website">
@@ -507,7 +507,7 @@
       <button class="toolbtn" id="viewToggle">▦ Grade</button>
       <label class="sort-label" for="sortGames">Ordenar <select class="sort-control" id="sortGames"><option value="catalog">Recomendados</option><option value="popular">Mais jogados</option><option value="recent">Acessados recentemente</option><option value="az">Nome: A–Z</option><option value="least">Menos jogados</option></select></label>
       <button class="toolbtn" id="installApp">📲 Instalar app</button>
-      <span class="catalog-count" id="resultsLabel" role="status" aria-live="polite" aria-atomic="true">48 de 48 jogos</span>
+      <span class="catalog-count" id="resultsLabel" role="status" aria-live="polite" aria-atomic="true">51 de 51 jogos</span>
     </div>
     <div class="smart-filters" id="smartFilters" aria-label="Filtros inteligentes">
       <label>⏱️ Tempo estimado
@@ -693,6 +693,9 @@
         <div class="card" data-category="simulacao" data-href="games/fazenda-do-jhon.html" style="--accent:#86efac;--glow:rgba(134,239,172,.20)"><span class="tag new">v1.1</span><span class="ico">🌾</span><p class="name">Fazenda do Jhon <em class="new">NOVO</em></p><p class="desc">Plante sementes, espere crescer, colha, venda e expanda sua fazenda.</p></div>
     <div class="card" data-category="esportes" data-href="games/pingue-pongue.html" style="--accent:#67e8f9;--glow:rgba(103,232,249,.20)"><span class="tag new">v1.0</span><span class="ico">🏓</span><p class="name">Pingue-Pongue <em class="new">NOVO</em></p><p class="desc">Enfrente o computador em partidas de tênis de mesa com três dificuldades.</p></div>
 <div class="card" data-category="action" data-href="games/arena-de-lutadores.html" style="--accent:#e879f9;--glow:rgba(232,121,249,.20)"><span class="tag new">v1.0</span><span class="ico">🥊</span><p class="name">Arena de Lutadores <em class="new">NOVO</em></p><p class="desc">Enfrente a CPU em combates de rounds, use socos, chutes, saltos e defesa.</p></div>
+<div class="card" data-category="simulacao" data-href="games/casa-dos-gatinhos.html" style="--accent:#f9a8d4;--glow:rgba(249,168,212,.20)"><span class="tag new">v1.0</span><span class="ico">🏡</span><p class="name">Casa dos Gatinhos <em class="new">NOVO</em></p><p class="desc">Cuide dos seus gatos, decore a casa, compre brinquedos e adote novos amigos.</p></div>
+<div class="card" data-category="memoria" data-href="games/memoria-felina.html" style="--accent:#a5f3fc;--glow:rgba(165,243,252,.20)"><span class="tag new">v1.0</span><span class="ico">🧠</span><p class="name">Memória Felina <em class="new">NOVO</em></p><p class="desc">Encontre pares de gatinhos em três dificuldades e bata seu recorde de movimentos.</p></div>
+<div class="card" data-category="puzzle" data-href="games/labirinto-do-gatinho.html" style="--accent:#86efac;--glow:rgba(134,239,172,.20)"><span class="tag new">v1.0</span><span class="ico">🐾</span><p class="name">Labirinto do Gatinho <em class="new">NOVO</em></p><p class="desc">Guie o gatinho até o pote de comida em labirintos cada vez mais desafiadores.</p></div>
     <div class="card" data-category="arcade" data-href="games/travessia-maluca.html" style="--accent:#34d399;--glow:rgba(52,211,153,.20)"><span class="tag new">v1.2</span><span class="ico">🐸</span><p class="name">Travessia Maluca <em class="new">NOVO</em></p><p class="desc">Atravesse pistas e rios sem ser atingido. Leve o sapinho até as chegadas.</p></div>
     <div class="card" data-category="puzzle" data-href="games/resta-um.html" style="--accent:#38bdf8;--glow:rgba(56,189,248,.20)"><span class="tag new">v1.1</span><span class="ico">🔵</span><p class="name">Resta Um <em class="new">NOVO</em></p><p class="desc">Salte sobre as peças vizinhas até deixar apenas uma no tabuleiro.</p></div>
 
@@ -1697,7 +1700,7 @@ installBtn.addEventListener('click',async()=>{
  if(deferredInstall){deferredInstall.prompt();const choice=await deferredInstall.userChoice;deferredInstall=null;installBtn.textContent=choice.outcome==='accepted'?'✅ Instalação solicitada':'📲 Instalar app';}
  else alert('Para instalar no celular:\n\nAndroid: abra o menu do navegador e escolha “Instalar aplicativo” ou “Adicionar à tela inicial”.\niPhone/iPad: no Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”.\n\nA opção aparece quando o navegador oferece suporte à instalação.');
 });
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=4.70',{scope:'./',updateViaCache:'none'}).catch(e=>console.warn('PWA: não foi possível registrar o modo offline.',e)))}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=4.71',{scope:'./',updateViaCache:'none'}).catch(e=>console.warn('PWA: não foi possível registrar o modo offline.',e)))}
 renderAll();
 })();
 </script></body>
