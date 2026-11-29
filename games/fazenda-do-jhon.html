@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#183b2a"><title>Fazenda do Jhon · Jogos do Jhon v1.7</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#183b2a"><title>Fazenda do Jhon · Jogos do Jhon v1.8</title>
 <style>
 :root{color-scheme:dark;--bg:#10251c;--panel:#1c382a;--line:#41644b;--text:#f3f8ed;--muted:#b4c8b2;--gold:#facc15;--green:#86efac}*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:16px 12px calc(24px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% -15%,#527a42,transparent 58%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{max-width:850px;margin:auto}header{text-align:center;margin:4px 0 15px}h1{font-size:clamp(30px,7vw,42px);margin:0}.sub{color:var(--muted);margin:5px}.version{font-size:11px;color:#bbf7d0}.panel{background:linear-gradient(145deg,#294b35,#1a3327);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 15px 35px #0005}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:13px}.stat{background:#12291e;border:1px solid #41644b;border-radius:12px;padding:8px 4px;text-align:center}.stat b{display:block;font-size:clamp(18px,4vw,24px);font-variant-numeric:tabular-nums}.stat small{font-size:11px;color:var(--muted)}.section-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:13px 2px 8px;font-weight:800}.farm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.plot{position:relative;min-height:112px;border:2px solid #795334;border-radius:15px;background:linear-gradient(145deg,#80542f,#59371f);box-shadow:inset 0 5px 12px #29170f99,0 4px 0 #392719;color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;touch-action:manipulation;padding:8px 4px}.plot:active{transform:scale(.98)}.plot .crop{font-size:clamp(30px,7vw,44px);line-height:1.1;filter:drop-shadow(0 3px 2px #0005)}.plot small{font-size:11px;color:#f4e5ce;text-align:center}.plot.ready{border-color:#facc15;box-shadow:0 0 15px #facc1555,inset 0 5px 12px #29170f99,0 4px 0 #392719}.plot.locked{filter:grayscale(.8);opacity:.55;cursor:not-allowed}.progress{width:75%;height:5px;border-radius:8px;background:#2a1b12;overflow:hidden}.progress i{display:block;height:100%;background:#86efac}.shop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.seed{border:1px solid #53734e;border-radius:13px;background:#173223;color:white;padding:10px 6px;text-align:center;cursor:pointer;touch-action:manipulation}.seed.selected{outline:3px solid #facc15;background:#294b32}.seed:disabled{opacity:.4;cursor:not-allowed}.seed b{display:block;font-size:14px}.seed small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:13px}.btn{border:1px solid #63805f;border-radius:11px;padding:10px 14px;background:#294b35;color:white;font-weight:750;cursor:pointer;touch-action:manipulation}.primary{background:linear-gradient(100deg,#15803d,#0f766e);border:0}.message{text-align:center;min-height:27px;margin:10px 0 2px;color:#d9f99d;font-weight:700}.animal-area{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.animal-card{background:linear-gradient(145deg,#fff,#edf7e5);border:1px solid #c9dfb9;border-radius:15px;padding:10px;text-align:center;color:#315a37;box-shadow:0 3px 8px #345a2915}.animal-card .animal-emoji{font-size:38px}.animal-card b{display:block}.animal-card small{display:block;color:#71856d;margin:3px 0}.animal-card button{margin-top:6px;border:1px solid #a9c69b;border-radius:9px;padding:7px 9px;background:#e8f3df;color:#315b38;font-weight:800}.animal-shop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:9px}.animal-buy{border:1px solid #c9dfb9;border-radius:12px;background:#f4faed;color:#315a37;padding:9px 5px;font-weight:800}.animal-buy small{display:block;color:#71856d;font-weight:600}.hint{text-align:center;color:var(--muted);font-size:12px;line-height:1.5;margin:10px 0 0}.log{background:#12291e;border:1px solid #41644b;border-radius:12px;padding:10px;margin-top:12px;min-height:44px;color:#cfe5c9;font-size:12px}.log b{color:#fef08a}.overlay{position:fixed;inset:0;background:#030712c9;display:grid;place-items:center;padding:18px;z-index:5}.dialog{width:min(100%,390px);background:#1c382a;border:1px solid #63805f;border-radius:18px;padding:22px;text-align:center}.dialog p{color:var(--muted)}.hidden{display:none!important}@media(max-width:470px){.panel{padding:10px}.stats{gap:5px}.plot{min-height:98px;border-radius:12px}.shop{gap:5px}.seed{padding:9px 3px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
@@ -45,7 +45,7 @@ header{color:#17452e;text-shadow:0 1px #fff9}.sub{color:#315f3b}.version{color:#
 .world-help{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
 .world-help span{background:#edf6e4;border:1px solid #d4e6c8;border-radius:20px;padding:4px 8px;font-size:11px;color:#557052}
 
-/* Animações e gráficos v1.7 */
+/* Animações e gráficos v1.8 */
 .scenery{isolation:isolate;background:linear-gradient(180deg,#62c4f0 0%,#b9e9f7 49%,#b6e68a 50%,#76bd61 100%);box-shadow:inset 0 -12px 22px #3b7e3b22,0 9px 22px #315b3438}
 .scenery:before{content:"";position:absolute;z-index:0;inset:0;background:linear-gradient(110deg,transparent 15%,#ffffff26 48%,transparent 75%);background-size:220% 100%;animation:skyShimmer 12s linear infinite}
 .sun{z-index:1;animation:sunPulse 4s ease-in-out infinite;box-shadow:0 0 0 9px #ffe27a33,0 0 28px #fff2a6}
@@ -88,8 +88,32 @@ header{color:#17452e;text-shadow:0 1px #fff9}.sub{color:#315f3b}.version{color:#
 @keyframes cropSway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-2px)}}
 @media(prefers-reduced-motion:reduce){.bird,.bird-two,.tree,.barn,.windmill,.sun,.cloud,.world-tile.water,.tile-occupant,.tile-player,.animal-emoji,.plot .crop,.plot.ready .crop,.scenery:before{animation:none!important}}
 @media(max-width:480px){.windmill{left:38%;font-size:31px}.bird{top:35px}}
-</style></head><body><main class="wrap"><header><h1>🌾 Fazenda do Jhon</h1><p class="sub">Plante, cuide, colha e transforme sua pequena fazenda em um grande negócio!</p><div class="version">Jogos do Jhon · v1.7</div></header><div class="scenery" aria-hidden="true"><span class="sun"></span><span class="bird bird-one">🕊️</span><span class="bird bird-two">🐦</span><span class="cloud c1">☁️</span><span class="cloud c2">☁️</span><span class="hill h1"></span><span class="hill h2"></span><span class="tree">🌳</span><span class="windmill">🌬️</span><span class="barn">🏡</span><span class="fence"></span></div>
+
+/* Mundo vivo, clima e estações v1.8 */
+.season-strip{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:0 0 9px;padding:8px 10px;border-radius:12px;background:linear-gradient(90deg,#e9f6d8,#fff8df);border:1px solid #d3e7bd;color:#416a3e;font-size:12px;font-weight:850}
+.scenery{transition:filter 2s,background 2s}
+.fruit-tree{position:absolute;z-index:3;left:30%;bottom:15px;font-size:34px;filter:drop-shadow(0 3px 2px #0003);animation:treeSway 3.8s ease-in-out infinite}
+.weather-layer{position:absolute;z-index:5;inset:0;pointer-events:none;opacity:0;transition:opacity 1.2s}
+.scenery.rainy .weather-layer{opacity:1;background:repeating-linear-gradient(105deg,transparent 0 13px,#d8f3ff9c 14px 16px,transparent 17px 27px);background-size:100% 160%;animation:rainFall .55s linear infinite}
+.scenery.rainy{filter:saturate(.78) brightness(.88)}
+.scenery.night{background:linear-gradient(180deg,#172b58 0%,#405c83 49%,#526f55 50%,#315b3c 100%)}
+.scenery.night .sun{background:#f4f0cf;box-shadow:0 0 0 8px #fff5b322,0 0 25px #fff5b3}
+.scenery.night .cloud{filter:brightness(.65)}
+.scenery.night .hill{filter:brightness(.62)}
+.scenery.night .barn,.scenery.night .tree,.scenery.night .fruit-tree{filter:brightness(.78) drop-shadow(0 3px 3px #0005)}
+.scenery.night:after{content:"✦   ·      ✧        ·   ✦";position:absolute;inset:12px 10px auto;color:#fff5c7;font-size:19px;letter-spacing:15px;z-index:2;pointer-events:none}
+.scenery.autumn .hill{filter:hue-rotate(-22deg) saturate(.9)}
+.scenery.winter .hill{filter:hue-rotate(35deg) brightness(1.15)}
+.scenery.summer .sun{box-shadow:0 0 0 12px #ffe27a44,0 0 35px #fff2a6}
+.world-tile.animal-walk{animation:animalStep .45s ease-in-out infinite alternate}
+.world-tile .tile-occupant{z-index:2}
+@keyframes rainFall{to{background-position:0 100%}}
+@keyframes animalStep{to{transform:translateY(-3px) scale(1.04)}}
+@media(max-width:480px){.season-strip{font-size:10px;padding:7px}.fruit-tree{font-size:28px;left:30%}}
+@media(prefers-reduced-motion:reduce){.weather-layer,.fruit-tree,.world-tile.animal-walk{animation:none!important}}
+</style></head><body><main class="wrap"><header><h1>🌾 Fazenda do Jhon</h1><p class="sub">Plante, cuide, colha e transforme sua pequena fazenda em um grande negócio!</p><div class="version">Jogos do Jhon · v1.8</div></header><div class="scenery" id="scenery" aria-label="Paisagem dinâmica da fazenda"><span class="sun"></span><span class="bird bird-one">🕊️</span><span class="bird bird-two">🐦</span><span class="cloud c1">☁️</span><span class="cloud c2">☁️</span><span class="hill h1"></span><span class="hill h2"></span><span class="tree">🌳</span><span class="fruit-tree">🍎</span><span class="windmill">🌬️</span><span class="weather-layer"></span><span class="barn">🏡</span><span class="fence"></span></div>
 <section class="panel world-panel">
+ <div class="season-strip"><span id="seasonLabel">🌱 Primavera</span><span id="weatherLabel">☀️ Tempo bom</span><span id="clockLabel">🕒 12:00</span></div>
  <div class="section-title"><span>🗺️ Explore sua fazenda</span><small id="worldStatus">Você está no campo</small></div>
  <p class="feature-note">Caminhe pelo mapa, visite as construções e explore o lago. Use as setas ou WASD.</p>
  <div id="worldMap" class="world-map" role="grid" aria-label="Mapa explorável da fazenda"></div>
@@ -272,11 +296,32 @@ $('buyTractor').addEventListener('click',()=>{if(state.level<4){$('worldMessage'
 $('driveTractor').addEventListener('click',()=>{if(!state.tractor)return;state.driving=!state.driving;$('worldMessage').textContent=state.driving?'🚜 Você entrou no trator! Agora percorre dois espaços por movimento.':'Você saiu do trator e voltou a caminhar.';renderWorld();save()});
 document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,button'))return;const key=e.key.toLowerCase(),dir={arrowup:'up',w:'up',arrowdown:'down',s:'down',arrowleft:'left',a:'left',arrowright:'right',d:'right'}[key];if(dir){e.preventDefault();movePlayer(dir)}});
 
-function render(){renderWorld();renderStats();renderFarm();renderShop();renderAnimals();renderExtraFeatures();$('log').innerHTML='<b>Diário da fazenda:</b> '+state.log}
+
+let visualWeather='sunny',nextWeatherAt=Date.now()+35000,lastRoamAt=0,roamOffset=0;
+const roamingSpots=[[0,2],[2,3],[4,1],[6,2],[0,4],[4,4],[2,1],[6,4],[1,2],[5,2],[3,0],[0,3]];
+function updateWorldAtmosphere(){
+ const now=new Date(),month=now.getMonth(),hour=now.getHours(),scene=$('scenery');
+ const season=month===11||month<=1?'summer':month<=4?'autumn':month<=7?'winter':'spring';
+ scene.classList.toggle('night',hour<6||hour>=19);
+ scene.classList.toggle('rainy',visualWeather==='rain');
+ scene.classList.toggle('autumn',season==='autumn');scene.classList.toggle('winter',season==='winter');scene.classList.toggle('summer',season==='summer');
+ const names={summer:'☀️ Verão',autumn:'🍂 Outono',winter:'❄️ Inverno',spring:'🌱 Primavera'};
+ $('seasonLabel').textContent=names[season];
+ $('weatherLabel').textContent=visualWeather==='rain'?'🌧️ Chuva leve':'☀️ Tempo bom';
+ $('clockLabel').textContent='🕒 '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+ if(Date.now()>=nextWeatherAt){visualWeather=visualWeather==='rain'?'sunny':(Math.random()<.42?'rain':'sunny');nextWeatherAt=Date.now()+(visualWeather==='rain'?18000:42000);}
+}
+function animateAnimalPositions(){
+ if(Date.now()-lastRoamAt<6500)return;lastRoamAt=Date.now();roamOffset=(roamOffset+1)%roamingSpots.length;
+ const available=roamingSpots.filter(([x,y])=>worldTiles[y*7+x][1]!=='water');
+ animalSpots.splice(0,animalSpots.length,...available.slice(roamOffset).concat(available.slice(0,roamOffset)));
+ renderWorld();
+}
+function render(){updateWorldAtmosphere();renderWorld();renderStats();renderFarm();renderShop();renderAnimals();renderExtraFeatures();$('log').innerHTML='<b>Diário da fazenda:</b> '+state.log}
 function floatText(el,text){const r=el.getBoundingClientRect(),f=document.createElement('span');f.className='float';f.textContent=text;f.style.left=(r.left+r.width/2)+'px';f.style.top=(r.top+r.height/2)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),950)}function confetti(){const colors=['#facc15','#fb7185','#4ade80','#60a5fa','#c084fc'];for(let i=0;i<30;i++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=colors[i%colors.length];p.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),2100)}}function plotAction(i,el){const p=state.plots[i];if(!p.unlock){$('message').textContent='Esse terreno ainda está bloqueado. Continue subindo de nível!';return}if(!p.crop){const c=crop(state.selected);if(state.level<c.unlock){$('message').textContent='Você precisa alcançar o nível '+c.unlock+' para essa semente.';return}if(state.coins<c.seed){$('message').textContent='Moedas insuficientes! Faça uma colheita primeiro.';return}state.coins-=c.seed;p.crop=c.id;p.plantedAt=Date.now();state.log='Você plantou '+c.name+'. Cuide da sua plantação!';$('message').textContent='🌱 '+c.name+' plantado!';$('mascotText').textContent='Boa escolha! Sua '+c.name+' está começando a crescer.';if(el)floatText(el,'🌱 Plantado!');}else if(ready(p)){const c=crop(p.crop);const payout=Math.round(c.sell*(1+state.workers*.05));state.coins+=payout;state.xp+=c.xp;state.harvests++;p.crop=null;p.plantedAt=0;const old=state.level;updateLevel();if(state.level===old){state.log='Você colheu '+c.name+' e ganhou '+payout+' moedas e '+c.xp+' XP (bônus da equipe incluído).';$('message').textContent='🧺 Colheita feita! +'+payout+' moedas.';$('mascotText').textContent='Que bela colheita! Você ganhou moedas e experiência.';if(el){floatText(el,'🪙 +'+payout);confetti();}}}else{$('message').textContent='🌱 '+crop(p.crop).name+' ainda está crescendo. Volte em alguns segundos.'}render();save()}
 function daily(){const today=new Date().toISOString().slice(0,10);if(state.dailyAt===today){$('message').textContent='🎁 Você já pegou o bônus de hoje. Volte amanhã!';return}state.dailyAt=today;state.coins+=25;state.log='Bônus diário recebido: +25 moedas!';$('message').textContent='🎁 Você ganhou 25 moedas!';render();save()}
 function reset(){state={coins:30,level:1,xp:0,harvests:0,animals:[],pets:[],buildings:{house:0,barn:0,coop:0},workers:0,truck:false,deliveries:0,claimedMissions:[],tractor:false,driving:false,player:{x:3,y:3},plots:Array.from({length:9},(_,i)=>({unlock:i<6,crop:null,plantedAt:0})),selected:'wheat',dailyAt:0,log:'Sua nova fazenda está pronta!'};localStorage.removeItem(KEY);$('confirm').classList.add('hidden');render();save();$('message').textContent='Nova fazenda iniciada!'}
 $('daily').addEventListener('click',daily);$('save').addEventListener('click',save);$('reset').addEventListener('click',()=>$('confirm').classList.remove('hidden'));$('cancelReset').addEventListener('click',()=>$('confirm').classList.add('hidden'));$('confirmReset').addEventListener('click',reset);$('closeLevel').addEventListener('click',()=>$('levelup').classList.add('hidden'));
-load();if(!Array.isArray(state.animals))state.animals=[];render();ticker=setInterval(()=>{renderFarm();renderAnimals();},1000);setInterval(()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}},15000);window.addEventListener('pagehide',()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}});
+load();if(!Array.isArray(state.animals))state.animals=[];render();ticker=setInterval(()=>{renderFarm();renderAnimals();updateWorldAtmosphere();animateAnimalPositions();},1000);setInterval(()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}},15000);window.addEventListener('pagehide',()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}});
 })();
 </script></body></html>
