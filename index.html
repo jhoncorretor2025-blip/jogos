@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Jogos do Jhon">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Jogos do Jhon · v4.80</title>
+<title>Jogos do Jhon · v4.81</title>
 <meta property="og:title" content="Jogos do Jhon · Arcade">
 <meta property="og:description" content="Arcade de jogos web do Jhon com jogos para jogar no celular ou PC.">
 <meta property="og:type" content="website">
@@ -702,7 +702,7 @@
     <div class="card" data-category="arcade" data-href="games/duelo-reflexos.html" style="--accent:#22d3ee;--glow:rgba(34,211,238,.20)"><span class="tag new">v1.1</span><span class="ico">⚡</span><p class="name">Duelo de Reflexos <em class="new">NOVO</em></p><p class="desc">Enfrente a IA em três dificuldades ou desafie outra pessoa.</p></div>
     <div class="card" data-category="strategy" data-href="games/conecte-pontos.html" style="--accent:#a78bfa;--glow:rgba(167,139,250,.20)"><span class="tag new">v1.3</span><span class="ico">🔵</span><p class="name">Conecte os Pontos <em class="new">NOVO</em></p><p class="desc">Use dicas, desfaça jogadas e enfrente uma IA com três níveis de estratégia.</p></div>
     <div class="card" data-category="puzzle" data-href="games/acerte-numero.html" style="--accent:#fbbf24;--glow:rgba(251,191,36,.20)"><span class="tag new">v1.1</span><span class="ico">🔢</span><p class="name">Acerte o Número <em class="new">NOVO</em></p><p class="desc">Um jogador escolhe o número secreto e o outro tenta descobrir com dicas de maior ou menor.</p></div>
-    <div class="card" data-category="puzzle" data-href="games/caca-palavras.html" style="--accent:#38bdf8;--glow:rgba(56,189,248,.20)"><span class="tag new">v1.1</span><span class="ico">🔎</span><p class="name">Caça-Palavras <em class="new">NOVO</em></p><p class="desc">Encontre palavras escondidas na horizontal, vertical e diagonal, com desafios de diferentes níveis.</p></div>
+    <div class="card" data-category="puzzle" data-href="games/caca-palavras.html" style="--accent:#38bdf8;--glow:rgba(56,189,248,.20)"><span class="tag">v1.2</span><span class="ico">🔎</span><p class="name">Caça-Palavras <em class="new">NOVO</em></p><p class="desc">Encontre palavras escondidas na horizontal, vertical e diagonal, com desafios de diferentes níveis.</p></div>
     <div class="card" data-category="puzzle" data-href="games/torre-hanoi.html" style="--accent:#a78bfa;--glow:rgba(167,139,250,.20)"><span class="tag new">v1.1</span><span class="ico">🗼</span><p class="name">Torre de Hanói <em class="new">NOVO</em></p><p class="desc">Mova os discos entre três torres sem colocar uma peça maior sobre uma menor.</p></div>
     <div class="card" data-category="strategy" data-href="games/damas.html" style="--accent:#f97316;--glow:rgba(249,115,22,.20)"><span class="tag new">v1.1</span><span class="ico">♟️</span><p class="name">Damas <em class="new">NOVO</em></p><p class="desc">Capture as peças adversárias, faça movimentos estratégicos e coroe suas damas.</p></div>
     <div class="card" data-category="strategy" data-href="games/ludo.html" style="--accent:#22d3ee;--glow:rgba(34,211,238,.20)"><span class="tag new">v1.2</span><span class="ico">🎲</span><p class="name">Ludo <em class="new">NOVO</em></p><p class="desc">Quatro cores, quatro peças por jogador, casas seguras, capturas e tutorial completo para aprender as regras.</p></div>
@@ -1704,7 +1704,7 @@ installBtn.addEventListener('click',async()=>{
  if(deferredInstall){deferredInstall.prompt();const choice=await deferredInstall.userChoice;deferredInstall=null;installBtn.textContent=choice.outcome==='accepted'?'✅ Instalação solicitada':'📲 Instalar app';}
  else alert('Para instalar no celular:\n\nAndroid: abra o menu do navegador e escolha “Instalar aplicativo” ou “Adicionar à tela inicial”.\niPhone/iPad: no Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”.\n\nA opção aparece quando o navegador oferece suporte à instalação.');
 });
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=4.80',{scope:'./',updateViaCache:'none'}).catch(e=>console.warn('PWA: não foi possível registrar o modo offline.',e)))}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=4.81',{scope:'./',updateViaCache:'none'}).catch(e=>console.warn('PWA: não foi possível registrar o modo offline.',e)))}
 renderAll();
 })();
 </script></body>
