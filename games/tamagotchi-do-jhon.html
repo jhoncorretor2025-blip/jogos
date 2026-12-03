@@ -1132,8 +1132,7 @@ function playSound(kind='pop'){
     jumping:[['sweep',0,.18,.09],['thump',.32,.09,.14]],
     vet:[['thump',.05,.07,.10],['thump',.23,.07,.10]],
     clean:[['sweep',0,.52,.13],['sweep',.58,.34,.09]],
-    medicine:[['rattle',0,.18,.10],['tap',.20,.06,.09]],
-    treat:undefined
+    medicine:[['rattle',0,.18,.10],['tap',.20,.06,.09]]
    };
    (noises[kind]||[]).forEach(([type,delay,duration,volume])=>playNoise(ctx,type,now+delay,duration,volume,master));
    if(kind==='vet'){
