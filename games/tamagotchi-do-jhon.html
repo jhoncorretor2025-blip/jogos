@@ -800,7 +800,7 @@ h1{letter-spacing:-1.1px;text-shadow:0 2px 0 #fff8}
 .pet-svg.face-hungry .noggin{animation:svgHungryTilt 2.3s ease-in-out infinite}
 .pet-svg.face-love .noggin{animation:svgHappyHead .6s ease-in-out infinite alternate}
 .pet-svg.face-excited .noggin{animation:svgHappyHead .35s ease-in-out infinite alternate}
-.pet-svg.face-sad .pet-svg .blush{opacity:0}
+.pet-svg.face-sad .blush{opacity:0}
 @keyframes faceSmileEyes{0%,42%,48%,100%{transform:scaleY(.28)}45%{transform:scaleY(.08)}}
 @keyframes faceWideEyes{0%,100%{transform:scale(1.12,1.18)}50%{transform:scale(1.25,1.28)}}
 @keyframes faceSadEyes{0%,100%{transform:scaleY(.68)}50%{transform:scaleY(.48)}}
@@ -859,7 +859,7 @@ function updatePetMood(){
  const p=$('pet'),stage=$('stage'),face=$('petExpression');
  const low=state.hunger<20||state.thirst<20||state.clean<20||state.energy<15||state.health<30||state.happiness<20;
  p.classList.toggle('needs-care',low);p.classList.toggle('mood-happy',state.happiness>=85&&state.health>=65);p.classList.toggle('mood-tired',state.energy<20);p.classList.toggle('mood-sad',state.happiness<25);p.classList.toggle('mood-sick',state.health<35);stage.classList.toggle('scene-needs-care',low);
- const expression=state.sleeping?'sleep':state.health<30?'sick':state.hunger<15?'hungry':state.thirst<15?'thirsty':state.energy<15?'tired':state.happiness<20?'sad':state.clean<15?'dirty':state.happiness>=95?'excited':state.affection>=90&&state.happiness>=70?'love':state.happiness>=80?'happy':'neutral';
+ const expression=state.sleeping?'sleep':state.health<35?'sick':state.hunger<20?'hungry':state.thirst<20?'thirsty':state.energy<20?'tired':state.clean<20?'dirty':state.happiness<25?'sad':state.happiness>=95?'excited':state.affection>=90&&state.happiness>=70?'love':state.happiness>=80?'happy':'neutral';
  const svg=p.querySelector('.pet-svg');
  if(svg){svg.classList.remove('face-neutral','face-sleep','face-sick','face-hungry','face-thirsty','face-tired','face-sad','face-dirty','face-excited','face-love','face-happy');svg.classList.add('face-'+expression);const labels={sleep:'dormindo',sick:'doentinho',hungry:'com fome',thirsty:'com sede',tired:'cansado',sad:'triste',dirty:'desconfortável',excited:'muito feliz',love:'carinhoso',happy:'feliz',neutral:'tranquilo'};svg.setAttribute('aria-label',(state.type==='cat'?'Gatinho':'Cachorrinho')+' '+labels[expression]);}
  p.dataset.expression=expression;
