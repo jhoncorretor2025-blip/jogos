@@ -1309,7 +1309,7 @@ function applyHomeLayout(){
  if(progress&&top){top.appendChild(progress);top.hidden=!(player.plays>0);}
  layout.order.forEach(id=>{
   const def=HOME_SECTION_DEFS.find(item=>item.id===id),node=def&&document.getElementById(def.elementId);if(!node)return;
-  node.hidden=def.required?false:layout.visible[id]===false;main.insertBefore(node,settings);
+  node.hidden=def.required?false:(layout.visible[id]===false||((id==='continue'||id==='popular')&&!(active().plays>0)));main.insertBefore(node,settings);
  });
 }
 
