@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Jogos do Jhon">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Jogos do Jhon · v4.96</title>
+<title>Jogos do Jhon · v4.97</title>
 <meta property="og:title" content="Jogos do Jhon · Arcade">
 <meta property="og:description" content="Arcade de jogos web do Jhon com jogos para jogar no celular ou PC.">
 <meta property="og:type" content="website">
@@ -487,7 +487,7 @@
   @media(max-width:700px){.card .desc{-webkit-line-clamp:1}.search-shell{top:4px}.grid:not(.list):not(.compact){grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:370px){.grid:not(.list):not(.compact){grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:13px 10px}.card .name{font-size:12px}}
 
-/* v4.96 — atmosfera visual, categorias e microinterações */
+/* v4.97 — atmosfera visual, categorias e microinterações */
 .home-hero{position:relative;overflow:hidden;padding:23px 25px 19px;border:1px solid rgba(103,232,249,.20);background:radial-gradient(ellipse at 82% 10%,rgba(34,211,238,.14),transparent 38%),radial-gradient(ellipse at 8% 100%,rgba(167,139,250,.13),transparent 42%),linear-gradient(120deg,#101d32,#0a1220 72%);box-shadow:0 16px 44px rgba(0,0,0,.20)}
 .home-hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.23;background-image:linear-gradient(rgba(103,232,249,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(103,232,249,.13) 1px,transparent 1px);background-size:34px 34px;transform:perspective(260px) rotateX(54deg) scale(1.5);transform-origin:bottom center;mask-image:linear-gradient(to top,#000,transparent 85%)}
 .home-hero h1{font-size:clamp(27px,4vw,38px);margin:4px 0}.home-hero .sub{max-width:680px}
@@ -525,7 +525,7 @@
 .mobile-nav button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .mobile-nav button.active svg{filter:drop-shadow(0 0 5px currentColor)}
 
-/* v4.96 — acabamento premium e revisão mobile */
+/* v4.97 — acabamento premium e revisão mobile */
 :root{--soft-line:rgba(148,163,184,.2)}
 html{overflow-x:hidden;scroll-padding-top:16px}body{overflow-x:hidden}.wrap{width:min(100%,1020px)}
 .hero-kicker{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border:1px solid rgba(103,232,249,.28);border-radius:99px;background:rgba(34,211,238,.08);color:#a5f3fc;font-size:10px;font-weight:900;letter-spacing:1.4px}
@@ -587,7 +587,7 @@ body{padding:14px 12px calc(104px + env(safe-area-inset-bottom))}.wrap{width:100
     <span class="hero-kicker">ARCADE PESSOAL</span>
     <h1>Jogos do Jhon</h1>
     <p class="sub">🎮 Seu cantinho de diversão: escolha um jogo e comece a jogar no celular ou no PC.</p>
-    <div class="version"><span class="dot"></span> Versão <b>v4.96</b> · atualizado em <b>05/12/2026</b></div>
+    <div class="version"><span class="dot"></span> Versão <b>v4.97</b> · atualizado em <b>05/12/2026</b></div>
     <div class="home-hero-actions">
       <a class="primary-cta" href="#catalogStart">🎮 Explorar jogos <span aria-hidden="true">↓</span></a>
       <span class="hero-count" id="heroGameCount">jogos no catálogo</span>
@@ -1134,6 +1134,8 @@ function refreshCardMeta(){
  });
 }
 const catalogOrder=['games/cobra.html','games/velha.html','games/tetris.html','games/palavras-cruzadas.html','games/bubble-shooter.html','games/galaxia-invasora.html','games/batalha-naval.html','games/banco-imobiliario.html','games/forca.html','games/xadrez.html','games/stop.html','games/domino.html','games/sinuca.html','games/detetive.html','games/voo-desafiador.html','games/labirinto.html','games/sudoku.html','games/paciencia.html','games/pinball.html','games/travessia-maluca.html','games/resta-um.html','games/duelo-reflexos.html','games/conecte-pontos.html','games/acerte-numero.html','games/caca-palavras.html','games/torre-hanoi.html','games/damas.html','games/ludo.html','games/tower-defense.html','games/jewel-match.html','games/memoria.html?build=memory-2.1-20261125','games/conecte-cores.html','games/reversi.html','games/arkanoid.html','games/corte-frutas.html','games/salto-infinito.html','games/arena-bombas.html','games/ritmo-neon.html','games/arena-tanques.html','games/2048.html','games/corrida.html','ninja_forest_run_v4_10.html','games/caminhoneiro.html','games/campo-minado.html','games/mancala.html'];
+// Ordem editorial definida pelo Jhon: não marca jogos como favoritos.
+const jhonPriorityOrder=['games/tamagotchi-do-jhon.html?v=2.6','games/fazenda-do-jhon.html','games/forca.html','games/xadrez.html','games/stop.html','games/domino.html','games/sinuca.html','games/caca-palavras.html','games/damas.html','games/tower-defense.html','games/conecte-cores.html'];
 let filter='all';
 const VIEW_KEY='jhonArcadeViewV1';
 const SORT_KEY='jhonArcadeSortV1';
@@ -1299,7 +1301,10 @@ function renderCards(){
   if(sortMode==='least')return ap-bp||catalogOrder.indexOf(ah)-catalogOrder.indexOf(bh);
   if(sortMode==='recent'){const ar=p.recent.indexOf(ah),br=p.recent.indexOf(bh);return (ar<0?999:ar)-(br<0?999:br)||catalogOrder.indexOf(ah)-catalogOrder.indexOf(bh)}
   if(sortMode==='az')return ahName(ah).localeCompare(ahName(bh),'pt-BR')||catalogOrder.indexOf(ah)-catalogOrder.indexOf(bh);
-  return catalogOrder.indexOf(ah)-catalogOrder.indexOf(bh);
+  const aj=jhonPriorityOrder.indexOf(ah),bj=jhonPriorityOrder.indexOf(bh);
+  if(aj!==bj){if(aj<0)return 1;if(bj<0)return -1;return aj-bj}
+  if(aj>=0)return aj-bj;
+  return bp-ap||catalogOrder.indexOf(ah)-catalogOrder.indexOf(bh);
  });
  ordered.forEach(card=>grid.appendChild(card));
  const sortSelect=document.getElementById('sortGames');if(sortSelect)sortSelect.value=sortMode;
@@ -1622,7 +1627,7 @@ function validateBackup(raw){
 }
 function exportBackup(){
  try{
-  const backup={format:BACKUP_FORMAT,schemaVersion:BACKUP_SCHEMA,appVersion:'v4.96',createdAt:new Date().toISOString(),payload:{family:JSON.parse(JSON.stringify(family)),viewMode,gameStorage:collectGameStorage()}};
+  const backup={format:BACKUP_FORMAT,schemaVersion:BACKUP_SCHEMA,appVersion:'v4.97',createdAt:new Date().toISOString(),payload:{family:JSON.parse(JSON.stringify(family)),viewMode,gameStorage:collectGameStorage()}};
   const content=JSON.stringify(backup,null,2),blob=new Blob([content],{type:'application/json'});
   if(blob.size>MAX_BACKUP_BYTES)throw new Error('O backup ultrapassa 2 MB.');
   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='jogos-do-jhon-backup-'+new Date().toISOString().slice(0,10)+'.json';
