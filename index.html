@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Jogos do Jhon">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Jogos do Jhon · v4.94</title>
+<title>Jogos do Jhon · v4.95</title>
 <meta property="og:title" content="Jogos do Jhon · Arcade">
 <meta property="og:description" content="Arcade de jogos web do Jhon com jogos para jogar no celular ou PC.">
 <meta property="og:type" content="website">
@@ -477,7 +477,7 @@
   @media(max-width:700px){.card .desc{-webkit-line-clamp:1}.search-shell{top:4px}.grid:not(.list):not(.compact){grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:370px){.grid:not(.list):not(.compact){grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:13px 10px}.card .name{font-size:12px}}
 
-/* v4.94 — atmosfera visual, categorias e microinterações */
+/* v4.95 — atmosfera visual, categorias e microinterações */
 .home-hero{position:relative;overflow:hidden;padding:23px 25px 19px;border:1px solid rgba(103,232,249,.20);background:radial-gradient(ellipse at 82% 10%,rgba(34,211,238,.14),transparent 38%),radial-gradient(ellipse at 8% 100%,rgba(167,139,250,.13),transparent 42%),linear-gradient(120deg,#101d32,#0a1220 72%);box-shadow:0 16px 44px rgba(0,0,0,.20)}
 .home-hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.23;background-image:linear-gradient(rgba(103,232,249,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(103,232,249,.13) 1px,transparent 1px);background-size:34px 34px;transform:perspective(260px) rotateX(54deg) scale(1.5);transform-origin:bottom center;mask-image:linear-gradient(to top,#000,transparent 85%)}
 .home-hero h1{font-size:clamp(27px,4vw,38px);margin:4px 0}.home-hero .sub{max-width:680px}
@@ -514,6 +514,60 @@
 
 .mobile-nav button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .mobile-nav button.active svg{filter:drop-shadow(0 0 5px currentColor)}
+
+/* v4.95 — acabamento premium e revisão mobile */
+:root{--soft-line:rgba(148,163,184,.2)}
+html{overflow-x:hidden;scroll-padding-top:16px}body{overflow-x:hidden}.wrap{width:min(100%,1020px)}
+.hero-kicker{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border:1px solid rgba(103,232,249,.28);border-radius:99px;background:rgba(34,211,238,.08);color:#a5f3fc;font-size:10px;font-weight:900;letter-spacing:1.4px}
+.hero-kicker:before{content:"";width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 9px #34d399}
+.home-hero:after{content:"";position:absolute;right:-35px;top:-65px;width:210px;height:210px;border:1px solid rgba(103,232,249,.12);border-radius:50%;box-shadow:0 0 0 22px rgba(103,232,249,.025),0 0 0 48px rgba(167,139,250,.025);pointer-events:none}
+.home-hero-actions{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:15px}
+.primary-cta{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:10px 16px;border:1px solid rgba(103,232,249,.45);border-radius:12px;background:linear-gradient(110deg,rgba(34,211,238,.2),rgba(167,139,250,.18));color:#e0f2fe;text-decoration:none;font-size:13px;font-weight:850;box-shadow:0 8px 22px rgba(34,211,238,.1)}
+.primary-cta:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(34,211,238,.2)}.hero-count{color:#94a3b8;font-size:11px}
+.game-cover{position:relative;display:grid;place-items:center;isolation:isolate;border-bottom:1px solid rgba(255,255,255,.08);overflow:hidden}
+.game-cover:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 1px,transparent 1px 13px),radial-gradient(circle at 50% 110%,var(--accent,#22d3ee),transparent 65%);opacity:.38}
+.game-cover:after{content:"";position:absolute;right:-22px;top:-34px;width:100px;height:100px;border:1px solid rgba(255,255,255,.16);border-radius:28px;transform:rotate(35deg);box-shadow:0 0 0 12px rgba(255,255,255,.025),0 0 0 25px rgba(255,255,255,.02);pointer-events:none}
+.game-cover .ico{display:grid;place-items:center;margin:0;background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.2);text-shadow:0 5px 16px rgba(0,0,0,.4)}
+.cover-puzzle{--accent:#34d399}.cover-strategy{--accent:#60a5fa}.cover-action{--accent:#fb7185}.cover-racing{--accent:#22d3ee}.cover-arcade{--accent:#a78bfa}.cover-board{--accent:#fbbf24}.cover-cards{--accent:#f472b6}.cover-senior{--accent:#a3e635}
+.card{border-radius:18px;box-shadow:0 7px 22px rgba(0,0,0,.12)}.card-link{min-width:0}.card .name{overflow-wrap:anywhere}
+.profile-item{background:linear-gradient(145deg,rgba(34,211,238,.055),rgba(167,139,250,.045));border-color:var(--soft-line)}
+.profile-choice{min-height:44px!important;border-radius:10px!important;font-weight:800!important}.profile-item .profile-choice.active{color:#a5f3fc!important}.profile-action{min-width:40px;min-height:40px;border-radius:11px}
+.achievement{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(30,41,59,.92),rgba(12,20,34,.92));border-color:rgba(148,163,184,.18);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.achievement:not(.locked){border-color:rgba(251,191,36,.38);background:linear-gradient(135deg,rgba(120,83,20,.22),rgba(17,27,45,.94))}
+.achievement:not(.locked):before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent,rgba(255,255,255,.06),transparent);transform:translateX(-110%);animation:medal-shine 4.5s ease-in-out infinite}
+.achievement .medal{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border:1px solid rgba(251,191,36,.28);border-radius:13px;background:rgba(251,191,36,.09);font-size:24px}
+.achievement.locked .medal{border-color:rgba(148,163,184,.15);background:rgba(148,163,184,.06)}.achievement:hover{transform:translateY(-2px);border-color:rgba(251,191,36,.5)}
+.stat{background:linear-gradient(145deg,rgba(34,211,238,.07),rgba(167,139,250,.045));border-color:var(--soft-line)}.stat b{font-variant-numeric:tabular-nums}
+.category-chip{min-height:62px;border-color:rgba(148,163,184,.18);background:linear-gradient(145deg,rgba(24,39,62,.94),rgba(12,21,36,.94))}
+.category-chip .cat-icon{display:grid;place-items:center;width:35px;height:35px;border-radius:11px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+.category-chip.active .cat-icon{background:rgba(34,211,238,.13);border-color:rgba(34,211,238,.25)}
+.favorite-tile,.continue-tile,.popular-tile{border-color:rgba(148,163,184,.19);box-shadow:0 7px 20px rgba(0,0,0,.12)}
+.search-shell:focus-within{border-color:rgba(34,211,238,.58);box-shadow:0 0 0 3px rgba(34,211,238,.08)}.searchbox{min-height:48px}
+.toolbtn,.filter,.sort-control,.search-clear{min-height:40px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(34,211,238,.9);outline-offset:3px}
+.mobile-nav button{min-height:48px}.mobile-nav button svg{width:21px;height:21px}
+@keyframes medal-shine{0%,70%,100%{transform:translateX(-110%)}85%{transform:translateX(110%)}}
+@media(max-width:700px){
+body{padding:14px 12px calc(104px + env(safe-area-inset-bottom))}.wrap{width:100%}header{margin-bottom:14px}
+.home-hero{padding:20px 13px 16px}.home-hero .sub{font-size:13px;line-height:1.5}.home-hero:after{right:-78px;opacity:.65}
+.home-hero-actions{gap:8px;margin-top:12px}.primary-cta{min-height:46px;flex:1 1 100%;justify-content:center}.hero-count{font-size:10px}
+#topProgress{margin-bottom:12px}.gamification-panel{padding:13px!important}.level-head{gap:10px}.level-emblem{flex:0 0 44px;width:44px;height:44px}
+.mission-list{grid-template-columns:1fr!important}.section-head{gap:8px}.section-head h2,.catalog-title{font-size:15px}
+.category-nav{gap:7px}.category-chip{flex-basis:108px;min-height:68px}.grid:not(.list):not(.compact){gap:9px}
+.grid:not(.list):not(.compact) .card{padding:11px 10px 12px;border-radius:15px}.game-cover{height:100px}
+.game-cover .ico{width:62px;height:62px;border-radius:18px;font-size:38px}.card .name{font-size:12.5px;line-height:1.3}
+.card .desc{font-size:11px;line-height:1.4}.card-meta{gap:4px;margin-top:8px;font-size:10px}.meta-pill{padding:3px 6px}
+.favbtn{right:8px;top:39px;min-width:34px;min-height:34px}.card-link:after{right:6px;bottom:6px}
+.spotlight-copy{min-width:0}.spotlight-copy h3{overflow-wrap:anywhere}.spotlight-play,.continue-play{min-height:42px}
+.profile-choices{gap:7px}.profile-item{flex-basis:100%;padding:5px}.achievement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.achievement{min-width:0;padding:8px;gap:7px}.achievement .medal{flex-basis:34px;width:34px;height:34px;font-size:20px}
+.achievement b{font-size:11px}.achievement small{font-size:9px}.settings-grid,.data-actions{grid-template-columns:1fr}
+.feature-panel summary{min-height:48px}.mobile-nav{left:8px;right:8px;bottom:max(7px,env(safe-area-inset-bottom));padding:6px;gap:3px}
+}
+@media(max-width:380px){body{padding-left:9px;padding-right:9px}.grid:not(.list):not(.compact) .card{padding:10px 8px}.game-cover{height:88px}.game-cover .ico{width:56px;height:56px;font-size:34px}.card .name{font-size:11.5px}.achievement-grid{grid-template-columns:1fr}.category-chip{flex-basis:100px}.mobile-nav{left:6px;right:6px}}
+@media(hover:none){.card:hover,.card:focus-within,.category-chip:hover,.favorite-tile:hover,.continue-tile:hover,.popular-tile:hover{transform:none}.card-link:after{opacity:0}.card:active{transform:scale(.985);border-color:var(--accent,#22d3ee)}}
+@media(prefers-reduced-motion:reduce){.achievement:not(.locked):before{animation:none}}
+
 </style>
 </head>
 <body>
@@ -523,7 +577,7 @@
     <span class="hero-kicker">ARCADE PESSOAL</span>
     <h1>Jogos do Jhon</h1>
     <p class="sub">🎮 Seu cantinho de diversão: escolha um jogo e comece a jogar no celular ou no PC.</p>
-    <div class="version"><span class="dot"></span> Versão <b>v4.94</b> · atualizado em <b>05/12/2026</b></div>
+    <div class="version"><span class="dot"></span> Versão <b>v4.95</b> · atualizado em <b>05/12/2026</b></div>
     <div class="home-hero-actions">
       <a class="primary-cta" href="#catalogStart">🎮 Explorar jogos <span aria-hidden="true">↓</span></a>
       <span class="hero-count" id="heroGameCount">jogos no catálogo</span>
@@ -1536,7 +1590,7 @@ function validateBackup(raw){
 }
 function exportBackup(){
  try{
-  const backup={format:BACKUP_FORMAT,schemaVersion:BACKUP_SCHEMA,appVersion:'v4.94',createdAt:new Date().toISOString(),payload:{family:JSON.parse(JSON.stringify(family)),viewMode,gameStorage:collectGameStorage()}};
+  const backup={format:BACKUP_FORMAT,schemaVersion:BACKUP_SCHEMA,appVersion:'v4.95',createdAt:new Date().toISOString(),payload:{family:JSON.parse(JSON.stringify(family)),viewMode,gameStorage:collectGameStorage()}};
   const content=JSON.stringify(backup,null,2),blob=new Blob([content],{type:'application/json'});
   if(blob.size>MAX_BACKUP_BYTES)throw new Error('O backup ultrapassa 2 MB.');
   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='jogos-do-jhon-backup-'+new Date().toISOString().slice(0,10)+'.json';
