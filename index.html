@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Jogos do Jhon">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Jogos do Jhon · v4.95</title>
+<title>Jogos do Jhon · v4.96</title>
 <meta property="og:title" content="Jogos do Jhon · Arcade">
 <meta property="og:description" content="Arcade de jogos web do Jhon com jogos para jogar no celular ou PC.">
 <meta property="og:type" content="website">
@@ -211,6 +211,16 @@
   .recommendations-section,.category-section,.menu-tools,#catalogSection{scroll-margin-top:18px}
   .recommendation-card{min-height:78px}
   .spotlight-section,.continue-section,.popular-section{margin:16px 0 20px}
+  .special-games-section{margin:16px 0 20px}
+  .special-games-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .special-game-card{display:flex;align-items:center;gap:12px;min-width:0;padding:14px;border:1px solid rgba(167,139,250,.28);border-radius:15px;background:linear-gradient(135deg,rgba(167,139,250,.12),rgba(34,211,238,.06));color:var(--txt);text-decoration:none;transition:transform .16s ease,border-color .16s ease}
+  .special-game-card:hover,.special-game-card:focus-visible{transform:translateY(-2px);border-color:var(--a2);outline:2px solid transparent}
+  .special-game-icon{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:13px;background:rgba(255,255,255,.07);font-size:28px}
+  .special-game-copy{display:grid;gap:4px;min-width:0}
+  .special-game-copy b{font-size:14px}
+  .special-game-copy small{color:var(--muted);font-size:11px;line-height:1.35}
+  .special-game-arrow{margin-left:auto;color:#c4b5fd;font-size:19px}
+  @media(max-width:560px){.special-games-grid{grid-template-columns:1fr}.special-game-card{min-height:72px}}
   .spotlight-card{position:relative;display:flex;align-items:center;gap:18px;min-height:150px;padding:20px;border:1px solid rgba(34,211,238,.25);border-radius:18px;overflow:hidden;background:radial-gradient(260px 150px at 12% 20%,rgba(34,211,238,.17),transparent 75%),linear-gradient(130deg,#14243b,#0b1322)}
   .spotlight-art{display:grid;place-items:center;flex:0 0 104px;width:104px;height:104px;border-radius:24px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);font-size:58px}
   .spotlight-copy{min-width:0;flex:1}.spotlight-copy h3{margin:0 0 5px;font-size:20px}.spotlight-copy p{margin:0 0 12px;color:var(--muted);font-size:12px;line-height:1.5}
@@ -477,7 +487,7 @@
   @media(max-width:700px){.card .desc{-webkit-line-clamp:1}.search-shell{top:4px}.grid:not(.list):not(.compact){grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:370px){.grid:not(.list):not(.compact){grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:13px 10px}.card .name{font-size:12px}}
 
-/* v4.95 — atmosfera visual, categorias e microinterações */
+/* v4.96 — atmosfera visual, categorias e microinterações */
 .home-hero{position:relative;overflow:hidden;padding:23px 25px 19px;border:1px solid rgba(103,232,249,.20);background:radial-gradient(ellipse at 82% 10%,rgba(34,211,238,.14),transparent 38%),radial-gradient(ellipse at 8% 100%,rgba(167,139,250,.13),transparent 42%),linear-gradient(120deg,#101d32,#0a1220 72%);box-shadow:0 16px 44px rgba(0,0,0,.20)}
 .home-hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.23;background-image:linear-gradient(rgba(103,232,249,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(103,232,249,.13) 1px,transparent 1px);background-size:34px 34px;transform:perspective(260px) rotateX(54deg) scale(1.5);transform-origin:bottom center;mask-image:linear-gradient(to top,#000,transparent 85%)}
 .home-hero h1{font-size:clamp(27px,4vw,38px);margin:4px 0}.home-hero .sub{max-width:680px}
@@ -515,7 +525,7 @@
 .mobile-nav button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .mobile-nav button.active svg{filter:drop-shadow(0 0 5px currentColor)}
 
-/* v4.95 — acabamento premium e revisão mobile */
+/* v4.96 — acabamento premium e revisão mobile */
 :root{--soft-line:rgba(148,163,184,.2)}
 html{overflow-x:hidden;scroll-padding-top:16px}body{overflow-x:hidden}.wrap{width:min(100%,1020px)}
 .hero-kicker{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border:1px solid rgba(103,232,249,.28);border-radius:99px;background:rgba(34,211,238,.08);color:#a5f3fc;font-size:10px;font-weight:900;letter-spacing:1.4px}
@@ -577,7 +587,7 @@ body{padding:14px 12px calc(104px + env(safe-area-inset-bottom))}.wrap{width:100
     <span class="hero-kicker">ARCADE PESSOAL</span>
     <h1>Jogos do Jhon</h1>
     <p class="sub">🎮 Seu cantinho de diversão: escolha um jogo e comece a jogar no celular ou no PC.</p>
-    <div class="version"><span class="dot"></span> Versão <b>v4.95</b> · atualizado em <b>05/12/2026</b></div>
+    <div class="version"><span class="dot"></span> Versão <b>v4.96</b> · atualizado em <b>05/12/2026</b></div>
     <div class="home-hero-actions">
       <a class="primary-cta" href="#catalogStart">🎮 Explorar jogos <span aria-hidden="true">↓</span></a>
       <span class="hero-count" id="heroGameCount">jogos no catálogo</span>
@@ -589,6 +599,21 @@ body{padding:14px 12px calc(104px + env(safe-area-inset-bottom))}.wrap{width:100
   <section class="spotlight-section compact-spotlight" id="featuredSection" data-home-section="featured" aria-label="Jogo em destaque">
     <div class="section-head"><div><h2>🌟 Jogo em destaque</h2><p>Uma sugestão para começar a diversão.</p></div></div>
     <div class="spotlight-card" id="spotlightCard"></div>
+  </section>
+  <section class="special-games-section" id="specialGamesSection" aria-label="Jogos especiais">
+    <div class="section-head"><div><h2>💜 Seus jogos especiais</h2><p>Mioquinha e seu bichinho virtual sempre à mão.</p></div></div>
+    <div class="special-games-grid">
+      <a class="special-game-card" href="https://jhoncorretor2025-blip.github.io/teste/" aria-label="Jogar Mioquinha">
+        <span class="special-game-icon" aria-hidden="true">🐍</span>
+        <span class="special-game-copy"><b>Mioquinha</b><small>Seu jogo da cobrinha</small></span>
+        <span class="special-game-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="special-game-card" href="./games/tamagotchi-do-jhon.html?v=2.6" aria-label="Jogar Meu Bichinho Virtual">
+        <span class="special-game-icon" aria-hidden="true">🐾</span>
+        <span class="special-game-copy"><b>Meu Bichinho Virtual</b><small>Cuide, brinque e acompanhe seu pet</small></span>
+        <span class="special-game-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
   </section>
   <section class="continue-section" id="continueSection" data-home-section="continue" aria-label="Continuar jogando">
     <div class="section-head"><div><h2>▶️ Continuar jogando</h2><p id="continueCaption">Retome de onde você parou.</p></div></div>
@@ -1294,12 +1319,19 @@ function renderCards(){
 
 function renderSpotlight(){
  const box=document.getElementById('spotlightCard');if(!box)return;
- const featured=names.find(g=>g.href==='games/2048.html')||names[0];if(!featured)return;
+ if(!names.length)return;
+ const storageKey='jogosJhon:lastRandomSpotlight';
+ let previous='';
+ try{previous=localStorage.getItem(storageKey)||''}catch(error){console.info('Preferência de destaque aleatório indisponível.',error)}
+ let candidates=names.filter(game=>game.href!==previous);
+ if(!candidates.length)candidates=names;
+ const featured=candidates[Math.floor(Math.random()*candidates.length)];
+ try{localStorage.setItem(storageKey,featured.href)}catch(error){console.info('Não foi possível salvar o último destaque.',error)}
  const meta=getGameMeta(featured);box.innerHTML='';
- const art=document.createElement('div');art.className='spotlight-art board-preview';art.setAttribute('role','img');art.setAttribute('aria-label','Prévia do tabuleiro do 2048');[2,4,0,0,0,8,2,0,0,0,16,0,0,0,0,32].forEach(value=>{const cell=document.createElement('span');cell.className=value?'tile-'+Math.min(value,32):'tile-empty';cell.textContent=value||'';art.appendChild(cell)});
+ const art=document.createElement('div');art.className='spotlight-art';art.setAttribute('role','img');art.setAttribute('aria-label','Ícone do jogo '+featured.name);art.textContent=featured.icon||'🎮';
  const copy=document.createElement('div');copy.className='spotlight-copy';
  const title=document.createElement('h3');title.textContent=featured.name;
- const desc=document.createElement('p');desc.textContent=(categories[featured.cat]||'Jogo')+' · '+META_LABELS.duration[meta.duration]+' · '+META_LABELS.difficulty[meta.difficulty]+'. Uma boa escolha para experimentar hoje.';
+ const desc=document.createElement('p');desc.textContent=(categories[featured.cat]||'Jogo')+' · '+META_LABELS.duration[meta.duration]+' · '+META_LABELS.difficulty[meta.difficulty]+'. Escolhido aleatoriamente para esta visita.';
  const button=document.createElement('button');button.type='button';button.className='spotlight-play';button.textContent='▶ Jogar agora';button.addEventListener('click',()=>launch(featured.href));
  copy.append(title,desc,button);box.append(art,copy);
 }
@@ -1590,7 +1622,7 @@ function validateBackup(raw){
 }
 function exportBackup(){
  try{
-  const backup={format:BACKUP_FORMAT,schemaVersion:BACKUP_SCHEMA,appVersion:'v4.95',createdAt:new Date().toISOString(),payload:{family:JSON.parse(JSON.stringify(family)),viewMode,gameStorage:collectGameStorage()}};
+  const backup={format:BACKUP_FORMAT,schemaVersion:BACKUP_SCHEMA,appVersion:'v4.96',createdAt:new Date().toISOString(),payload:{family:JSON.parse(JSON.stringify(family)),viewMode,gameStorage:collectGameStorage()}};
   const content=JSON.stringify(backup,null,2),blob=new Blob([content],{type:'application/json'});
   if(blob.size>MAX_BACKUP_BYTES)throw new Error('O backup ultrapassa 2 MB.');
   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='jogos-do-jhon-backup-'+new Date().toISOString().slice(0,10)+'.json';
