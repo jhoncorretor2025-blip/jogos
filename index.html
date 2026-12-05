@@ -506,6 +506,11 @@
 .continue-tile:hover,.popular-tile:hover{transform:translateY(-3px);border-color:rgba(103,232,249,.5);box-shadow:0 10px 24px rgba(0,0,0,.2)}
 @media(max-width:560px){.home-hero{padding:19px 15px 16px}.spotlight-card{min-height:96px;padding:11px;gap:10px}.spotlight-art{flex-basis:70px;width:70px;height:72px;font-size:34px}.game-cover{height:104px}.game-cover .ico{width:64px;height:64px;font-size:40px}.card-link:after{opacity:1;transform:none;right:7px;bottom:7px;padding:4px 6px;font-size:8px}}
 @media(prefers-reduced-motion:reduce){.card,.game-cover .ico,.mission-item,.continue-tile,.popular-tile{transition:none!important}}
+
+.board-preview{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:4px;padding:7px;flex-basis:106px;width:106px;height:106px;border-radius:14px;background:#bbada0;border:1px solid rgba(255,255,255,.2);box-shadow:0 8px 22px #0005}
+.board-preview span{display:grid;place-items:center;border-radius:5px;background:rgba(238,228,218,.30);font-size:13px;font-weight:900;color:#776e65}
+.board-preview .tile-2{background:#eee4da}.board-preview .tile-4{background:#ede0c8}.board-preview .tile-8{background:#f2b179;color:#fff}.board-preview .tile-16{background:#f59563;color:#fff}.board-preview .tile-32{background:#f67c5f;color:#fff}
+@media(max-width:560px){.board-preview{flex-basis:76px;width:76px;height:76px;gap:3px;padding:5px}.board-preview span{font-size:9px}}
 </style>
 </head>
 <body>
@@ -1234,7 +1239,7 @@ function renderSpotlight(){
  const box=document.getElementById('spotlightCard');if(!box)return;
  const featured=names.find(g=>g.href==='games/2048.html')||names[0];if(!featured)return;
  const meta=getGameMeta(featured);box.innerHTML='';
- const art=document.createElement('div');art.className='spotlight-art';art.textContent=featured.icon;
+ const art=document.createElement('div');art.className='spotlight-art board-preview';art.setAttribute('role','img');art.setAttribute('aria-label','Prévia do tabuleiro do 2048');[2,4,0,0,0,8,2,0,0,0,16,0,0,0,0,32].forEach(value=>{const cell=document.createElement('span');cell.className=value?'tile-'+Math.min(value,32):'tile-empty';cell.textContent=value||'';art.appendChild(cell)});
  const copy=document.createElement('div');copy.className='spotlight-copy';
  const title=document.createElement('h3');title.textContent=featured.name;
  const desc=document.createElement('p');desc.textContent=(categories[featured.cat]||'Jogo')+' · '+META_LABELS.duration[meta.duration]+' · '+META_LABELS.difficulty[meta.difficulty]+'. Uma boa escolha para experimentar hoje.';
