@@ -2,7 +2,7 @@ const CACHE_NAME="jogos-do-jhon-v4.96";
 const CORE=[
  "./",
  "./index.html",
- "./index.html?v=4.95",
+ "./index.html?v=4.96",
  "./novidades.html",
  "./manifest.webmanifest",
  "./arcade-common.js",
