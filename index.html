@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Jogos do Jhon">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Jogos do Jhon · v4.92</title>
+<title>Jogos do Jhon · v4.93</title>
 <meta property="og:title" content="Jogos do Jhon · Arcade">
 <meta property="og:description" content="Arcade de jogos web do Jhon com jogos para jogar no celular ou PC.">
 <meta property="og:type" content="website">
@@ -18,12 +18,14 @@
 <link rel="apple-touch-icon" href="./icons/arcade-icon.svg">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Jhon">
-<meta property="og:image" content="https://jhoncorretor2025-blip.github.io/jogos/icons/arcade-icon.svg">
+<meta property="og:image" content="https://jhoncorretor2025-blip.github.io/jogos/og-arcade.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logo do arcade Jogos do Jhon">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Jogos do Jhon · Arcade">
 <meta name="twitter:description" content="Arcade de jogos web com jogos gratuitos para jogar no celular ou PC.">
-<meta name="twitter:image" content="https://jhoncorretor2025-blip.github.io/jogos/icons/arcade-icon.svg">
+<meta name="twitter:image" content="https://jhoncorretor2025-blip.github.io/jogos/og-arcade.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Jogos do Jhon","description":"Arcade de jogos web com jogos gratuitos para jogar no celular ou PC.","url":"https://jhoncorretor2025-blip.github.io/jogos/index.html","applicationCategory":"Game","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}
 </script>
@@ -459,6 +461,23 @@
 .hidden-game-row:last-child{border-bottom:0}
 .hidden-game-row button{border:1px solid #334155;border-radius:8px;background:#0b1220;color:#a5f3fc;padding:6px 9px;cursor:pointer}
 @media(max-width:700px){.hidebtn{right:9px;top:78px;font-size:11px;padding:5px 7px}}
+
+  /* v4.93 — navegação rápida, estados vazios e mobile */
+  .compact-spotlight .spotlight-card{min-height:104px;padding:13px 16px;gap:12px}
+  .compact-spotlight .spotlight-art{width:70px;height:70px;flex-basis:70px;font-size:40px;border-radius:17px}
+  .compact-spotlight .spotlight-copy h3{font-size:16px}
+  .compact-spotlight .spotlight-copy p{display:none}
+  .compact-spotlight .spotlight-play{min-height:42px;padding:10px 18px;font-size:13px}
+  #topProgress{margin:0 0 14px}
+  #topProgress[hidden]{display:none}
+  #topProgress .gamification-panel{margin:0}
+  .search-shell{position:sticky;top:8px;z-index:50;padding:5px;border:1px solid rgba(51,65,85,.7);border-radius:16px;background:rgba(7,11,20,.92);backdrop-filter:blur(14px)}
+  .card .desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .changelog-link{margin:12px 0 0;font-size:13px}
+  .changelog-link a{color:#67e8f9;font-weight:800;text-decoration:none}
+  .changelog-link a:hover{text-decoration:underline}
+  @media(max-width:700px){.card .desc{-webkit-line-clamp:1}.search-shell{top:4px}.grid:not(.list):not(.compact){grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:370px){.grid:not(.list):not(.compact){grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:13px 10px}.card .name{font-size:12px}}
 </style>
 </head>
 <body>
@@ -468,15 +487,16 @@
     <span class="hero-kicker">ARCADE PESSOAL</span>
     <h1>Jogos do Jhon</h1>
     <p class="sub">🎮 Seu cantinho de diversão: escolha um jogo e comece a jogar no celular ou no PC.</p>
-    <div class="version"><span class="dot"></span> Versão <b>v4.92</b> · atualizado em <b>29/11/2026</b></div>
+    <div class="version"><span class="dot"></span> Versão <b>v4.93</b> · atualizado em <b>05/12/2026</b></div>
     <div class="home-hero-actions">
       <a class="primary-cta" href="#catalogStart">🎮 Explorar jogos <span aria-hidden="true">↓</span></a>
       <span class="hero-count" id="heroGameCount">jogos no catálogo</span>
     </div>
   </header>
+  <section id="topProgress" class="top-progress" aria-label="Progresso do jogador"></section>
   <main id="mainContent">
     <p class="save-feedback" id="profileSaveFeedback" hidden role="status" aria-live="polite" aria-atomic="true"></p>
-  <section class="spotlight-section" id="featuredSection" data-home-section="featured" aria-label="Jogo em destaque">
+  <section class="spotlight-section compact-spotlight" id="featuredSection" data-home-section="featured" aria-label="Jogo em destaque">
     <div class="section-head"><div><h2>🌟 Jogo em destaque</h2><p>Uma sugestão para começar a diversão.</p></div></div>
     <div class="spotlight-card" id="spotlightCard"></div>
   </section>
@@ -554,7 +574,7 @@
     <div class="card" data-category="puzzle" data-href="games/2048.html" style="--accent:#fbbf24;--glow:rgba(251,191,36,.20)">
       <span class="tag new">v1.3</span>
       <span class="ico">🧩</span>
-      <p class="name">2048 <em class="new">NOVO</em></p>
+      <p class="name">2048 </p>
       <p class="desc">Combine peças iguais, use desfazer e continue até 4096.</p>
     </div>
 
@@ -575,20 +595,20 @@
     <div class="card" data-category="puzzle" data-href="games/detetive.html" style="--accent:#fbbf24;--glow:rgba(251,191,36,.18)">
       <span class="tag new">v1.2</span>
       <span class="ico">🕵️</span>
-      <p class="name">Detetive <em class="new">NOVO</em></p>
+      <p class="name">Detetive </p>
       <p class="desc">Investigue pistas, elimine opções, peça dicas e some pontos.</p>
     </div>
 
     <div class="card" data-category="racing" data-href="games/corrida.html" style="--accent:#22d3ee;--glow:rgba(34,211,238,.20)">
       <span class="tag new">v1.1</span>
       <span class="ico">🏎️</span>
-      <p class="name">Corrida Infinita <em class="new">NOVO</em></p>
+      <p class="name">Corrida Infinita </p>
       <p class="desc">Desvie dos carros, pegue moedas e bata seu recorde.</p>
     </div>
     <div class="card" data-category="racing" data-href="games/caminhoneiro.html" style="--accent:#f59e0b;--glow:rgba(245,158,11,.20)">
       <span class="tag new">v1.5</span>
       <span class="ico">🚛</span>
-      <p class="name">Caminhoneiro – Entrega na Estrada <em class="new">NOVO</em></p>
+      <p class="name">Caminhoneiro – Entrega na Estrada </p>
       <p class="desc">Transporte cargas, desvie do trânsito, cuide do combustível e complete fretes para ganhar dinheiro.</p>
     </div>
 
@@ -637,7 +657,7 @@
     <div class="card" data-category="arcade" data-href="games/tetris.html" style="--accent:#22d3ee;--glow:rgba(34,211,238,.20)">
       <span class="tag new">v2.3</span>
       <span class="ico">🧱</span>
-      <p class="name">Tetris Neon <em class="new">NOVO</em></p>
+      <p class="name">Tetris Neon </p>
       <p class="desc">Encaixe peças. No celular, use o joystick e os botões fixos para girar, descer e derrubar.</p>
     </div>
 
@@ -658,14 +678,14 @@
     <div class="card" data-category="puzzle" data-href="games/sudoku.html" style="--accent:#34d399;--glow:rgba(52,211,153,.20)">
       <span class="tag new">v1.1</span>
       <span class="ico">🔢</span>
-      <p class="name">Sudoku <em class="new">NOVO</em></p>
+      <p class="name">Sudoku </p>
       <p class="desc">Complete a grade de 9×9. Escolha entre três níveis de dificuldade.</p>
     </div>
 
     <div class="card" data-category="strategy" data-href="games/xadrez.html" style="--accent:#fbbf24;--glow:rgba(251,191,36,.20)">
       <span class="tag new">v1.1</span>
       <span class="ico">♟️</span>
-      <p class="name">Xadrez <em class="new">NOVO</em></p>
+      <p class="name">Xadrez </p>
       <p class="desc">Enfrente um amigo no mesmo dispositivo. Regras completas e histórico de jogadas.</p>
     </div>
 
@@ -679,56 +699,56 @@
     <div class="card" data-category="arcade" data-href="games/stop.html" style="--accent:#facc15;--glow:rgba(250,204,21,.20)">
       <span class="tag new">v1.1</span>
       <span class="ico">🛑</span>
-      <p class="name">STOP! <em class="new">NOVO</em></p>
+      <p class="name">STOP! </p>
       <p class="desc">Toque em Começar a Jogar ou Partida Rápida. Complete as categorias com a letra sorteada.</p>
     </div>
 
     <div class="card" data-category="arcade" data-href="games/galaxia-invasora.html" style="--accent:#22d3ee;--glow:rgba(34,211,238,.22)">
       <span class="tag new">v1.1</span>
       <span class="ico">🚀</span>
-      <p class="name">Galáxia Invasora <em class="new">NOVO</em></p>
+      <p class="name">Galáxia Invasora </p>
       <p class="desc">Defenda a Terra dos esquadrões alienígenas! Desvie dos mergulhos e avance pelas ondas.</p>
     </div>
 
-    <div class="card" data-category="strategy" data-href="games/domino.html" style="--accent:#f59e0b;--glow:rgba(245,158,11,.20)"><span class="tag new">v1.1</span><span class="ico">🁣</span><p class="name">Dominó <em class="new">NOVO</em></p><p class="desc">Encaixe suas peças, bloqueie a IA e tente ser o primeiro a ficar sem pedras.</p></div>
-    <div class="card" data-category="puzzle" data-href="games/paciencia.html" style="--accent:#fb7185;--glow:rgba(251,113,133,.20)"><span class="tag new">v1.1</span><span class="ico">🃏</span><p class="name">Paciência <em class="new">NOVO</em></p><p class="desc">Organize as cartas em sequência, alterne as cores e complete os quatro naipes.</p></div>
-    <div class="card" data-category="arcade" data-href="games/pinball.html" style="--accent:#fbbf24;--glow:rgba(251,191,36,.20)"><span class="tag new">v1.1</span><span class="ico">🎱</span><p class="name">Pinball Neon <em class="new">NOVO</em></p><p class="desc">Acione as palhetas, acerte os alvos e tente bater seu recorde.</p></div>
-    <div class="card" data-category="arcade" data-href="games/sinuca.html" style="--accent:#2dd4bf;--glow:rgba(45,212,191,.20)"><span class="tag new">v1.0</span><span class="ico">🎱</span><p class="name">Sinuca 8-Ball <em class="new">NOVO</em></p><p class="desc">Mire com o taco, controle a força e encaçape suas bolas antes da preta.</p></div>
-    <div class="card" data-category="arcade" data-href="games/bubble-shooter.html" style="--accent:#a78bfa;--glow:rgba(167,139,250,.20)"><span class="tag new">v1.11</span><span class="ico">🫧</span><p class="name">Bubble Shooter <em class="new">NOVO</em></p><p class="desc">Mire, combine três bolhas da mesma cor e limpe o campo.</p></div>
-    <div class="card" data-category="puzzle" data-href="games/mastermind.html" style="--accent:#22d3ee;--glow:rgba(34,211,238,.20)"><span class="tag new">v1.2</span><span class="ico">🧠</span><p class="name">Mastermind <em class="new">NOVO</em></p><p class="desc">Descubra o código secreto usando lógica, dedução e pistas de cores.</p></div>
-    <div class="card" data-category="puzzle" data-href="games/quebra-cabeca.html" style="--accent:#a78bfa;--glow:rgba(167,139,250,.20)"><span class="tag new">v1.0</span><span class="ico">🧩</span><p class="name">Quebra-Cabeça <em class="new">NOVO</em></p><p class="desc">Monte imagens em três dificuldades, com cronômetro e recordes.</p></div>
-    <div class="card" data-category="arcade" data-href="games/acerte-toupeira.html" style="--accent:#84cc16;--glow:rgba(132,204,22,.20)"><span class="tag new">v1.1</span><span class="ico">🔨</span><p class="name">Acerte a Toupeira <em class="new">NOVO</em></p><p class="desc">Teste seus reflexos e acerte as toupeiras antes que desapareçam.</p></div>
-    <div class="card" data-category="arcade" data-href="games/quebra-blocos.html" style="--accent:#38bdf8;--glow:rgba(56,189,248,.20)"><span class="tag new">v1.2</span><span class="ico">🧱</span><p class="name">Quebra-Blocos <em class="new">NOVO</em></p><p class="desc">Rebata a bolinha, destrua blocos e avance por fases cada vez mais desafiadoras.</p></div>
-    <div class="card" data-category="memoria" data-href="games/sequencia-cores.html" style="--accent:#a78bfa;--glow:rgba(167,139,250,.20)"><span class="tag new">v1.0</span><span class="ico">🌈</span><p class="name">Sequência de Cores <em class="new">NOVO</em></p><p class="desc">Treine a memória observando e repetindo sequências de cores cada vez maiores.</p></div>
-<div class="card" data-category="simulacao" data-href="games/tamagotchi-do-jhon.html?v=2.6" style="--accent:#f9a8d4;--glow:rgba(249,168,212,.20)"><span class="tag new">v2.6</span><span class="ico">🐾</span><p class="name">Meu Bichinho Virtual <em class="new">NOVO</em></p><p class="desc">Adote um cachorro ou gato, alimente, dê banho, carinho e acompanhe seu crescimento.</p></div>
-        <div class="card" data-category="simulacao" data-href="games/fazenda-do-jhon.html" style="--accent:#86efac;--glow:rgba(134,239,172,.20)"><span class="tag new">v1.1</span><span class="ico">🌾</span><p class="name">Fazenda do Jhon <em class="new">NOVO</em></p><p class="desc">Plante sementes, espere crescer, colha, venda e expanda sua fazenda.</p></div>
-    <div class="card" data-category="esportes" data-href="games/pingue-pongue.html" style="--accent:#67e8f9;--glow:rgba(103,232,249,.20)"><span class="tag new">v1.0</span><span class="ico">🏓</span><p class="name">Pingue-Pongue <em class="new">NOVO</em></p><p class="desc">Enfrente o computador em partidas de tênis de mesa com três dificuldades.</p></div>
-<div class="card" data-category="action" data-href="games/arena-de-lutadores.html?v=1.1" style="--accent:#e879f9;--glow:rgba(232,121,249,.20)"><span class="tag new">v1.1</span><span class="ico">🥊</span><p class="name">Arena de Lutadores <em class="new">NOVO</em></p><p class="desc">Enfrente a CPU em combates de rounds, use socos, chutes, saltos e defesa.</p></div>
-<div class="card" data-category="simulacao" data-href="games/casa-dos-gatinhos.html?v=1.10" style="--accent:#f9a8d4;--glow:rgba(249,168,212,.20)"><span class="tag new">v1.10</span><span class="ico">🏡</span><p class="name">Casa dos Gatinhos <em class="new">NOVO</em></p><p class="desc">Personalize seu gatinho, passeie pela vizinhança, receba presentinhos, cuide de arranhões e ouça música e miados.</p></div>
-<div class="card" data-category="memoria" data-href="games/memoria-felina.html?v=1.2" style="--accent:#a5f3fc;--glow:rgba(165,243,252,.20)"><span class="tag new">v1.0</span><span class="ico">🧠</span><p class="name">Memória Felina <em class="new">NOVO</em></p><p class="desc">Encontre pares de gatinhos em três dificuldades e bata seu recorde de movimentos.</p></div>
-<div class="card" data-category="puzzle" data-href="games/labirinto-do-gatinho.html?v=1.2" style="--accent:#86efac;--glow:rgba(134,239,172,.20)"><span class="tag new">v1.2</span><span class="ico">🐾</span><p class="name">Labirinto do Gatinho <em class="new">NOVO</em></p><p class="desc">Guie o gatinho até o pote de comida em labirintos cada vez mais desafiadores.</p></div>
-    <div class="card" data-category="arcade" data-href="games/travessia-maluca.html" style="--accent:#34d399;--glow:rgba(52,211,153,.20)"><span class="tag new">v1.2</span><span class="ico">🐸</span><p class="name">Travessia Maluca <em class="new">NOVO</em></p><p class="desc">Atravesse pistas e rios sem ser atingido. Leve o sapinho até as chegadas.</p></div>
-    <div class="card" data-category="puzzle" data-href="games/resta-um.html" style="--accent:#38bdf8;--glow:rgba(56,189,248,.20)"><span class="tag new">v1.1</span><span class="ico">🔵</span><p class="name">Resta Um <em class="new">NOVO</em></p><p class="desc">Salte sobre as peças vizinhas até deixar apenas uma no tabuleiro.</p></div>
+    <div class="card" data-category="strategy" data-href="games/domino.html" style="--accent:#f59e0b;--glow:rgba(245,158,11,.20)"><span class="tag new">v1.1</span><span class="ico">🁣</span><p class="name">Dominó </p><p class="desc">Encaixe suas peças, bloqueie a IA e tente ser o primeiro a ficar sem pedras.</p></div>
+    <div class="card" data-category="puzzle" data-href="games/paciencia.html" style="--accent:#fb7185;--glow:rgba(251,113,133,.20)"><span class="tag new">v1.1</span><span class="ico">🃏</span><p class="name">Paciência </p><p class="desc">Organize as cartas em sequência, alterne as cores e complete os quatro naipes.</p></div>
+    <div class="card" data-category="arcade" data-href="games/pinball.html" style="--accent:#fbbf24;--glow:rgba(251,191,36,.20)"><span class="tag new">v1.1</span><span class="ico">🎱</span><p class="name">Pinball Neon </p><p class="desc">Acione as palhetas, acerte os alvos e tente bater seu recorde.</p></div>
+    <div class="card" data-category="arcade" data-href="games/sinuca.html" style="--accent:#2dd4bf;--glow:rgba(45,212,191,.20)"><span class="tag new">v1.0</span><span class="ico">🎱</span><p class="name">Sinuca 8-Ball </p><p class="desc">Mire com o taco, controle a força e encaçape suas bolas antes da preta.</p></div>
+    <div class="card" data-category="arcade" data-href="games/bubble-shooter.html" style="--accent:#a78bfa;--glow:rgba(167,139,250,.20)"><span class="tag new">v1.11</span><span class="ico">🫧</span><p class="name">Bubble Shooter </p><p class="desc">Mire, combine três bolhas da mesma cor e limpe o campo.</p></div>
+    <div class="card" data-category="puzzle" data-href="games/mastermind.html" style="--accent:#22d3ee;--glow:rgba(34,211,238,.20)"><span class="tag new">v1.2</span><span class="ico">🧠</span><p class="name">Mastermind </p><p class="desc">Descubra o código secreto usando lógica, dedução e pistas de cores.</p></div>
+    <div class="card" data-category="puzzle" data-href="games/quebra-cabeca.html" style="--accent:#a78bfa;--glow:rgba(167,139,250,.20)"><span class="tag new">v1.0</span><span class="ico">🧩</span><p class="name">Quebra-Cabeça </p><p class="desc">Monte imagens em três dificuldades, com cronômetro e recordes.</p></div>
+    <div class="card" data-category="arcade" data-href="games/acerte-toupeira.html" style="--accent:#84cc16;--glow:rgba(132,204,22,.20)"><span class="tag new">v1.1</span><span class="ico">🔨</span><p class="name">Acerte a Toupeira </p><p class="desc">Teste seus reflexos e acerte as toupeiras antes que desapareçam.</p></div>
+    <div class="card" data-category="arcade" data-href="games/quebra-blocos.html" style="--accent:#38bdf8;--glow:rgba(56,189,248,.20)"><span class="tag new">v1.2</span><span class="ico">🧱</span><p class="name">Quebra-Blocos </p><p class="desc">Rebata a bolinha, destrua blocos e avance por fases cada vez mais desafiadoras.</p></div>
+    <div class="card" data-category="memoria" data-href="games/sequencia-cores.html" style="--accent:#a78bfa;--glow:rgba(167,139,250,.20)"><span class="tag new">v1.0</span><span class="ico">🌈</span><p class="name">Sequência de Cores </p><p class="desc">Treine a memória observando e repetindo sequências de cores cada vez maiores.</p></div>
+<div class="card" data-category="simulacao" data-href="games/tamagotchi-do-jhon.html?v=2.6" style="--accent:#f9a8d4;--glow:rgba(249,168,212,.20)"><span class="tag new">v2.6</span><span class="ico">🐾</span><p class="name">Meu Bichinho Virtual </p><p class="desc">Adote um cachorro ou gato, alimente, dê banho, carinho e acompanhe seu crescimento.</p></div>
+        <div class="card" data-category="simulacao" data-href="games/fazenda-do-jhon.html" style="--accent:#86efac;--glow:rgba(134,239,172,.20)"><span class="tag new">v1.1</span><span class="ico">🌾</span><p class="name">Fazenda do Jhon </p><p class="desc">Plante sementes, espere crescer, colha, venda e expanda sua fazenda.</p></div>
+    <div class="card" data-category="esportes" data-href="games/pingue-pongue.html" style="--accent:#67e8f9;--glow:rgba(103,232,249,.20)"><span class="tag new">v1.0</span><span class="ico">🏓</span><p class="name">Pingue-Pongue </p><p class="desc">Enfrente o computador em partidas de tênis de mesa com três dificuldades.</p></div>
+<div class="card" data-category="action" data-href="games/arena-de-lutadores.html?v=1.1" style="--accent:#e879f9;--glow:rgba(232,121,249,.20)"><span class="tag new">v1.1</span><span class="ico">🥊</span><p class="name">Arena de Lutadores </p><p class="desc">Enfrente a CPU em combates de rounds, use socos, chutes, saltos e defesa.</p></div>
+<div class="card" data-category="simulacao" data-href="games/casa-dos-gatinhos.html?v=1.10" style="--accent:#f9a8d4;--glow:rgba(249,168,212,.20)"><span class="tag new">v1.10</span><span class="ico">🏡</span><p class="name">Casa dos Gatinhos </p><p class="desc">Personalize seu gatinho, passeie pela vizinhança, receba presentinhos, cuide de arranhões e ouça música e miados.</p></div>
+<div class="card" data-category="memoria" data-href="games/memoria-felina.html?v=1.2" style="--accent:#a5f3fc;--glow:rgba(165,243,252,.20)"><span class="tag new">v1.0</span><span class="ico">🧠</span><p class="name">Memória Felina </p><p class="desc">Encontre pares de gatinhos em três dificuldades e bata seu recorde de movimentos.</p></div>
+<div class="card" data-category="puzzle" data-href="games/labirinto-do-gatinho.html?v=1.2" style="--accent:#86efac;--glow:rgba(134,239,172,.20)"><span class="tag new">v1.2</span><span class="ico">🐾</span><p class="name">Labirinto do Gatinho </p><p class="desc">Guie o gatinho até o pote de comida em labirintos cada vez mais desafiadores.</p></div>
+    <div class="card" data-category="arcade" data-href="games/travessia-maluca.html" style="--accent:#34d399;--glow:rgba(52,211,153,.20)"><span class="tag new">v1.2</span><span class="ico">🐸</span><p class="name">Travessia Maluca </p><p class="desc">Atravesse pistas e rios sem ser atingido. Leve o sapinho até as chegadas.</p></div>
+    <div class="card" data-category="puzzle" data-href="games/resta-um.html" style="--accent:#38bdf8;--glow:rgba(56,189,248,.20)"><span class="tag new">v1.1</span><span class="ico">🔵</span><p class="name">Resta Um </p><p class="desc">Salte sobre as peças vizinhas até deixar apenas uma no tabuleiro.</p></div>
 
-    <div class="card" data-category="arcade" data-href="games/duelo-reflexos.html" style="--accent:#22d3ee;--glow:rgba(34,211,238,.20)"><span class="tag new">v1.1</span><span class="ico">⚡</span><p class="name">Duelo de Reflexos <em class="new">NOVO</em></p><p class="desc">Enfrente a IA em três dificuldades ou desafie outra pessoa.</p></div>
-    <div class="card" data-category="strategy" data-href="games/conecte-pontos.html" style="--accent:#a78bfa;--glow:rgba(167,139,250,.20)"><span class="tag new">v1.3</span><span class="ico">🔵</span><p class="name">Conecte os Pontos <em class="new">NOVO</em></p><p class="desc">Use dicas, desfaça jogadas e enfrente uma IA com três níveis de estratégia.</p></div>
-    <div class="card" data-category="puzzle" data-href="games/acerte-numero.html" style="--accent:#fbbf24;--glow:rgba(251,191,36,.20)"><span class="tag new">v1.1</span><span class="ico">🔢</span><p class="name">Acerte o Número <em class="new">NOVO</em></p><p class="desc">Um jogador escolhe o número secreto e o outro tenta descobrir com dicas de maior ou menor.</p></div>
-    <div class="card" data-category="puzzle" data-href="games/caca-palavras.html" style="--accent:#38bdf8;--glow:rgba(56,189,248,.20)"><span class="tag">v1.2</span><span class="ico">🔎</span><p class="name">Caça-Palavras <em class="new">NOVO</em></p><p class="desc">Encontre palavras escondidas na horizontal, vertical e diagonal, com desafios de diferentes níveis.</p></div>
-    <div class="card" data-category="puzzle" data-href="games/torre-hanoi.html" style="--accent:#a78bfa;--glow:rgba(167,139,250,.20)"><span class="tag new">v1.1</span><span class="ico">🗼</span><p class="name">Torre de Hanói <em class="new">NOVO</em></p><p class="desc">Mova os discos entre três torres sem colocar uma peça maior sobre uma menor.</p></div>
-    <div class="card" data-category="strategy" data-href="games/damas.html" style="--accent:#f97316;--glow:rgba(249,115,22,.20)"><span class="tag new">v1.1</span><span class="ico">♟️</span><p class="name">Damas <em class="new">NOVO</em></p><p class="desc">Capture as peças adversárias, faça movimentos estratégicos e coroe suas damas.</p></div>
-    <div class="card" data-category="strategy" data-href="games/ludo.html" style="--accent:#22d3ee;--glow:rgba(34,211,238,.20)"><span class="tag new">v1.2</span><span class="ico">🎲</span><p class="name">Ludo <em class="new">NOVO</em></p><p class="desc">Quatro cores, quatro peças por jogador, casas seguras, capturas e tutorial completo para aprender as regras.</p></div>
-    <div class="card" data-category="action" data-href="games/tower-defense.html" style="--accent:#34d399;--glow:rgba(52,211,153,.20)"><span class="tag new">v3.1</span><span class="ico">🏹</span><p class="name">Tower Defense <em class="new">NOVO</em></p><p class="desc">Construa e melhore torres para impedir dez ondas de inimigos de alcançar sua base.</p></div>
-    <div class="card" data-category="puzzle" data-href="games/jewel-match.html" style="--accent:#e879f9;--glow:rgba(232,121,249,.20)"><span class="tag new">v2.2</span><span class="ico">💎</span><p class="name">Jewel Match <em class="new">NOVO</em></p><p class="desc">Cristais com brilho, quedas animadas, efeitos de combinação e pontuação flutuante em cadeia.</p></div>
+    <div class="card" data-category="arcade" data-href="games/duelo-reflexos.html" style="--accent:#22d3ee;--glow:rgba(34,211,238,.20)"><span class="tag new">v1.1</span><span class="ico">⚡</span><p class="name">Duelo de Reflexos </p><p class="desc">Enfrente a IA em três dificuldades ou desafie outra pessoa.</p></div>
+    <div class="card" data-category="strategy" data-href="games/conecte-pontos.html" style="--accent:#a78bfa;--glow:rgba(167,139,250,.20)"><span class="tag new">v1.3</span><span class="ico">🔵</span><p class="name">Conecte os Pontos </p><p class="desc">Use dicas, desfaça jogadas e enfrente uma IA com três níveis de estratégia.</p></div>
+    <div class="card" data-category="puzzle" data-href="games/acerte-numero.html" style="--accent:#fbbf24;--glow:rgba(251,191,36,.20)"><span class="tag new">v1.1</span><span class="ico">🔢</span><p class="name">Acerte o Número </p><p class="desc">Um jogador escolhe o número secreto e o outro tenta descobrir com dicas de maior ou menor.</p></div>
+    <div class="card" data-category="puzzle" data-href="games/caca-palavras.html" style="--accent:#38bdf8;--glow:rgba(56,189,248,.20)"><span class="tag">v1.2</span><span class="ico">🔎</span><p class="name">Caça-Palavras </p><p class="desc">Encontre palavras escondidas na horizontal, vertical e diagonal, com desafios de diferentes níveis.</p></div>
+    <div class="card" data-category="puzzle" data-href="games/torre-hanoi.html" style="--accent:#a78bfa;--glow:rgba(167,139,250,.20)"><span class="tag new">v1.1</span><span class="ico">🗼</span><p class="name">Torre de Hanói </p><p class="desc">Mova os discos entre três torres sem colocar uma peça maior sobre uma menor.</p></div>
+    <div class="card" data-category="strategy" data-href="games/damas.html" style="--accent:#f97316;--glow:rgba(249,115,22,.20)"><span class="tag new">v1.1</span><span class="ico">♟️</span><p class="name">Damas </p><p class="desc">Capture as peças adversárias, faça movimentos estratégicos e coroe suas damas.</p></div>
+    <div class="card" data-category="strategy" data-href="games/ludo.html" style="--accent:#22d3ee;--glow:rgba(34,211,238,.20)"><span class="tag new">v1.2</span><span class="ico">🎲</span><p class="name">Ludo </p><p class="desc">Quatro cores, quatro peças por jogador, casas seguras, capturas e tutorial completo para aprender as regras.</p></div>
+    <div class="card" data-category="action" data-href="games/tower-defense.html" style="--accent:#34d399;--glow:rgba(52,211,153,.20)"><span class="tag new">v3.1</span><span class="ico">🏹</span><p class="name">Tower Defense </p><p class="desc">Construa e melhore torres para impedir dez ondas de inimigos de alcançar sua base.</p></div>
+    <div class="card" data-category="puzzle" data-href="games/jewel-match.html" style="--accent:#e879f9;--glow:rgba(232,121,249,.20)"><span class="tag new">v2.2</span><span class="ico">💎</span><p class="name">Jewel Match </p><p class="desc">Cristais com brilho, quedas animadas, efeitos de combinação e pontuação flutuante em cadeia.</p></div>
 
-    <div class="card" data-category="puzzle" data-href="games/conecte-cores.html" style="--accent:#38bdf8;--glow:rgba(56,189,248,.20)"><span class="tag new">v1.1</span><span class="ico">🔵</span><p class="name">Conecte as Cores <em class="new">NOVO</em></p><p class="desc">Ligue os pares da mesma cor sem cruzar caminhos em fases progressivas.</p></div>
-    <div class="card" data-category="strategy" data-href="games/reversi.html" style="--accent:#34d399;--glow:rgba(52,211,153,.20)"><span class="tag new">v1.2</span><span class="ico">⚫</span><p class="name">Reversi <em class="new">NOVO</em></p><p class="desc">Aprenda as regras com tutorial inicial, veja as jogadas válidas e vire peças com animações contra a IA.</p></div>
-    <div class="card" data-category="strategy" data-href="games/mancala.html" style="--accent:#f59e0b;--glow:rgba(245,158,11,.20)"><span class="tag new">v1.2</span><span class="ico">🫘</span><p class="name">Mancala <em class="new">NOVO</em></p><p class="desc">Jogue contra uma IA estratégica ou em dupla no mesmo aparelho.</p></div>
-    <div class="card" data-category="arcade" data-href="games/arkanoid.html" style="--accent:#fbbf24;--glow:rgba(251,191,36,.20)"><span class="tag new">v1.4</span><span class="ico">🧱</span><p class="name">Arkanoid <em class="new">NOVO</em></p><p class="desc">Rebata a bolinha, destrua os blocos e avance por fases cada vez mais rápidas.</p></div>
-    <div class="card" data-category="action" data-href="games/corte-frutas.html" style="--accent:#fb7185;--glow:rgba(251,113,133,.20)"><span class="tag new">v1.2</span><span class="ico">🍉</span><p class="name">Corte de Frutas <em class="new">NOVO</em></p><p class="desc">Corte frutas em sequência, acumule pontos e desvie das bombas.</p></div>
-    <div class="card" data-category="arcade" data-href="games/salto-infinito.html" style="--accent:#a78bfa;--glow:rgba(167,139,250,.20)"><span class="tag new">v1.3</span><span class="ico">🦘</span><p class="name">Salto Infinito <em class="new">NOVO</em></p><p class="desc">Pule automaticamente entre plataformas e tente alcançar uma altura recorde.</p></div>
-    <div class="card" data-category="action" data-href="games/arena-bombas.html" style="--accent:#f97316;--glow:rgba(249,115,22,.20)"><span class="tag new">v1.1</span><span class="ico">💣</span><p class="name">Arena de Bombas <em class="new">NOVO</em></p><p class="desc">Plante bombas, abra caminho nas caixas e elimine os robôs inimigos.</p></div>
-    <div class="card" data-category="arcade" data-href="games/ritmo-neon.html" style="--accent:#e879f9;--glow:rgba(232,121,249,.20)"><span class="tag new">v1.3</span><span class="ico">🎵</span><p class="name">Ritmo Neon <em class="new">NOVO</em></p><p class="desc">Use D, F, J e K — ou toque nas colunas — para acertar as notas na linha de marcação e aumentar seu combo.</p></div>
-    <div class="card" data-category="action" data-href="games/arena-tanques.html" style="--accent:#22d3ee;--glow:rgba(34,211,238,.20)"><span class="tag new">v3.4</span><span class="ico">🛡️</span><p class="name">Arena de Tanques <em class="new">NOVO</em></p><p class="desc">Enfrente grupos maiores de inimigos, sobreviva às ondas e derrote chefes.</p></div>
+    <div class="card" data-category="puzzle" data-href="games/conecte-cores.html" style="--accent:#38bdf8;--glow:rgba(56,189,248,.20)"><span class="tag new">v1.1</span><span class="ico">🔵</span><p class="name">Conecte as Cores </p><p class="desc">Ligue os pares da mesma cor sem cruzar caminhos em fases progressivas.</p></div>
+    <div class="card" data-category="strategy" data-href="games/reversi.html" style="--accent:#34d399;--glow:rgba(52,211,153,.20)"><span class="tag new">v1.2</span><span class="ico">⚫</span><p class="name">Reversi </p><p class="desc">Aprenda as regras com tutorial inicial, veja as jogadas válidas e vire peças com animações contra a IA.</p></div>
+    <div class="card" data-category="strategy" data-href="games/mancala.html" style="--accent:#f59e0b;--glow:rgba(245,158,11,.20)"><span class="tag new">v1.2</span><span class="ico">🫘</span><p class="name">Mancala </p><p class="desc">Jogue contra uma IA estratégica ou em dupla no mesmo aparelho.</p></div>
+    <div class="card" data-category="arcade" data-href="games/arkanoid.html" style="--accent:#fbbf24;--glow:rgba(251,191,36,.20)"><span class="tag new">v1.4</span><span class="ico">🧱</span><p class="name">Arkanoid </p><p class="desc">Rebata a bolinha, destrua os blocos e avance por fases cada vez mais rápidas.</p></div>
+    <div class="card" data-category="action" data-href="games/corte-frutas.html" style="--accent:#fb7185;--glow:rgba(251,113,133,.20)"><span class="tag new">v1.2</span><span class="ico">🍉</span><p class="name">Corte de Frutas </p><p class="desc">Corte frutas em sequência, acumule pontos e desvie das bombas.</p></div>
+    <div class="card" data-category="arcade" data-href="games/salto-infinito.html" style="--accent:#a78bfa;--glow:rgba(167,139,250,.20)"><span class="tag new">v1.3</span><span class="ico">🦘</span><p class="name">Salto Infinito </p><p class="desc">Pule automaticamente entre plataformas e tente alcançar uma altura recorde.</p></div>
+    <div class="card" data-category="action" data-href="games/arena-bombas.html" style="--accent:#f97316;--glow:rgba(249,115,22,.20)"><span class="tag new">v1.1</span><span class="ico">💣</span><p class="name">Arena de Bombas </p><p class="desc">Plante bombas, abra caminho nas caixas e elimine os robôs inimigos.</p></div>
+    <div class="card" data-category="arcade" data-href="games/ritmo-neon.html" style="--accent:#e879f9;--glow:rgba(232,121,249,.20)"><span class="tag new">v1.3</span><span class="ico">🎵</span><p class="name">Ritmo Neon </p><p class="desc">Use D, F, J e K — ou toque nas colunas — para acertar as notas na linha de marcação e aumentar seu combo.</p></div>
+    <div class="card" data-category="action" data-href="games/arena-tanques.html" style="--accent:#22d3ee;--glow:rgba(34,211,238,.20)"><span class="tag new">v3.4</span><span class="ico">🛡️</span><p class="name">Arena de Tanques </p><p class="desc">Enfrente grupos maiores de inimigos, sobreviva às ondas e derrote chefes.</p></div>
   </div>
   <section class="empty-state" id="emptyState" hidden aria-live="polite" aria-atomic="true">
     <span class="empty-icon" aria-hidden="true">🔎</span>
@@ -826,109 +846,13 @@
     </div>
   </details>
   <div class="notes" id="notesSection" data-home-section="notes">
-    <h2>📝 Novidades da tela inicial · v4.37</h2>
+    <h2>📝 Últimas novidades · v4.93</h2>
     <ul>
-       <li><b>v4.37:</b> Batalha Naval v2.4 com lista de amigos local, apelidos no multiplayer, histórico de adversários e convites por link direto.</li>
-       <li><b>v4.36:</b> Batalha Naval v2.3 com Copa Naval online: quartas, semifinal, final e troféu de campeão com bônus de 300 XP.</li>
-       <li><b>v4.35:</b> Batalha Naval v2.2 com sequência diária, calendário de marcos e bônus de XP por 3, 7, 14 e 30 dias consecutivos.</li>
-       <li><b>v4.34:</b> Batalha Naval v2.1 com missões diárias, metas de partidas/vitórias/acertos e recompensas extras de XP.</li>
-       <li><b>v4.33:</b> Batalha Naval v2.0 com XP, cinco níveis de carreira naval, barra de progresso e conquistas desbloqueáveis.</li>
-       <li><b>v4.32:</b> Batalha Naval v1.9 com ranking local, nome de jogador, pontuação por desempenho e histórico atualizado com pontos.</li>
-       <li><b>v4.31:</b> Batalha Naval v1.8 com estatísticas locais, taxa de acertos e histórico das dez partidas mais recentes.</li>
-       <li><b>v4.30:</b> Batalha Naval v1.7: coordenadas A1–J10 nos disparos, indicador visual de turno e navegação dos tabuleiros por teclado e leitores de tela.</li>
-       <li><b>v4.29:</b> Batalha Naval v1.6: botão de revanche funcional, mensagens corretas de vitória/derrota online, validação de turnos e retorno seguro ao modo IA quando o adversário desconecta.</li>
-       <li><b>v4.28:</b> Batalha Naval v1.5 com multiplayer online: criar sala privada, entrar por código, compartilhar convite, posicionar frotas, sincronizar disparos e jogar revanche.</li>
-       <li><b>v4.27:</b> sistema de XP, níveis progressivos e missões diárias por perfil, com dados incluídos no backup.</li>
-       <li><b>v4.25:</b> Conecte os Pontos v1.3 com dez melhorias: layout móvel mais confortável; nomes dos jogadores; destaque da vez; barra de progresso e quadrados restantes; animações de captura e última linha; dica estratégica; desfazer a vez completa contra a IA; três níveis de IA com estratégias diferentes; efeitos sonoros opcionais; estatísticas de partidas, vitórias, derrotas, empates e melhor placar. Inclui atalhos de teclado e instruções acessíveis.</li>
-       <li><b>v4.13:</b> cinco jogos aprimorados: 2048 restaurado com desfazer e recordes; Duelo de Reflexos com modo solo contra IA e três níveis; Detetive com pistas, dicas, pontuação e sequência de casos; Mancala com IA em três níveis e modo local para duas pessoas; Conecte os Pontos com IA e tabuleiros ajustáveis. Os recordes e estatísticas desses jogos passaram a integrar o backup.</li>
-       <li><b>v4.12:</b> ordem do catálogo reorganizada: 2048, Corrida Infinita, Ninja Forest Rescue, Caminhoneiro, Campo Minado e Mancala agora aparecem por último.</li>
-       <li><b>v4.11:</b> recomendações que consideram o histórico e as categorias mais jogadas por perfil; filtros combináveis por duração estimada, dificuldade e multiplayer; capas ilustradas com ícone e cores de cada jogo; organização da tela inicial com opções para ocultar e reordenar seções, salva no navegador e incluída no backup.</li>
-       <li><b>v4.10:</b> refinamento visual com hierarquia tipográfica, cartões mais claros, feedback de interação, espaçamento consistente, foco acessível, botões táteis maiores, animações suaves, suporte a movimento reduzido, melhor adaptação a telas pequenas e contraste reforçado.</li>
-       <li><b>v4.09:</b> remoção do Futebol de Mesa do catálogo após avaliação da experiência de jogo.</li>
-       <li><b>v4.06 — Jogo da Memória v2.1:</b> reconstruído o tabuleiro com botões de carta independentes, dimensões quadradas explícitas e link com versão para evitar abrir o HTML antigo.</li>
-       <li><b>v4.05 — Jogo da Memória v2.0:</b> reconstruídas as cartas com faces visíveis sem depender de rotação 3D, corrigindo o tabuleiro que mostrava apenas pontos.</li>
-       <li><b>v4.04 — Jogo da Memória v1.9:</b> corrigido o dimensionamento das cartas, separado o estilo do botão voltar e aumentado o tamanho inicial do tabuleiro para 4×4.</li>
-       <li><b>v4.03 — Jogo da Memória v1.8:</b> confete de vitória agora aparece acima da janela de resultado, sem ficar encoberto pelo fundo do modal.</li>
-       <li><b>v4.02 — Clássicos Arcade v1.14:</b> Dominó com peças desenhadas por pontos, mesa em feltro, mão organizada em cartões e seleção visual do lado de encaixe; Paciência com cartas premium, naipes, valores nos cantos, verso estampado e pilhas com profundidade.</li>
-       <li><b>v4.02 — Jogo da Memória v1.7:</b> cartas com acabamento luminoso e efeito 3D aprimorado, animação especial de par encontrado e confete animado ao concluir a partida.</li>
-       <li><b>v4.01 — Reversi v1.2:</b> tutorial inicial e botão “Como jogar”; regras em quatro etapas, casas válidas destacadas, indicação de turno e animações de colocação e virada das peças.</li>
-       <li><b>v4.01 — Jewel Match v2.2:</b> cristais com brilho e movimento suave; queda animada das peças, efeito de destruição em combinações, tremor leve do tabuleiro e pontuação/combo flutuando na tela.</li>
-       <li><b>v4.01 — Ludo v1.2:</b> tutorial automático na primeira visita e botão permanente de regras; tabuleiro vetorial redesenhado com bases, trilhas coloridas, casas seguras e chegada; animação de dado e movimento das peças; efeitos sonoros opcionais. Corrigido o turno extra da IA ao tirar 6.</li>
-       <li><b>v3.97 — Arkanoid v1.4:</b> ajustes de robustez: “Jogar novamente” reinicia uma partida após o fim e renovar o bônus de lentidão não acumula reduções de velocidade; brilho da plataforma ampliada usa o mesmo relógio dos efeitos.</li>
-       <li><b>v3.97 — Arkanoid v1.3:</b> dez melhorias: blocos reforçados e padrões variados por fase; combos com multiplicador; quatro bônus (plataforma larga, bola lenta, vida extra e multibola); ângulo de rebatida; partículas, rastros e tremor de impacto; pausa/retomada; recorde salvo; efeitos sonoros com controle; HUD de combo e progresso; controles refinados para mouse, teclado e toque.</li>
-       <li><b>v4.01 — Salto Infinito v1.3:</b> corrigida a partida inicial: agora existe uma plataforma garantida sob o personagem, evitando quedas aleatórias antes de o jogador conseguir começar a escalar. Os controles também são limpos ao reiniciar ou trocar de janela.</li>
-       <li><b>v3.97 — Salto Infinito v1.2:</b> cenário vertical com auroras, montanhas em camadas, nuvens e estrelas em paralaxe; plataformas com volume e iluminação; personagem redesenhado e partículas de pouso. A física e a geração de plataformas foram preservadas.</li>
-       <li><b>v3.97 — Corte de Frutas v1.2:</b> frutas e bomba redesenhadas em vetores, com volume, brilho, rotação, partículas de impacto e trilha luminosa de corte, mantendo as regras da partida.</li>
-       <li><b>v3.97 — Ritmo Neon v1.2:</b> textos revisados para explicar os comandos no teclado e no toque, o momento de acertar a nota, a pontuação por precisão, a perda de combo e o encerramento do desafio. Botão e mensagens usam linguagem coerente com a partida.</li>
-       <li><b>v3.92 — Arena de Tanques v3.4:</b> corrigido o carregamento dos inimigos: três tanques já aparecem no início de cada onda, a geração das próximas levas continua e o cache PWA foi renovado; removida do pré-cache a página de estacionamento que foi excluída.</li>
-       <li><b>v3.89 — Banco Imobiliário v4.4:</b> modos de partida contra a máquina ou para duas pessoas no mesmo aparelho; escolha entre dados virtuais ou físicos com registro manual dos dois resultados. Cada participante pode comprar, investir, hipotecar e administrar o próprio patrimônio.</li>
-       <li><b>v3.88 — Banco Imobiliário v4.3:</b> escolha entre dados virtuais ou dados físicos com entrada manual dos dois resultados; escolha jogar contra a máquina ou em dupla no mesmo aparelho. No modo de duas pessoas, cada participante tem seus próprios turnos, compras, melhorias, hipotecas e patrimônio.</li>
-       <li><b>v3.87 — Banco Imobiliário:</b> dados com animação 3D mais longa, movimento com quique sincronizado e resultado exibido depois da rolagem; peça do jogador maior, destacada e adaptada para telas pequenas.</li>
-       <li><b>v3.86 — Bubble Shooter:</b> tutorial interativo, tabuleiro hexagonal, formações de fase, três vidas e resgates, sons e vibração opcionais, controles por teclado, salvamento automático, conquistas, tela de resultados e pontuação para todas as eliminações.</li>
-       <li><b>v3.85 — Bubble Shooter:</b> a mira da trajetória aparece somente na primeira fase; a partir da segunda fase, fica oculta.</li>
-      <li><b>v3.85 — Bubble Shooter:</b> efeitos de estouro ao combinar bolhas: anel de energia, partículas coloridas, brilho, pequenos fragmentos e pontuação flutuante; bolhas desconectadas também explodem visualmente ao cair. Bomba e coringa recebem efeitos próprios.</li>
-      <li><b>v3.85 — Bubble Shooter:</b> corrigida a cor da bolinha: o canhão mantém a cor exibida, o projétil preserva essa mesma cor no trajeto e na colisão; a próxima cor só é preparada depois do disparo.</li>
-      <li><b>v3.78 — Bubble Shooter:</b> corrigidos o disparo, a animação contínua da bolinha, a mira por toque e a detecção de colisões; animação agora usa um único ciclo de quadros para evitar travamentos.</li>
-      <li><b>v3.77 — Batalha Naval:</b> instruções de posicionamento e ataque mantidas visíveis após reiniciar o tabuleiro; botão de posicionamento automático identificado com clareza.</li>
-      <li><b>v3.76 — Versões sincronizadas:</b> cartões do Sudoku, Corrida, Caminhoneiro, Detetive, Velha, Campo Minado, Xadrez, Conecte os Pontos, Acerte o Número, Caça-Palavras, Torre de Hanói, Damas, Ludo, Forca e Palavras Cruzadas atualizados para refletir as páginas corrigidas.</li>
-      <li><b>v3.75 — Revisão final:</b> joystick com repetição ajustada no Tetris, setas e joystick no Arkanoid, Sudoku corrigido e versões dos cartões sincronizadas com as páginas.</li>
-      <li><b>v3.74 — Controles e usabilidade no celular:</b> joystick virtual junto das setas nos jogos de movimento; Snake ganhou Turbo; Tetris teve os comandos reorganizados para ficarem acessíveis sem rolar a página; Memória agora revela as figuras corretamente. Foram corrigidas páginas que exibiam código como texto e recuperados motores de jogos compartilhados.</li>
-      <li><b>v3.74 — Instruções:</b> orientações mais claras em 2048, Batalha Naval, Banco Imobiliário e STOP, com botão de início rápido no STOP.</li>
-      <li><b>v3.73 — Sinuca 8-Ball:</b> restaurada a estrutura HTML completa que havia sido removida; corrigida a exibição indevida do JavaScript como texto. Página atualizada para v1.3.</li>
-      <li><b>v3.72 — Jogo da Memória:</b> removida duplicação visual do símbolo nas cartas; acabamento final da versão v1.4.</li>
-      <li><b>v3.71 — Acabamento visual:</b> redesenhados os 10 jogos mais recentes com tabuleiros, peças, veículos, personagens, cenário, iluminação, sombras e efeitos; Arena de Tanques recebe tanques vistos de cima, canhões e explosões.</li>
-      <li><b>v3.70 — Auditoria técnica:</b> corrigidos erros de execução nos scripts do Tetris Neon, Jogo da Memória e Galáxia Invasora.</li>
-      <li><b>v3.70 — Jogo da Memória:</b> reconstruída a inicialização da partida, removida a espera obrigatória de espiada e corrigidos os controles de seleção e a lógica de pares; cartas jogáveis imediatamente.</li>
-      <li><b>v3.69 — Estacionamento Desafiador:</b> veículos redesenhados com visual de carros vistos de cima, cores distintas, janelas, rodas e saída destacada; ajustes na apresentação do tabuleiro.</li>
-      <li><b>v3.68 — Dez novos jogos:</b> Conecte as Cores, Reversi, Mancala, Arkanoid, Corte de Frutas, Salto Infinito, Arena de Bombas, Ritmo Neon, Arena de Tanques e Estacionamento Desafiador. Catálogo ampliado para 46 jogos, com controles adaptados para PC e celular e novos recordes incluídos no backup.</li>
-      <li><b>v3.67 — Todos os Jogos:</b> 36 jogos com melhorias visuais, efeitos sonoros Web Audio, partículas, tremor de tela e novo sistema de áudio em todos os jogos (Arcade + Melhor Idade).</li>
-      <li><b>v3.66 — Voo Desafiador:</b> v2.1 com efeitos sonoros (Web Audio) e tremor de tela.</li>
-      <li><b>v3.65 — Galáxia Invasora:</b> v2.1 com efeitos sonoros (Web Audio) e tremor de tela.</li>
-      <li><b>v3.64 — Cobra Neon:</b> v2.1 com fruta dourada (bônus), efeitos sonoros (Web Audio), tremor de tela e botão de som.</li>
-      <li><b>v3.63 — Tetris Neon:</b> v2.0 com Guardar Peça (Hold), contador de Combo, partículas, tremor de tela e efeitos sonoros (Web Audio).</li>
-      <li><b>v3.62 — Galáxia Invasora:</b> v2.0 com dificuldade escalonada (velocidade de formação, mergulhos e disparos aumentam com a onda).</li>
-      <li><b>v3.61 — Labirinto:</b> v2.0 com 3 dificuldades (Fácil/Normal/Difícil) ajustando número e velocidade dos fantasmas.</li>
-      <li><b>v3.60 — Duelo de Reflexos:</b> v2.0 com recorde de melhor tempo de reação (ms) salvo.</li>
-      <li><b>v3.59 — Voo Desafiador:</b> v2.0 com 3 dificuldades (Fácil/Normal/Difícil) ajustando tamanho dos portões e velocidade.</li>
-      <li><b>v3.58 — Cobra Neon:</b> v2.0 com 3 dificuldades (Fácil/Normal/Difícil), 12 níveis com obstáculos crescentes, gráficos melhorados (glow, gradientes) e recorde salvo.</li>
-      <li><b>v3.57 — Monitoramento:</b> criado CHECKLIST-MANUTENCAO.md com tarefas diárias/semanais/mensais/trimestrais e link "Status do site" no rodapé.</li>
-      <li><b>v3.56 — Testes Funcionais:</b> criado TESTES.md com checklist de 10 testes (index, filtros, 5 jogos, tema claro, console, mobile). Todos aprovados.</li>
-      <li><b>v3.55 — Antes e Depois:</b> criado ANTES-DEPOIS.md com comparacao v3.40 vs v3.54 (meta tags, acessibilidade, temas, navegacao, documentacao).</li>
-      <li><b>v3.54 — Navegação:</b> scroll suave (smooth scroll) no HTML e melhorias de acessibilidade no menu mobile.</li>
-      <li><b>v3.53 — Auditoria de Conversão:</b> adicionado link "Voltar ao Jogos do Jhon" em 14 jogos que não tinham, melhorando o fluxo abrir-jogar-voltar.</li>
-      <li><b>v3.52 — Brainstorm (Tema Claro):</b> adicionado tema "Claro" como 5ª opção de tema visual, disponível no menu de configurações e aplicado em todos os jogos via arcade-common.js.</li>
-      <li><b>v3.51 — Auditoria (Top 3):</b> aria-current nas categorias ativas, atalho Esc para limpar busca, melhorias de acessibilidade.</li>
-      <li><b>v3.50 — Consultor Estratégico:</b> botão "Voltar ao topo" fixo no canto inferior direito, aparece após rolar 400px; melhora navegação em páginas longas.</li>
-      <li><b>v3.49 — SEO Essencial:</b> meta tags robots, author, Open Graph image, Twitter Card e og:image:alt adicionadas para melhor indexação e compartilhamento.</li>
-      <li><b>v3.48 — Páginas para unir:</b> criado PAGINAS-PARA-UNIR.md com análise de quais jogos podem ser agrupados (2 jogadores, tabuleiro simples) e recomendação de adiar a união.</li>
-      <li><b>v3.47 — Plano de migração:</b> criado PLANO-MIGRACAO.md com plano passo a passo para arquivar versões antigas do Ninja e organizar assets, sem quebrar links.</li>
-      <li><b>v3.46 — Padrões do projeto:</b> criado arquivo PADROES.md com convenções de estrutura, versionamento, CSS/JS compartilhado e checklist para novos jogos.</li>
-      <li><b>v3.45 — 5 Melhorias Básicas:</b> touch-action: manipulation em botões/links (sem delay de toque no celular), dados estruturados JSON-LD para SEO, inputmode="search" no campo de busca, aria-live no rótulo de ordenação e contraste do rodapé reforçado.</li>
-      <li><b>v3.44 — Temas e acessibilidade em todos os jogos:</b> alto contraste, texto grande, som e controles de toque agora valem nos 36 jogos; novas meta tags de compartilhamento, ícone de instalação no iPhone, mais contraste no rodapé e cache offline renovado.</li>
-      <li><b>v3.43 — Tower Defense 3.1:</b> reequilibradas as ondas, inimigos, velocidade de avanço, recompensas e chefes; três dificuldades disponíveis (Normal, Difícil e Insano), com Difícil como padrão. Corrigido o escudo dos chefes e limitado o acúmulo de bônus.</li>
-      <li><b>v3.42 — Jewel Match 2.1:</b> refinadas as jogadas especiais, efeitos de combinação, distribuição de poderes e persistência de recordes; correção da ativação da joia arco-íris.</li>
-      <li><b>v3.41 — Jewel Match 2.0:</b> campanha com 50 fases, quatro modos de jogo, joias especiais, obstáculos, poderes, recordes, conquistas, temas visuais e progresso integrado ao backup.</li>
-      <li><b>v3.40 — Tower Defense 2.1:</b> adicionado modo Sobrevivência infinita, prioridade de ataque configurável, prévia visual de construção, inteligência da próxima onda e estatísticas individuais das torres; otimizado o cálculo das rotas.</li>
-      <li><b>v3.38 — Seis novos jogos:</b> adicionados Caça-Palavras, Torre de Hanói, Damas, Ludo, Tower Defense e Jewel Match; catálogo ampliado para 36 jogos e novos jogos incluídos nas categorias adequadas.</li>
-      <li><b>v3.37 — Ordem dos jogos:</b> preservados os 10 primeiros cards; Forca, Xadrez, STOP!, Dominó e Sinuca 8-Ball organizados nas posições 11 a 15. Os favoritos continuam disponíveis na seção e no filtro próprios.</li>
-      <li><b>v3.36 — Filtros da tela inicial:</b> correção da montagem dos filtros e atalhos visíveis para Melhor Idade, Tabuleiro, Cartas e Favoritos.</li>
-      <li><b>v3.35 — Clássicos & Tranquilos:</b> filtro dedicado para jogos de tabuleiro, cartas, lógica e experiências mais calmas, com seleção curada de 16 jogos.</li>
-      <li><b>Novos jogos v3.34:</b> Sinuca 8-Ball e Caminhoneiro – Entrega na Estrada, com controles para celular e computador, novas missões e recordes.</li>
-      <li><b>Correção v3.33:</b> corrigidos os alvos do menu inferior para abrir Favoritos e Recordes sem erro.</li>
-      <li><b>Tela inicial v3.32:</b> links reais para os jogos, gerenciamento de perfis, estados vazios, backup dos dados reconhecidos dos jogos, importação com conflitos configuráveis e melhorias de navegação e acessibilidade.</li>
-      <li><b>Dados e segurança v3.31:</b> backup JSON dos perfis, favoritos, histórico, conquistas e preferências do Arcade; importação com mesclagem ou substituição confirmada; restauração das configurações e diagnóstico do armazenamento local.</li>
-      <li><b>Tela inicial v3.30:</b> destaque para explorar o catálogo, navegação por categoria mais direta, busca que respeita os filtros e melhorias de acessibilidade e uso no celular.</li>
-      <li><b>Batalha Naval v1.1:</b> corrigido e reforçado o posicionamento automático da frota para garantir que todos os navios sejam colocados.</li>
-      <li><b>Forca v2.3:</b> corrigida tela preta na inicialização e adicionados ícones para categorias em inglês.</li>
-      <li><b>Forca v2.2:</b> tela inicial para escolher Português ou English; o jogo não inicia sem seleção, e palavras/dicas acompanham o idioma.</li>
-      <li><b>Forca v2.1:</b> dicas específicas para 100 palavras, pontuação visível, madeira na forca e HUD adaptado para telas pequenas.</li>
-      <li><b>Forca v2.0:</b> cenário de madeira ilustrado, boneco com animações, teclado com estados coloridos, categorias com ícones, HUD com sequência, efeitos de erro, confetes e telas de vitória/derrota.</li>
-      <li><b>Forca v1.1:</b> dicas mais específicas e categorias coerentes (ex.: guitarra → Instrumentos musicais; vegetal → Alimentos · Vegetais), além de novas palavras.</li>
-      <li><b>Navegação v3.4:</b> categorias visuais, busca com sugestões, carrossel de favoritos, progresso da coleção, menu inferior no celular e visualização em grade, compacta ou lista.</li>
-      <li><b>Favoritos primeiro:</b> jogos marcados com ⭐ ficam no topo, respeitando o perfil ativo. Sem favoritos, a ordem padrão começa com Cobra Neon, Jogo da Memória, Jogo da Velha, Tetris Neon, Palavras Cruzadas, STOP!, Galáxia Invasora e 2048.</li><li><b>Banco Imobiliário v4.0:</b> peças percorrem o tabuleiro, miniaturas 3D de casas e hotéis, escrituras interativas, moedas animadas, cidade central evolutiva, cartas ilustradas, gráfico de patrimônio, bairros destacados, ciclo dia/noite e leilões com lances da pessoa e da IA.</li><li>Menu com busca, favoritos, histórico recente, categorias, visual em lista, perfis familiares e conquistas individuais.</li><li>Instalação como aplicativo (PWA), suporte offline, quatro temas e configurações de acessibilidade e controles.</li><li><b>6 jogos clássicos novos:</b> Dominó, Paciência, Pinball Neon, Bubble Shooter, Travessia Maluca e Resta Um.</li><li><b>STOP! v1.0:</b> novo jogo de Adedonha com modo solo, passa o celular, categorias configuráveis, cronômetro, pontuação e ranking local.</li><li><b>Galáxia Invasora v1.0:</b> shooter espacial inspirado nos arcades de 1979, com formação inimiga, mergulhos, disparos, ondas e recordes.</li><li>5 novos jogos adicionados: <b>Tetris Neon</b>, <b>Voo Desafiador</b>, <b>Labirinto Fantasma</b>, <b>Sudoku</b> e <b>Xadrez</b>.</li><li><b>Palavras Cruzadas v1.0:</b> novo passatempo com 16 palavras, pistas horizontais e verticais, dicas e conferência.</li><li><b>Ninja Forest Rescue v4.12:</b> mais vidas, proteção após dano e checkpoints que recuperam vida.</li><li>Filtros por categoria e botão para abrir um jogo aleatório.</li>
-      <li><b>Versão visível</b> em cada jogo e em cada card, para saber se a página atualizou.</li>
-      <li>Memória <b>v1.1</b>: espiada, sons, recorde e confete.</li>
+<li><b>v4.37:</b> Batalha Naval v2.4 com lista de amigos local, apelidos no multiplayer, histórico de adversários e convites por link direto.</li>
+<li><b>v4.36:</b> Batalha Naval v2.3 com Copa Naval online: quartas, semifinal, final e troféu de campeão com bônus de 300 XP.</li>
+<li><b>v4.35:</b> Batalha Naval v2.2 com sequência diária, calendário de marcos e bônus de XP por 3, 7, 14 e 30 dias consecutivos.</li>
     </ul>
+    <p class="changelog-link"><a href="./novidades.html">Ver todas as novidades →</a></p>
   </div>
 
   </main>
@@ -969,7 +893,7 @@ const HOME_SECTION_DEFS=[
  {id:'player',elementId:'playerPanel',label:'👤 Painel do jogador'},
  {id:'notes',elementId:'notesSection',label:'📝 Novidades'}
 ];
-const DEFAULT_HOME_ORDER=HOME_SECTION_DEFS.map(s=>s.id);
+const DEFAULT_HOME_ORDER=['featured','tools','catalog','categories','continue','popular','recommendations','player','notes'];
 function normalizeHomeLayout(raw){
  const source=raw&&typeof raw==='object'?raw:{},valid=new Set(DEFAULT_HOME_ORDER),order=[];
  (Array.isArray(source.order)?source.order:[]).forEach(id=>{if(valid.has(id)&&!order.includes(id))order.push(id)});
@@ -1063,7 +987,7 @@ function renderAchievements(){
  if(newly.length){document.getElementById('achievementsPanel').open=true;document.getElementById('achievementCount').textContent=p.achievements.length+'/'+achievements.length+' · nova conquista!'}
 }
 function renderGamification(){
- const p=active(),xp=Math.max(0,Number(p.xp)||0),level=Math.floor(Math.sqrt(xp/100))+1,current=(level-1)*(level-1)*100,next=level*level*100,progress=Math.max(0,Math.min(100,(xp-current)/(next-current)*100));
+ const p=active(),panel=document.getElementById('gamificationPanel');if(panel)panel.hidden=!(p.plays>0);const xp=Math.max(0,Number(p.xp)||0),level=Math.floor(Math.sqrt(xp/100))+1,current=(level-1)*(level-1)*100,next=level*level*100,progress=Math.max(0,Math.min(100,(xp-current)/(next-current)*100));
  document.getElementById("playerLevel").textContent="Nível "+level;document.getElementById("playerXp").textContent=xp.toLocaleString("pt-BR")+" XP acumulados";document.getElementById("levelEmblem").textContent=level>=10?"👑":level>=5?"🏆":level>=3?"🔥":"🌱";document.getElementById("xpFill").style.width=progress+"%";document.getElementById("xpCaption").textContent=(next-xp).toLocaleString("pt-BR")+" XP para o próximo nível";
  const today=new Date().toLocaleDateString("en-CA"),d=p.daily&&p.daily.date===today?p.daily:{plays:0,unique:[]};document.getElementById("missionDate").textContent=new Date().toLocaleDateString("pt-BR");
  const missions=[{label:"Jogue 3 partidas hoje",value:Math.min(3,d.plays||0),goal:3,reward:"+25 XP"},{label:"Experimente 2 jogos diferentes",value:Math.min(2,(d.unique||[]).length),goal:2,reward:"+20 XP"},{label:"Adicione um favorito",value:Math.min(1,p.favs.length),goal:1,reward:"Meta pessoal"}];
@@ -1091,7 +1015,7 @@ function refreshCardMeta(){
   const fav=card.querySelector('.favbtn'),meta=card.querySelector('.card-meta');
   if(fav){fav.textContent=isFav?'⭐':'☆';fav.classList.toggle('on',isFav);fav.title=isFav?'Remover dos favoritos':'Adicionar aos favoritos';fav.setAttribute('aria-label',fav.title)}
   const details=getGameMeta(g);
-  if(meta)meta.innerHTML='<span class="meta-pill">'+(categories[g.cat]||'🎮 Jogo')+'</span><span class="meta-pill">⏱️ '+META_LABELS.duration[details.duration]+'</span><span class="meta-pill">🎯 '+META_LABELS.difficulty[details.difficulty]+'</span><span class="meta-pill">'+(details.players==='multi'?'👥 Multiplayer':'👤 Solo / IA')+'</span><span class="meta-pill">▶ '+(p.counts[href]||0)+'x aberto</span>'+(isFav?'<span class="meta-pill">⭐ Favorito</span>':'');
+  if(meta)meta.innerHTML='<span class="meta-pill">⏱ '+META_LABELS.duration[details.duration]+'</span><span class="meta-pill">'+META_LABELS.difficulty[details.difficulty]+'</span><span class="meta-pill">'+(details.players==='multi'?'👥 2+ jogadores':'👤 1 jogador')+'</span>'+(isFav?'<span class="meta-pill">⭐ Favorito</span>':'');
  });
 }
 const catalogOrder=['games/cobra.html','games/velha.html','games/tetris.html','games/palavras-cruzadas.html','games/bubble-shooter.html','games/galaxia-invasora.html','games/batalha-naval.html','games/banco-imobiliario.html','games/forca.html','games/xadrez.html','games/stop.html','games/domino.html','games/sinuca.html','games/detetive.html','games/voo-desafiador.html','games/labirinto.html','games/sudoku.html','games/paciencia.html','games/pinball.html','games/travessia-maluca.html','games/resta-um.html','games/duelo-reflexos.html','games/conecte-pontos.html','games/acerte-numero.html','games/caca-palavras.html','games/torre-hanoi.html','games/damas.html','games/ludo.html','games/tower-defense.html','games/jewel-match.html','games/memoria.html?build=memory-2.1-20261125','games/conecte-cores.html','games/reversi.html','games/arkanoid.html','games/corte-frutas.html','games/salto-infinito.html','games/arena-bombas.html','games/ritmo-neon.html','games/arena-tanques.html','games/2048.html','games/corrida.html','ninja_forest_run_v4_10.html','games/caminhoneiro.html','games/campo-minado.html','games/mancala.html'];
@@ -1293,7 +1217,9 @@ function renderContinueAndPopular(){
  const p=active(),continueBox=document.getElementById('continueRail'),popularBox=document.getElementById('popularRail');
  if(!continueBox||!popularBox)return;
  continueBox.innerHTML='';popularBox.innerHTML='';
- const recent=p.recent.map(h=>names.find(g=>g.href===h)).filter(Boolean);
+ const recent=p.recent.map(h=>names.find(g=>g.href===h)).filter(Boolean).slice(0,4);
+ document.getElementById('continueSection').hidden=recent.length===0;
+ document.getElementById('popularSection').hidden=!names.some(g=>(Number(p.counts[g.href])||0)>0);
  document.getElementById('continueCaption').textContent=recent.length?'Retome um dos seus últimos jogos, sem precisar procurar novamente.':'Seus jogos recentes aparecerão aqui depois da primeira partida.';
  if(!recent.length){const empty=document.createElement('div');empty.className='continue-empty';empty.textContent='Você ainda não abriu nenhum jogo neste perfil. Escolha um jogo no catálogo para começar!';continueBox.appendChild(empty)}
  recent.forEach((g,index)=>{
@@ -1304,7 +1230,8 @@ function renderContinueAndPopular(){
   const play=document.createElement('button');play.type='button';play.className='continue-play';play.textContent='Continuar';play.addEventListener('click',()=>launch(g.href));
   tile.append(icon,title,count,play);continueBox.appendChild(tile);
  });
- const ranked=names.map(g=>({game:g,count:Number(p.counts[g.href])||0})).filter(x=>x.count>0).sort((a,b)=>b.count-a.count||a.game.name.localeCompare(b.game.name,'pt-BR')).slice(0,5);
+ const recentSet=new Set(recent.map(g=>g.href));
+ const ranked=names.map(g=>({game:g,count:Number(p.counts[g.href])||0})).filter(x=>x.count>0&&!recentSet.has(x.game.href)).sort((a,b)=>b.count-a.count||a.game.name.localeCompare(b.game.name,'pt-BR')).slice(0,5);
  if(!ranked.length){const empty=document.createElement('div');empty.className='continue-empty';empty.textContent='Ainda não há partidas suficientes para montar seu ranking pessoal.';popularBox.appendChild(empty)}
  ranked.forEach((item,index)=>{
   const tile=document.createElement('article');tile.className='popular-tile';
@@ -1323,16 +1250,18 @@ function renderRecommendations(){
  Object.entries(counts).forEach(([href,count])=>{const game=names.find(g=>g.href===href);if(game)categoryScores[game.cat]=(categoryScores[game.cat]||0)+Math.max(0,Number(count)||0)});
  p.favs.forEach(href=>{const game=names.find(g=>g.href===href);if(game)categoryScores[game.cat]=(categoryScores[game.cat]||0)+2});
  const preferred=Object.entries(categoryScores).sort((a,b)=>b[1]-a[1])[0]?.[0]||'';
- const curated=['games/cobra.html','games/memoria.html?build=memory-2.1-20261125','games/2048.html','games/velha.html','games/forca.html'];
+ const featuredHref='games/2048.html';
+ const curated=['games/cobra.html','games/memoria.html?build=memory-2.1-20261125','games/velha.html'];
  const candidates=names.map((g,index)=>{
   const played=Number(counts[g.href])||0,score=(categoryScores[g.cat]||0)*2.2+(played===0?5:0)-played*2-(p.recent.includes(g.href)?4:0)-(p.favs.includes(g.href)?10:0);
   const orderIndex=catalogOrder.indexOf(g.href);return {game:g,score,orderIndex,index};
- }).filter(x=>!p.favs.includes(x.game.href));
+ }).filter(x=>!p.favs.includes(x.game.href)&&x.game.href!==featuredHref&&!p.recent.includes(x.game.href));
  let chosen;
  if(!hasHistory)chosen=curated.map(href=>candidates.find(x=>x.game.href===href)).filter(Boolean).slice(0,4);
  else chosen=candidates.sort((a,b)=>b.score-a.score||(a.orderIndex<0?999:a.orderIndex)-(b.orderIndex<0?999:b.orderIndex)||a.index-b.index).slice(0,4);
  if(!chosen.length)chosen=names.slice(0,4).map((game,index)=>({game,index}));
- caption.textContent=hasHistory?'Sugestões com base nas categorias que você mais joga e em títulos que ainda pode explorar.':'Como este perfil ainda está começando, separamos opções variadas para você experimentar.';
+ caption.textContent=hasHistory?'Sugestões com base nas categorias que você mais joga e em títulos que ainda pode explorar.':'Três jogos escolhidos para sua primeira experiência no Arcade.';
+ const recTitle=document.querySelector('#recommendationsSection .section-head h2');if(recTitle)recTitle.textContent=hasHistory?'✨ Talvez você goste':'🚀 Comece por aqui';
  box.innerHTML='';
  chosen.forEach(({game})=>{
   const meta=getGameMeta(game),button=document.createElement('button');button.type='button';button.className='recommendation-card';
@@ -1376,6 +1305,8 @@ function renderHomeLayoutControls(){
 }
 function applyHomeLayout(){
  const main=document.getElementById('mainContent'),settings=document.getElementById('settingsPanel'),layout=family.settings.homeLayout;
+ const progress=document.getElementById('gamificationPanel'),top=document.getElementById('topProgress'),player=active();
+ if(progress&&top){top.appendChild(progress);top.hidden=!(player.plays>0);}
  layout.order.forEach(id=>{
   const def=HOME_SECTION_DEFS.find(item=>item.id===id),node=def&&document.getElementById(def.elementId);if(!node)return;
   node.hidden=def.required?false:layout.visible[id]===false;main.insertBefore(node,settings);
@@ -1568,7 +1499,7 @@ function validateBackup(raw){
 }
 function exportBackup(){
  try{
-  const backup={format:BACKUP_FORMAT,schemaVersion:BACKUP_SCHEMA,appVersion:'v4.92',createdAt:new Date().toISOString(),payload:{family:JSON.parse(JSON.stringify(family)),viewMode,gameStorage:collectGameStorage()}};
+  const backup={format:BACKUP_FORMAT,schemaVersion:BACKUP_SCHEMA,appVersion:'v4.93',createdAt:new Date().toISOString(),payload:{family:JSON.parse(JSON.stringify(family)),viewMode,gameStorage:collectGameStorage()}};
   const content=JSON.stringify(backup,null,2),blob=new Blob([content],{type:'application/json'});
   if(blob.size>MAX_BACKUP_BYTES)throw new Error('O backup ultrapassa 2 MB.');
   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='jogos-do-jhon-backup-'+new Date().toISOString().slice(0,10)+'.json';
@@ -1728,7 +1659,7 @@ installBtn.addEventListener('click',async()=>{
  if(deferredInstall){deferredInstall.prompt();const choice=await deferredInstall.userChoice;deferredInstall=null;installBtn.textContent=choice.outcome==='accepted'?'✅ Instalação solicitada':'📲 Instalar app';}
  else alert('Para instalar no celular:\n\nAndroid: abra o menu do navegador e escolha “Instalar aplicativo” ou “Adicionar à tela inicial”.\niPhone/iPad: no Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”.\n\nA opção aparece quando o navegador oferece suporte à instalação.');
 });
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=4.92',{scope:'./',updateViaCache:'none'}).catch(e=>console.warn('PWA: não foi possível registrar o modo offline.',e)))}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=4.93',{scope:'./',updateViaCache:'none'}).catch(e=>console.warn('PWA: não foi possível registrar o modo offline.',e)))}
 renderAll();
 })();
 </script></body>
