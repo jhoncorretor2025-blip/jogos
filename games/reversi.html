@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#080d1a"><title>Reversi · Jogos do Jhon · v1.2</title><style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d1a"><title>Reversi · Jogos do Jhon · v1.3</title><style>
 :root{color-scheme:dark;--bg:#080d1a;--panel:#111c30;--line:#263750;--txt:#edf5ff;--muted:#9fb0c8;--cyan:#22d3ee;--purple:#a78bfa;--green:#34d399;--gold:#fbbf24}*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:16px;background:radial-gradient(900px 450px at 12% -10%,#12334a 0,transparent 65%),radial-gradient(750px 430px at 100% 0,#291a4b 0,transparent 65%),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,sans-serif;display:flex;justify-content:center}.wrap{width:min(100%,960px)}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:11px}.brand .emoji{font-size:34px}.brand h1{font-size:clamp(20px,4vw,30px);margin:0}.brand p{margin:4px 0 0;color:var(--muted);font-size:12px}.ver{display:inline-block;color:#9fb0c8;font-size:11px;border:1px solid var(--line);padding:4px 9px;border-radius:99px;margin-top:6px}.back{color:#a5f3fc;text-decoration:none;border:1px solid #276078;background:#0b2635;padding:10px 13px;border-radius:11px;font-weight:700;font-size:13px}.panel{background:linear-gradient(145deg,#142139,#0d1729);border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:0 12px 40px #0004}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-bottom:12px}.stat{background:#091321;border:1px solid var(--line);border-radius:11px;padding:8px 12px;min-width:88px;text-align:center}.stat b{display:block;font-size:18px}.stat small{display:block;color:var(--muted);font-size:10px}.btn,select{border:1px solid #35506d;background:#172944;color:#eff8ff;border-radius:10px;padding:10px 13px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.btn.primary{background:linear-gradient(100deg,#087e98,#5b3bab);border-color:#4b9ab0}.btn:active{transform:scale(.98)}.note{text-align:center;color:var(--muted);font-size:12px;line-height:1.5;margin:12px auto 2px;max-width:700px}.game{display:flex;align-items:center;justify-content:center;min-height:260px;overflow:hidden}canvas{display:block;max-width:100%;border-radius:12px;background:#07111e;touch-action:none}.message{text-align:center;color:#a5f3fc;font-weight:800;min-height:25px;margin:8px 0}.board{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;width:min(92vw,480px);background:#064e3b;padding:6px;border-radius:12px}.square{aspect-ratio:1;border:1px solid #16805c;background:#08704c;border-radius:4px;display:grid;place-items:center;cursor:pointer;padding:0}.disc{width:78%;height:78%;border-radius:50%;box-shadow:inset -4px -5px 8px #0005,0 2px 4px #0007}.black{background:radial-gradient(circle at 30% 25%,#777,#090909 60%)}.white{background:radial-gradient(circle at 30% 25%,#fff,#b8c8d4 70%)}.hint:after{content:"";width:22%;height:22%;background:#a7f3d0;border-radius:50%}
 @media(max-width:560px){body{padding:10px}.panel{padding:10px}.back{padding:8px 10px}.stat{min-width:72px;padding:7px}.stat b{font-size:16px}}.panel{background:radial-gradient(ellipse at 50% 0%,#173b35,#0d1d2c 76%);border-color:#2d6659}.board{gap:3px;width:min(92vw,500px);padding:9px;background:linear-gradient(145deg,#7b4b2b,#362319);border:3px solid #a66a3e;border-radius:15px;box-shadow:inset 0 0 0 2px #24170f,0 16px 32px #0008}.square{position:relative;border:1px solid #23805e;border-radius:3px;background:linear-gradient(145deg,#159568,#086243);box-shadow:inset 0 1px 2px #ffffff26,inset 0 -3px 5px #002c1b66;transition:filter .12s,transform .12s}.square:nth-child(odd){background:linear-gradient(145deg,#11865e,#07563e)}.square:hover{filter:brightness(1.2)}.disc{width:82%;height:82%;border:2px solid #ffffff34;box-shadow:inset -5px -7px 8px #0007,inset 3px 3px 5px #ffffff2c,0 4px 7px #0018;transition:transform .16s}.black{background:radial-gradient(circle at 30% 22%,#818b99 0,#323b49 29%,#080d15 72%);border-color:#a3aab7}.white{background:radial-gradient(circle at 30% 22%,#fff 0,#e7edf4 42%,#9daebd 82%);border-color:#fff}.hint:after{content:'';width:23%;height:23%;background:radial-gradient(circle,#d1fae5,#34d399);border-radius:50%;box-shadow:0 0 0 5px #34d39935,0 0 15px #6ee7b7}
 .turn-stat{min-width:105px}.turn-stat b{font-size:13px}
@@ -29,7 +29,19 @@
 .tutorial-done{display:block;width:100%;margin-top:14px}
 @media(max-width:560px){.tutorial-card{padding:15px}.tutorial-head h2{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.disc.appear,.disc.flip-in{animation:none}}
-</style></head><body><main class="wrap"><header><div class="brand"><span class="emoji">⚫</span><div><h1>Reversi</h1><p>Domine o tabuleiro cercando as peças do adversário.</p><span class="ver">Jogos do Jhon · v1.2</span></div></div><a class="back" href="../index.html">← Catálogo</a></header><section class="panel"><div class="toolbar"><div class="stat"><b id="blackScore">2</b><small>PRETAS · VOCÊ</small></div><div class="stat"><b id="whiteScore">2</b><small>BRANCAS · IA</small></div><div class="stat turn-stat"><b id="turnStatus">Sua vez</b><small>VEZ DE JOGAR</small></div><select id="difficulty"><option value="easy">IA tranquila</option><option value="normal" selected>IA equilibrada</option><option value="hard">IA estratégica</option></select><button class="btn" id="tutorialBtn">📘 Como jogar</button><button class="btn" id="restart">↻ Reiniciar</button></div><div class="game"><div id="board" class="board" aria-label="Tabuleiro Reversi"></div></div><p class="message" id="msg">Sua vez: jogue com as peças pretas.</p><p class="note">As casas com brilho verde mostram jogadas válidas. Cerque peças adversárias em qualquer uma das 8 direções para virá-las. Use “Como jogar” para ver as regras e dicas.</p></section><div class="tutorial-back" id="tutorial" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle">
+
+/* v1.3: toque, foco, pausa, feedback */
+.btn,select{min-height:44px;min-width:44px}
+.back{min-height:44px;display:inline-flex;align-items:center}
+.square:focus-visible,.btn:focus-visible,select:focus-visible,.back:focus-visible{outline:3px solid #facc15;outline-offset:-3px}
+.square[aria-disabled="true"]{cursor:default}
+.square.invalid{animation:squareShake .3s ease}
+@keyframes squareShake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.pause-banner{margin:0 0 10px;padding:10px 12px;text-align:center;font-weight:800;color:#fef3c7;background:#facc1518;border:1px solid #facc1555;border-radius:11px}
+[hidden]{display:none!important}
+@media(max-width:560px){body{padding:8px}.panel{padding:8px}.board{width:min(96vw,520px);gap:2px;padding:6px}}
+@media(prefers-reduced-motion:reduce){.square.invalid{animation:none}}
+</style></head><body><main class="wrap"><header><div class="brand"><span class="emoji">⚫</span><div><h1>Reversi</h1><p>Domine o tabuleiro cercando as peças do adversário.</p><span class="ver">Jogos do Jhon · v1.3</span></div></div><a class="back" href="../index.html">← Catálogo</a></header><section class="panel"><div class="toolbar"><div class="stat"><b id="blackScore">2</b><small>PRETAS · VOCÊ</small></div><div class="stat"><b id="whiteScore">2</b><small>BRANCAS · IA</small></div><div class="stat turn-stat"><b id="turnStatus">Sua vez</b><small>VEZ DE JOGAR</small></div><div class="stat"><b id="record">0V 0E 0D</b><small id="recordSub">RECORDE</small></div><select id="difficulty" aria-label="Dificuldade da IA"><option value="easy">IA tranquila</option><option value="normal" selected>IA equilibrada</option><option value="hard">IA estratégica</option></select><button class="btn" id="tutorialBtn">📘 Como jogar</button><button class="btn" id="pauseBtn" aria-pressed="false">⏸ Pausar</button><button class="btn" id="soundBtn" aria-pressed="true" aria-label="Alternar som">🔊 Som</button><button class="btn" id="restart">↻ Reiniciar</button></div><p class="pause-banner" id="pauseBanner" hidden>⏸ Partida pausada — toque em “Continuar” para voltar.</p><div class="game"><div id="board" class="board" role="group" aria-label="Tabuleiro Reversi, 8 por 8"></div></div><p class="message" id="msg" aria-live="polite" aria-atomic="true">Sua vez: jogue com as peças pretas.</p><p class="note">As casas com brilho verde mostram jogadas válidas. Cerque peças adversárias em qualquer uma das 8 direções para virá-las. Use “Como jogar” para ver as regras e dicas. Teclado: setas ou WASD movem o cursor, Enter joga, P pausa e M alterna o som. A partida, o recorde e as preferências ficam salvos neste aparelho.</p></section><div class="tutorial-back" id="tutorial" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle">
  <section class="tutorial-card">
   <div class="tutorial-head"><div><span class="tutorial-kicker">GUIA RÁPIDO</span><h2 id="tutorialTitle">Como jogar Reversi</h2></div><button class="btn" id="closeTutorial" aria-label="Fechar tutorial">✕</button></div>
   <p class="tutorial-lead">Seu objetivo é terminar a partida com mais peças da sua cor no tabuleiro.</p>
@@ -44,38 +56,131 @@
  </section>
 </div></main><script>(()=>{'use strict';
 const el=document.getElementById('board'),msg=document.getElementById('msg'),$=id=>document.getElementById(id);
+const SAVE_KEY='reversi_save_v1',STATS_KEY='reversi_stats_v1',DIFF_KEY='reversi_difficulty',SOUND_KEY='reversi_sound';
 let b,turn=1,locked=false,lastPlaced=null,flippedCells=[],aiTimer=null;
+let paused=false,pauseSource=null,msgBeforePause='',gameOver=false,statsCounted=false,cursor=[2,3],squares=[];
+let stats={w:0,d:0,l:0,best:0},soundOn=true,audioCtx=null,tutorialReturn=null;
 const dirs=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]],inside=(r,c)=>r>=0&&r<8&&c>=0&&c<8;
-function openTutorial(){$('tutorial').classList.add('show');$('closeTutorial').focus()}
-function closeTutorial(){$('tutorial').classList.remove('show');try{localStorage.setItem('reversi_tutorial_seen','1')}catch(e){}}
-function reset(){clearTimeout(aiTimer);aiTimer=null;b=Array.from({length:8},()=>Array(8).fill(0));b[3][3]=2;b[4][4]=2;b[3][4]=1;b[4][3]=1;turn=1;locked=false;lastPlaced=null;flippedCells=[];msg.textContent='Sua vez: jogue com as peças pretas.';render()}
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function read(k){try{return localStorage.getItem(k)}catch(e){return null}}
+/* ---- som (persistido) ---- */
+function tone(f,dur,delay,type){if(!soundOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();const t=audioCtx.currentTime+(delay||0),o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+dur)}catch(e){}}
+function sfx(name){if(name==='place'){tone(520,.12);if(flippedCells.length>2)tone(760,.12,.07)}else if(name==='invalid')tone(160,.18,0,'sawtooth');else if(name==='win'){tone(523,.16);tone(659,.16,.13);tone(784,.24,.26)}else if(name==='lose'){tone(392,.18);tone(311,.26,.15)}else if(name==='draw')tone(440,.22)}
+/* ---- persistência: partida, recorde, preferências ---- */
+function saveGame(){store(SAVE_KEY,JSON.stringify({b:b,turn:turn,lastPlaced:lastPlaced,gameOver:gameOver}))}
+function saveStats(){store(STATS_KEY,JSON.stringify(stats))}
+function loadPrefs(){
+ try{const st=JSON.parse(read(STATS_KEY)||'null');if(st&&[st.w,st.d,st.l,st.best].every(v=>Number.isFinite(v)&&v>=0))stats={w:st.w|0,d:st.d|0,l:st.l|0,best:st.best|0}}catch(e){}
+ const d=read(DIFF_KEY);if(['easy','normal','hard'].includes(d))$('difficulty').value=d;
+ soundOn=read(SOUND_KEY)!=='0';
+}
+function validSave(sv){return sv&&Array.isArray(sv.b)&&sv.b.length===8&&sv.b.every(row=>Array.isArray(row)&&row.length===8&&row.every(v=>v===0||v===1||v===2))&&(sv.turn===1||sv.turn===2)&&sv.b.flat().filter(v=>v).length>=4&&(sv.lastPlaced===null||(Array.isArray(sv.lastPlaced)&&inside(sv.lastPlaced[0],sv.lastPlaced[1])))}
+/* ---- tutorial (pausa a IA enquanto aberto) ---- */
+function openTutorial(){tutorialReturn=document.activeElement;$('tutorial').classList.add('show');if(!paused&&!gameOver)pauseGame('tutorial');$('closeTutorial').focus()}
+function closeTutorial(){$('tutorial').classList.remove('show');store('reversi_tutorial_seen','1');if(paused&&pauseSource==='tutorial')resumeGame();const t=tutorialReturn&&tutorialReturn!==document.body?tutorialReturn:$('tutorialBtn');if(t&&t.focus)t.focus()}
+/* ---- pausa manual/automática ---- */
+function pauseGame(source){if(paused||gameOver)return;paused=true;pauseSource=source;msgBeforePause=msg.textContent;clearTimeout(aiTimer);aiTimer=null;locked=false;msg.textContent='⏸ Partida pausada.';render()}
+function resumeGame(){if(!paused)return;paused=false;pauseSource=null;msg.textContent=msgBeforePause||(turn===1?'Sua vez!':'A IA está pensando…');if(turn===2&&!gameOver)scheduleAi(380);render()}
+function togglePause(){paused?resumeGame():pauseGame('manual')}
+/* ---- núcleo do jogo (regras inalteradas) ---- */
+function reset(){clearTimeout(aiTimer);aiTimer=null;b=Array.from({length:8},()=>Array(8).fill(0));b[3][3]=2;b[4][4]=2;b[3][4]=1;b[4][3]=1;turn=1;locked=false;paused=false;pauseSource=null;gameOver=false;statsCounted=false;lastPlaced=null;flippedCells=[];cursor=[2,3];msg.textContent='Sua vez: jogue com as peças pretas.';saveGame();render()}
 function flips(r,c,p){if(!inside(r,c)||b[r][c])return[];let all=[];for(let [dr,dc] of dirs){let line=[],y=r+dr,x=c+dc;while(inside(y,x)&&b[y][x]===3-p){line.push([y,x]);y+=dr;x+=dc}if(line.length&&inside(y,x)&&b[y][x]===p)all.push(...line)}return all}
 function moves(p){let m=[];for(let r=0;r<8;r++)for(let c=0;c<8;c++){let f=flips(r,c,p);if(f.length)m.push({r,c,f})}return m}
 function place(r,c,p){let f=flips(r,c,p);if(!f.length)return false;b[r][c]=p;f.forEach(([y,x])=>b[y][x]=p);lastPlaced=[r,c];flippedCells=f.map(([y,x])=>y*8+x);return true}
 function count(){let a=0,z=0;b.flat().forEach(v=>{if(v===1)a++;if(v===2)z++});return[a,z]}
-function render(){
- el.innerHTML='';const hints=turn===1?moves(1):[],hintSet=new Set(hints.map(m=>m.r*8+m.c)),flipSet=new Set(flippedCells),placed=lastPlaced;
- flippedCells=[];lastPlaced=null;
+function render(animate){
+ const hadFocus=el.contains(document.activeElement);
+ el.innerHTML='';squares=[];
+ const playable=turn===1&&!locked&&!paused&&!gameOver;
+ const hints=playable?moves(1):[],hintSet=new Set(hints.map(m=>m.r*8+m.c)),flipSet=new Set(flippedCells);
  for(let r=0;r<8;r++)for(let c=0;c<8;c++){
-  const i=r*8+c,s=document.createElement('button');s.type='button';s.className='square';s.setAttribute('aria-label','Linha '+(r+1)+', coluna '+(c+1)+(hintSet.has(i)?', jogada válida':''));
-  if(placed&&placed[0]===r&&placed[1]===c)s.classList.add('last-move');
-  if(b[r][c]){const d=document.createElement('span');d.className='disc '+(b[r][c]===1?'black':'white')+(placed&&placed[0]===r&&placed[1]===c?' appear':'')+(flipSet.has(i)?' flip-in':'');s.append(d)}
+  const i=r*8+c,s=document.createElement('button');s.type='button';s.className='square';
+  const what=b[r][c]===1?'peça preta':b[r][c]===2?'peça branca':'vazia';
+  s.setAttribute('aria-label','Linha '+(r+1)+', coluna '+(c+1)+', '+what+(hintSet.has(i)?', jogada válida':''));
+  s.setAttribute('aria-disabled',hintSet.has(i)?'false':'true');
+  s.tabIndex=(cursor[0]===r&&cursor[1]===c)?0:-1;
+  if(lastPlaced&&lastPlaced[0]===r&&lastPlaced[1]===c)s.classList.add('last-move');
+  if(b[r][c]){const d=document.createElement('span');d.className='disc '+(b[r][c]===1?'black':'white')+(animate&&lastPlaced&&lastPlaced[0]===r&&lastPlaced[1]===c?' appear':'')+(animate&&flipSet.has(i)?' flip-in':'');d.setAttribute('aria-hidden','true');s.append(d)}
   else if(hintSet.has(i))s.classList.add('hint');
-  s.disabled=locked||turn!==1||!hintSet.has(i);s.onclick=()=>human(r,c);el.append(s);
+  s.onclick=()=>{cursor=[r,c];human(r,c,s)};
+  s.onfocus=()=>{cursor=[r,c];squares.forEach((q,j)=>q.tabIndex=j===i?0:-1)};
+  squares.push(s);el.append(s);
  }
- const [a,z]=count();$('blackScore').textContent=a;$('whiteScore').textContent=z;$('turnStatus').textContent=locked?'IA pensando':turn===1?'Sua vez · pretas':'IA · brancas';
+ const [a,z]=count();$('blackScore').textContent=a;$('whiteScore').textContent=z;
+ $('turnStatus').textContent=gameOver?'Fim de jogo':paused?'Pausado':locked||turn===2?'IA pensando':'Sua vez · pretas';
+ $('record').textContent=stats.w+'V '+stats.d+'E '+stats.l+'D';
+ $('recordSub').textContent=stats.best>0?'RECORDE · MARGEM +'+stats.best:'RECORDE';
+ const pb=$('pauseBtn');pb.textContent=paused?'▶ Continuar':'⏸ Pausar';pb.disabled=gameOver;pb.setAttribute('aria-pressed',paused?'true':'false');
+ $('pauseBanner').hidden=!paused;
+ const sb=$('soundBtn');sb.textContent=soundOn?'🔊 Som':'🔇 Som';sb.setAttribute('aria-pressed',soundOn?'true':'false');
+ if(hadFocus&&squares[cursor[0]*8+cursor[1]])squares[cursor[0]*8+cursor[1]].focus();
 }
-function endCheck(){let a=moves(1),z=moves(2);if(!a.length&&!z.length){let [x,y]=count();msg.textContent=x===y?'🤝 Empate!':x>y?'🏆 Você venceu!':'🤖 A IA venceu!';locked=true;render();return true}return false}
-function human(r,c){if(locked||turn!==1)return;if(!place(r,c,1)){msg.textContent='Essa posição não captura nenhuma peça.';return}turn=2;render();if(!moves(2).length){turn=1;if(!moves(1).length)endCheck();else{msg.textContent='A IA não tem jogada válida e passou. Sua vez novamente.';render()}return}msg.textContent='A IA está pensando…';locked=true;render();clearTimeout(aiTimer);aiTimer=setTimeout(()=>{aiTimer=null;cpu()},480)}
+function endCheck(){
+ if(moves(1).length||moves(2).length)return false;
+ gameOver=true;locked=false;clearTimeout(aiTimer);aiTimer=null;
+ const [x,y]=count();
+ msg.textContent=x===y?'🤝 Empate por '+x+' a '+y+'!':x>y?'🏆 Você venceu por '+x+' a '+y+'!':'🤖 A IA venceu por '+y+' a '+x+'.';
+ if(!statsCounted){statsCounted=true;if(x>y){stats.w++;stats.best=Math.max(stats.best,x-y)}else if(x<y)stats.l++;else stats.d++;saveStats();sfx(x>y?'win':x<y?'lose':'draw')}
+ saveGame();render(true);return true;
+}
+function scheduleAi(delay){clearTimeout(aiTimer);locked=true;aiTimer=setTimeout(()=>{aiTimer=null;if(!paused&&!gameOver)cpu()},delay)}
+function human(r,c,sq){
+ if(gameOver){msg.textContent='A partida acabou. Toque em Reiniciar para jogar de novo.';return}
+ if(paused){msg.textContent='⏸ Partida pausada — toque em Continuar.';return}
+ if(locked||turn!==1)return;
+ if(!place(r,c,1)){msg.textContent='Essa posição não captura nenhuma peça. Escolha uma casa com brilho verde.';sfx('invalid');if(sq){sq.classList.add('invalid');setTimeout(()=>sq.classList.remove('invalid'),320)}return}
+ sfx('place');turn=2;
+ if(endCheck())return;
+ if(!moves(2).length){turn=1;msg.textContent='A IA não tem jogada válida e passou. Sua vez novamente.';saveGame();render(true);return}
+ msg.textContent='A IA está pensando…';scheduleAi(480);saveGame();render(true);
+}
 function cpu(){
- let list=moves(2);if(!list.length){turn=1;locked=false;msg.textContent='A IA passou. Sua vez.';if(endCheck())return;render();return}
+ if(paused||gameOver)return;
+ let list=moves(2);
+ if(!list.length){turn=1;locked=false;msg.textContent='A IA passou. Sua vez.';if(endCheck())return;saveGame();render();return}
  const mode=$('difficulty').value,weights=[[100,-20,10,5,5,10,-20,100],[-20,-40,-2,-2,-2,-2,-40,-20],[10,-2,5,2,2,5,-2,10],[5,-2,2,1,1,2,-2,5],[5,-2,2,1,1,2,-2,5],[10,-2,5,2,2,5,-2,10],[-20,-40,-2,-2,-2,-2,-40,-20],[100,-20,10,5,5,10,-20,100]];
  list.sort((a,z)=>(weights[z.r][z.c]+z.f.length*(mode==='easy'?1:mode==='hard'?3:2))-(weights[a.r][a.c]+a.f.length*(mode==='easy'?1:mode==='hard'?3:2)));
- const pick=mode==='easy'?list[Math.floor(Math.random()*Math.min(4,list.length))]:list[0];place(pick.r,pick.c,2);turn=1;locked=false;
- if(!endCheck()&&!moves(1).length){turn=2;msg.textContent='Você não tem jogada válida. A vez volta para a IA.';render();clearTimeout(aiTimer);aiTimer=setTimeout(()=>{aiTimer=null;cpu()},420)}else if(!locked)msg.textContent='Sua vez!';render();
+ const pick=mode==='easy'?list[Math.floor(Math.random()*Math.min(4,list.length))]:list[0];
+ place(pick.r,pick.c,2);sfx('place');turn=1;locked=false;
+ if(endCheck())return;
+ const mine=moves(1);
+ if(!mine.length){turn=2;msg.textContent='Você não tem jogada válida. A vez volta para a IA.';scheduleAi(650);saveGame();render(true);return}
+ cursor=[mine[0].r,mine[0].c];msg.textContent='Sua vez!';saveGame();render(true);
 }
+function restore(){
+ let sv=null;try{sv=JSON.parse(read(SAVE_KEY)||'null')}catch(e){}
+ if(!validSave(sv)){reset();return}
+ b=sv.b.map(row=>row.slice());turn=sv.turn;lastPlaced=sv.lastPlaced;flippedCells=[];locked=false;paused=false;gameOver=false;statsCounted=sv.gameOver===true;
+ if(endCheck())return;
+ if(turn===2&&!moves(2).length){turn=1;msg.textContent='Partida restaurada. A IA passou — sua vez!';const m=moves(1);if(m.length)cursor=[m[0].r,m[0].c];render();return}
+ if(turn===1&&!moves(1).length){turn=2;msg.textContent='Partida restaurada. Você não tem jogada — vez da IA.';scheduleAi(600);render();return}
+ if(turn===2){msg.textContent='Partida restaurada. A IA está pensando…';scheduleAi(600)}
+ else{msg.textContent='Partida restaurada. Sua vez!';const m=moves(1);if(m.length)cursor=[m[0].r,m[0].c]}
+ render();
+}
+/* ---- controles ---- */
 $('restart').onclick=reset;$('tutorialBtn').onclick=openTutorial;$('closeTutorial').onclick=closeTutorial;$('tutorialDone').onclick=closeTutorial;
+$('pauseBtn').onclick=togglePause;
+$('soundBtn').onclick=()=>{soundOn=!soundOn;store(SOUND_KEY,soundOn?'1':'0');render();if(soundOn)sfx('place')};
+$('difficulty').onchange=e=>{store(DIFF_KEY,e.target.value);if(turn===1&&!gameOver&&!paused)msg.textContent='Dificuldade salva para as próximas jogadas da IA.'};
 $('tutorial').addEventListener('click',e=>{if(e.target===$('tutorial'))closeTutorial()});
-window.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('tutorial').classList.contains('show'))closeTutorial()});
-reset();try{if(localStorage.getItem('reversi_tutorial_seen')!=='1')setTimeout(openTutorial,250)}catch(e){setTimeout(openTutorial,250)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGame('auto');else saveGame()});
+window.addEventListener('pagehide',saveGame);
+window.addEventListener('keydown',e=>{
+ const tut=$('tutorial').classList.contains('show');
+ if(e.key==='Escape'&&tut){closeTutorial();return}
+ if(tut){
+  if(e.key==='Tab'){const f=[$('closeTutorial'),$('tutorialDone')];const i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}
+  return;
+ }
+ if(e.metaKey||e.ctrlKey||e.altKey)return;
+ const tag=e.target&&e.target.tagName;
+ if(tag==='SELECT'||tag==='INPUT'||tag==='TEXTAREA')return;
+ const k=e.key.toLowerCase(),dirsKey={arrowup:[-1,0],w:[-1,0],arrowdown:[1,0],s:[1,0],arrowleft:[0,-1],a:[0,-1],arrowright:[0,1],d:[0,1]};
+ if(dirsKey[k]){e.preventDefault();cursor=[Math.min(7,Math.max(0,cursor[0]+dirsKey[k][0])),Math.min(7,Math.max(0,cursor[1]+dirsKey[k][1]))];const i=cursor[0]*8+cursor[1];squares.forEach((q,j)=>q.tabIndex=j===i?0:-1);if(squares[i])squares[i].focus();return}
+ if(k==='p'){e.preventDefault();togglePause()}
+ else if(k==='m'){e.preventDefault();$('soundBtn').click()}
+});
+loadPrefs();restore();
+if(read('reversi_tutorial_seen')!=='1')setTimeout(openTutorial,250);
 })();</script></body></html>

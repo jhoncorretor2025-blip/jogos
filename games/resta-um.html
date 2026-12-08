@@ -4,11 +4,357 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070b14">
-<meta http-equiv="refresh" content="0;url=./classicos-arcade.html?game=resta">
-<title>Resta Um · Jogos do Jhon · v1.1</title>
+<title>Resta Um · Jogos do Jhon · v1.2</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(700px 400px at 50% 0,#172554,transparent 70%),#070b14;color:#e2e8f0;font-family:system-ui,sans-serif}.box{width:min(440px,100%);background:#111b2d;border:1px solid #334155;border-radius:20px;padding:26px;text-align:center;box-shadow:0 20px 60px #0008}.icon{font-size:44px}.box h1{font-size:24px;margin:8px 0}.box p{color:#a9b8cb;line-height:1.55;font-size:14px}.btn{display:inline-block;padding:12px 18px;border-radius:12px;background:linear-gradient(110deg,#0e7490,#5b3bab);color:white;text-decoration:none;font-weight:800}.back{display:block;margin-top:14px;color:#94a3b8;text-decoration:none;font-size:13px}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;min-height:100vh;padding:14px 10px 30px;background:radial-gradient(850px 500px at 50% -10%,#172554 0,transparent 70%),#070b14;color:#e2e8f0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overscroll-behavior-y:none}
+button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:3px solid #67e8f9;outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.wrap{width:min(100%,640px);margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:6px 4px;color:#94a3b8;text-decoration:none;font-size:13px}
+.ver{font-size:11px;color:#a5f3fc;border:1px solid #155e75;border-radius:99px;padding:5px 10px;white-space:nowrap}
+.hero{text-align:center;padding:8px 0 14px}
+.logo{font-size:clamp(42px,11vw,64px);line-height:1.1}
+.hero h1{margin:4px 0;font-size:clamp(25px,6vw,36px)}
+.sub{margin:0;color:#94a3b8;font-size:14px}
+.panel{background:linear-gradient(145deg,#172338,#101827);border:1px solid #29364c;border-radius:18px;padding:13px;box-shadow:0 14px 32px #0004}
+.stats{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}
+.stat{background:#0b1424;border:1px solid #26364c;border-radius:12px;padding:7px 12px;text-align:center;min-width:78px}
+.stat small{display:block;color:#94a3b8;font-size:10px}
+.stat b{font-size:20px;font-variant-numeric:tabular-nums}
+.board-scroll{overflow-x:auto;padding-bottom:2px}
+.board-wrap{position:relative;width:min(100%,448px);min-width:332px;margin:auto}
+.pegs{display:grid;grid-template-columns:repeat(7,minmax(44px,1fr));gap:3px;background:#102d45;border:1px solid #256080;border-radius:16px;padding:6px}
+.hole{position:relative;aspect-ratio:1;min-width:44px;min-height:44px;border:0;border-radius:50%;background:#0b1728;padding:0}
+.hole:after{content:"";position:absolute;inset:17%;border-radius:50%;background:#1e293b;box-shadow:inset 0 3px 5px #0008}
+.hole.peg:after{background:radial-gradient(circle at 32% 27%,#fde68a,#f59e0b 55%,#92400e);box-shadow:0 3px 5px #0008}
+.hole.sel{outline:3px solid #22d3ee;outline-offset:-1px}
+.hole.dest{outline:3px dashed #34d399;outline-offset:-3px}
+.hole.dest:after{inset:34%;background:#34d399;box-shadow:0 0 10px #34d399}
+.hole.hint-src,.hole.hint-dst{outline:3px dashed #fbbf24;outline-offset:-3px}
+.hole.block{visibility:hidden}
+.hole:disabled{opacity:1;cursor:default}
+.overlay{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px;background:#020617e8;border:1px solid #38bdf866;border-radius:16px}
+.overlay[hidden]{display:none!important}
+.overlay h2{margin:0;font-size:22px}
+.overlay p{margin:0;color:#cbd5e1;font-size:14px;line-height:1.5}
+.message{text-align:center;min-height:25px;color:#bae6fd;font-weight:700;margin:10px 0 0;border:1px solid transparent;border-radius:12px;padding:6px 10px}
+.message[data-state="win"]{color:#bbf7d0;background:#052e1b;border-color:#22c55e}
+.message[data-state="end"]{color:#fecdd3;background:#3b0a14;border-color:#f43f5e}
+.end-banner{margin:0 auto 12px;width:min(100%,448px);text-align:center;padding:12px;border-radius:14px;border:1px solid #f43f5e;background:#3b0a14;color:#ffe4e6}
+.end-banner.win{border-color:#22c55e;background:#052e1b;color:#dcfce7}
+.end-banner[hidden]{display:none!important}
+.end-banner h2{margin:0 0 4px;font-size:20px}
+.end-banner p{margin:0 0 10px;font-size:14px;line-height:1.5}
+.actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{background:#1d2c42;border:1px solid #3b4b63;border-radius:11px;padding:10px 14px;font-weight:750;min-height:48px;min-width:44px}
+.btn.primary{background:#075466;border-color:#0891b2}
+.btn:active{transform:scale(.97)}
+.btn[aria-pressed="true"]{box-shadow:inset 0 0 0 2px #67e8f9}
+.sound{padding:6px 10px;font-size:12px;min-height:44px}
+.hint{text-align:center;color:#94a3b8;font-size:12px;line-height:1.55;margin:10px 0 0}
+footer{margin:14px auto 0;text-align:center;color:#64748b;font-size:11px;letter-spacing:.04em}
+@media(max-width:430px){.panel{padding:9px}.stat{min-width:66px;padding:6px 8px}.stats{gap:5px}.stat b{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body><main class="box"><div class="icon">🎮</div><h1>Abrindo Resta Um…</h1><p>Salte sobre as peças vizinhas até sobrar apenas uma.</p><a class="btn" href="./classicos-arcade.html?game=resta">▶ Abrir jogo</a><a class="back" href="../index.html">← Voltar ao catálogo</a></main></body>
+<body>
+<main class="wrap">
+  <div class="top">
+    <a class="back" href="../index.html">← Voltar ao catálogo</a>
+    <button class="btn sound" id="soundBtn" type="button" aria-pressed="false">🔇 Som</button>
+    <span class="ver">JOGO v1.2</span>
+  </div>
+  <header class="hero">
+    <div class="logo" aria-hidden="true">🔵</div>
+    <h1>Resta Um</h1>
+    <p class="sub">Salte sobre as peças vizinhas até sobrar apenas uma no tabuleiro.</p>
+  </header>
+  <section class="panel" aria-label="Jogo Resta Um">
+    <div class="stats">
+      <div class="stat"><small>Peças restantes</small><b id="leftCount">32</b></div>
+      <div class="stat"><small>Movimentos</small><b id="moveCount">0</b></div>
+      <div class="stat"><small>Tempo</small><b id="timeCount">00:00</b></div>
+      <div class="stat"><small>Menor resto</small><b id="fewest">—</b></div>
+      <div class="stat"><small>Perfeito</small><b id="best">—</b></div>
+    </div>
+    <div class="end-banner" id="endBanner" hidden tabindex="-1">
+      <h2 id="endTitle">Fim de jogo</h2>
+      <p id="endText"></p>
+      <div class="actions" style="margin-top:0">
+        <button class="btn primary" id="endNew" type="button">🔄 Novo desafio</button>
+        <button class="btn" id="endUndo" type="button">↶ Desfazer último salto</button>
+      </div>
+    </div>
+    <div class="board-scroll">
+      <div class="board-wrap">
+        <div class="pegs" id="pegs" role="group" aria-label="Tabuleiro do Resta Um, 7 por 7"></div>
+        <div class="overlay" id="pauseOverlay" hidden>
+          <h2>⏸ Jogo pausado</h2>
+          <p>Sua partida está salva neste aparelho.<br>Toque em Continuar quando quiser voltar.</p>
+          <button class="btn primary" id="resumeBtn" type="button">▶ Continuar</button>
+        </div>
+      </div>
+    </div>
+    <div class="message" id="message" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div class="actions">
+      <button class="btn primary" id="newBtn" type="button">🔄 Novo desafio</button>
+      <button class="btn" id="undoBtn" type="button">↶ Desfazer</button>
+      <button class="btn" id="hintBtn" type="button">💡 Dica</button>
+      <button class="btn" id="pauseBtn" type="button" aria-pressed="false">⏸ Pausar</button>
+    </div>
+    <p class="hint">Selecione uma peça e depois o buraco vazio destacado, duas casas adiante na horizontal ou vertical.<br>
+    Teclado: setas ou WASD movem o foco · Enter/Espaço seleciona · U desfaz · P ou Esc pausa.</p>
+  </section>
+  <footer>Jogos do Jhon · Resta Um v1.2</footer>
+</main>
+<script>
+(function(){
+'use strict';
+/*PURE-START*/
+function validCell(r,c){return r>=0&&r<7&&c>=0&&c<7&&((r>=2&&r<=4)||(c>=2&&c<=4))}
+function freshBoard(){const b=Array.from({length:7},function(_,r){return Array.from({length:7},function(_,c){return validCell(r,c)?1:0})});b[3][3]=0;return b}
+function countPegs(board){return board.reduce(function(s,row){return s+row.reduce(function(a,v){return a+v},0)},0)}
+function isValidBoard(b){return Array.isArray(b)&&b.length===7&&b.every(function(row,r){return Array.isArray(row)&&row.length===7&&row.every(function(v,c){return (v===0||v===1)&&(validCell(r,c)||v===0)})})}
+function movesFrom(board,r,c){const out=[];if(!board[r]||board[r][c]!==1)return out;[[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){const mr=r+d[0],mc=c+d[1],tr=r+2*d[0],tc=c+2*d[1];if(validCell(tr,tc)&&board[mr][mc]===1&&board[tr][tc]===0)out.push([tr,tc])});return out}
+function legalMoves(board){const out=[];for(let r=0;r<7;r++)for(let c=0;c<7;c++)movesFrom(board,r,c).forEach(function(to){out.push({from:[r,c],to:to})});return out}
+function applyMove(board,from,to){const sr=from[0],sc=from[1],r=to[0],c=to[1],dr=r-sr,dc=c-sc;const ok=((Math.abs(dr)===2&&dc===0)||(Math.abs(dc)===2&&dr===0))&&validCell(sr,sc)&&validCell(r,c)&&board[sr][sc]===1&&board[sr+dr/2][sc+dc/2]===1&&board[r][c]===0;if(!ok)return null;const next=board.map(function(row){return row.slice()});next[sr][sc]=0;next[sr+dr/2][sc+dc/2]=0;next[r][c]=1;return next}
+function formatTime(totalSeconds){const s=Math.max(0,Math.floor(totalSeconds));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+/*PURE-END*/
+
+const $=function(id){return document.getElementById(id)};
+// Chaves existentes do Clássicos Arcade — preservadas, sem renomear.
+const SAVE_KEY='jhon-resta-save-v1',FEWEST_KEY='jhon-resta-fewest',BEST_KEY='jhon-resta',SOUND_KEY='jhon-arcade-sound';
+let board=freshBoard(),selected=null,history=[],moves=0,elapsed=0,paused=false,finished=false,hintMove=null,cursor=[3,3],lastTick=0,lastSaveAt=0;
+
+function storageGet(key){try{return localStorage.getItem(key)}catch(e){return null}}
+function storageSet(key,value){try{localStorage.setItem(key,value)}catch(e){}}
+function storageRemove(key){try{localStorage.removeItem(key)}catch(e){}}
+function fewest(){return Math.max(0,Number(storageGet(FEWEST_KEY))||0)}
+function recordFewest(n){const old=fewest();if(!old||n<old){storageSet(FEWEST_KEY,String(n));return true}return false}
+function savePerfect(){const old=Number(storageGet(BEST_KEY))||0;if(40>old)storageSet(BEST_KEY,'40')}
+
+// Som persistido na mesma chave do arcade (com o mesmo fallback antigo).
+let soundOn=false,audioCtx=null;
+(function(){const as=storageGet(SOUND_KEY);soundOn=as===null?storageGet('jhon-bolhas-sound')==='1':as==='1'})();
+function beep(freq,delay){if(!soundOn)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioCtx=audioCtx||new AC();if(audioCtx.state==='suspended')audioCtx.resume();const t=audioCtx.currentTime+(delay||0),o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+.17)}catch(e){}}
+function paintSound(){const b=$('soundBtn');b.textContent=soundOn?'🔊 Som':'🔇 Som';b.setAttribute('aria-pressed',String(soundOn));b.setAttribute('aria-label',soundOn?'Desligar som':'Ligar som')}
+$('soundBtn').addEventListener('click',function(){soundOn=!soundOn;storageSet(SOUND_KEY,soundOn?'1':'0');paintSound();beep(660)});
+
+function setMsg(text,state){const el=$('message');el.textContent=text;el.dataset.state=state||'info';el.setAttribute('aria-live',state==='win'||state==='end'?'assertive':'polite')}
+function saveGame(){
+  const n=countPegs(board);
+  if(finished||n===1||n>=32||legalMoves(board).length===0){storageRemove(SAVE_KEY);return}
+  storageSet(SAVE_KEY,JSON.stringify({v:1,board:board,history:history.slice(-40),moves:moves,elapsed:Math.floor(elapsed),paused:paused}));
+  lastSaveAt=elapsed;
+}
+function restoreGame(){
+  let d=null;try{d=JSON.parse(storageGet(SAVE_KEY)||'null')}catch(e){return false}
+  if(!d||d.v!==1||!isValidBoard(d.board))return false;
+  const n=countPegs(d.board);
+  if(n>=32||n<1)return false;
+  board=d.board.map(function(row){return row.slice()});
+  // Histórico só é aceito se cada passo tiver exatamente uma peça a mais;
+  // entradas corrompidas são descartadas sem perder o tabuleiro.
+  const raw=Array.isArray(d.history)?d.history.slice(-40):[];
+  history=(raw.every(function(h,i){return isValidBoard(h)&&countPegs(h)===n+(raw.length-i)}))
+    ?raw.map(function(h){return h.map(function(row){return row.slice()})}):[];
+  moves=Number.isFinite(d.moves)&&d.moves>=0?Math.floor(d.moves):32-n;
+  elapsed=Number.isFinite(d.elapsed)&&d.elapsed>=0?Math.min(86400,d.elapsed):0;
+  paused=!!d.paused;selected=null;hintMove=null;
+  if(n===1||legalMoves(board).length===0){finishGame(n,true);return true}
+  render();
+  setMsg(paused?'💾 Desafio restaurado e pausado com '+n+' peças. Toque em Continuar.':'💾 Desafio restaurado com '+n+' peças. Continue de onde parou!');
+  return true;
+}
+
+function render(refocus){
+  const el=$('pegs');el.innerHTML='';
+  const dests=selected?movesFrom(board,selected[0],selected[1]):[];
+  const isDest=function(r,c){return dests.some(function(d){return d[0]===r&&d[1]===c})};
+  for(let r=0;r<7;r++)for(let c=0;c<7;c++){
+    const b=document.createElement('button');b.type='button';
+    let cls='hole';
+    if(!validCell(r,c))cls+=' block';
+    else if(board[r][c])cls+=' peg';
+    if(selected&&selected[0]===r&&selected[1]===c)cls+=' sel';
+    if(isDest(r,c))cls+=' dest';
+    if(hintMove&&hintMove.from[0]===r&&hintMove.from[1]===c)cls+=' hint-src';
+    if(hintMove&&hintMove.to[0]===r&&hintMove.to[1]===c)cls+=' hint-dst';
+    b.className=cls;b.dataset.r=r;b.dataset.c=c;
+    if(validCell(r,c)){
+      const label=(board[r][c]?'Peça':'Buraco vazio')+' na linha '+(r+1)+', coluna '+(c+1)
+        +(isDest(r,c)?', destino possível do salto':'')
+        +(hintMove&&hintMove.from[0]===r&&hintMove.from[1]===c?', peça sugerida pela dica':'')
+        +(hintMove&&hintMove.to[0]===r&&hintMove.to[1]===c?', destino sugerido pela dica':'');
+      b.setAttribute('aria-label',label);
+      b.setAttribute('aria-pressed',String(!!(selected&&selected[0]===r&&selected[1]===c)));
+      b.tabIndex=(cursor[0]===r&&cursor[1]===c)?0:-1;
+      b.disabled=paused||finished;
+      b.addEventListener('click',function(e){cursor=[r,c];tap(r,c,e.detail===0)});
+      b.addEventListener('focus',function(){cursor=[r,c]});
+    }else{b.disabled=true;b.tabIndex=-1;b.setAttribute('aria-hidden','true')}
+    el.appendChild(b);
+  }
+  $('leftCount').textContent=countPegs(board);
+  $('moveCount').textContent=moves;
+  $('timeCount').textContent=formatTime(elapsed);
+  $('fewest').textContent=fewest()?fewest():'—';
+  $('best').textContent=(Number(storageGet(BEST_KEY))||0)>=40?'★':'—';
+  $('undoBtn').disabled=!history.length||paused;
+  $('endUndo').disabled=!history.length;
+  $('hintBtn').disabled=paused||finished;
+  const pb=$('pauseBtn');
+  pb.disabled=finished;
+  pb.textContent=paused?'▶ Continuar':'⏸ Pausar';
+  pb.setAttribute('aria-pressed',String(paused));
+  $('pauseOverlay').hidden=!paused;
+  if(refocus&&!paused&&!finished){
+    const target=el.querySelector('[data-r="'+cursor[0]+'"][data-c="'+cursor[1]+'"]');
+    if(target)target.focus({preventScroll:true});
+  }
+}
+
+function finishGame(n,restored){
+  finished=true;paused=false;selected=null;hintMove=null;
+  const isNewRecord=recordFewest(n);
+  if(n===1)savePerfect();
+  storageRemove(SAVE_KEY);
+  render();
+  const banner=$('endBanner');
+  banner.hidden=false;
+  banner.className='end-banner'+(n===1?' win':'');
+  $('endTitle').textContent=n===1?'🏆 Perfeito! Restou apenas uma!':'Fim de jogo';
+  $('endText').textContent=(n===1
+    ?'Você deixou só uma peça em '+moves+' movimento(s), em '+formatTime(elapsed)+'.'
+    :'Não há mais saltos possíveis. Restaram '+n+' peças em '+moves+' movimento(s), em '+formatTime(elapsed)+'.')
+    +' Menor resto: '+fewest()+(isNewRecord?' (novo recorde!)':'')+'.';
+  setMsg(n===1?'🏆 Perfeito! Restou apenas uma peça!':'Fim de jogo: não há mais movimentos possíveis. Restaram '+n+' peças · Menor resto: '+fewest()+'.',n===1?'win':'end');
+  if(!restored){beep(n===1?880:220);if(n===1)beep(1174,.18);banner.focus({preventScroll:true})}
+}
+
+function tap(r,c,fromKeyboard){
+  if(paused||finished)return;
+  hintMove=null;
+  if(selected){
+    if(selected[0]===r&&selected[1]===c){
+      selected=null;render(fromKeyboard);setMsg('Peça desmarcada. Selecione outra peça.');return;
+    }
+    const next=applyMove(board,selected,[r,c]);
+    if(next){
+      history.push(board.map(function(row){return row.slice()}));
+      if(history.length>40)history.shift();
+      board=next;moves++;selected=null;
+      const n=countPegs(board);
+      if(n===1||legalMoves(board).length===0){finishGame(n,false);return}
+      render(fromKeyboard);saveGame();beep(660);
+      setMsg('Boa jogada! Restam '+n+' peças.');
+      return;
+    }
+    if(!board[r][c]){
+      render(fromKeyboard);beep(196);
+      setMsg('Destino inválido: salte duas casas em linha reta para um buraco vazio destacado.');
+      return;
+    }
+    // Tocou em outra peça: troca a seleção abaixo.
+  }
+  if(board[r][c]){
+    const dests=movesFrom(board,r,c);
+    if(!dests.length){
+      selected=null;render(fromKeyboard);beep(196);
+      setMsg('Essa peça não tem salto possível agora. Escolha outra peça.');
+      return;
+    }
+    selected=[r,c];render(fromKeyboard);beep(523);
+    setMsg('Peça selecionada. Agora escolha um dos '+dests.length+' buraco(s) destacado(s).');
+  }else{
+    selected=null;render(fromKeyboard);beep(196);
+    setMsg('Selecione primeiro uma peça que possa saltar.');
+  }
+}
+
+function undo(){
+  if(paused||!history.length)return;
+  board=history.pop();selected=null;hintMove=null;finished=false;
+  $('endBanner').hidden=true;
+  moves=Math.max(0,moves-1);
+  render();saveGame();beep(440);
+  setMsg('↶ Último salto desfeito. Restam '+countPegs(board)+' peças.');
+}
+function newGame(){
+  if(moves>0&&!finished&&!window.confirm('Começar um novo desafio e abandonar a partida atual?'))return;
+  board=freshBoard();selected=null;history=[];moves=0;elapsed=0;paused=false;finished=false;hintMove=null;cursor=[3,3];
+  $('endBanner').hidden=true;
+  storageRemove(SAVE_KEY);
+  render();setMsg('Salte sobre uma peça para removê-la. Objetivo: deixar apenas uma!');
+}
+function showHint(){
+  if(paused||finished)return;
+  const all=legalMoves(board);
+  if(!all.length){setMsg('Não há saltos possíveis. Desfaça ou comece um novo desafio.','end');return}
+  hintMove=all[0];selected=null;render();beep(784);
+  setMsg('💡 Dica: salte a peça da linha '+(hintMove.from[0]+1)+', coluna '+(hintMove.from[1]+1)
+    +' para a linha '+(hintMove.to[0]+1)+', coluna '+(hintMove.to[1]+1)+'.');
+}
+function setPaused(value,announce){
+  if(finished||paused===value)return;
+  paused=value;render();saveGame();
+  if(announce)setMsg(paused?'⏸ Jogo pausado. Sua partida está salva.':'▶ Jogo retomado. Boa sorte!');
+  if(paused&&!document.hidden)$('resumeBtn').focus({preventScroll:true});
+}
+
+$('newBtn').addEventListener('click',newGame);
+$('endNew').addEventListener('click',newGame);
+$('undoBtn').addEventListener('click',undo);
+$('endUndo').addEventListener('click',undo);
+$('hintBtn').addEventListener('click',showHint);
+$('pauseBtn').addEventListener('click',function(){setPaused(!paused,true)});
+$('resumeBtn').addEventListener('click',function(){setPaused(false,true)});
+
+// Auto-pause ao sair da tela/aba: o tempo para e a partida fica salva.
+function autoPause(){if(moves>0&&!finished&&!paused)setPaused(true,false);else saveGame()}
+document.addEventListener('visibilitychange',function(){if(document.hidden)autoPause()});
+window.addEventListener('pagehide',autoPause);
+
+function moveCursor(dr,dc){
+  let r=cursor[0],c=cursor[1];
+  for(let i=0;i<7;i++){
+    r+=dr;c+=dc;
+    if(r<0||r>6||c<0||c>6)return;
+    if(validCell(r,c)){cursor=[r,c];render(true);return}
+  }
+}
+window.addEventListener('keydown',function(e){
+  const key=e.key.toLowerCase();
+  if(key==='p'||e.key==='Escape'){if(!finished){setPaused(!paused,true);e.preventDefault()}return}
+  if(paused||finished)return;
+  if(e.key==='ArrowUp'||key==='w'){moveCursor(-1,0);e.preventDefault()}
+  else if(e.key==='ArrowDown'||key==='s'){moveCursor(1,0);e.preventDefault()}
+  else if(e.key==='ArrowLeft'||key==='a'){moveCursor(0,-1);e.preventDefault()}
+  else if(e.key==='ArrowRight'||key==='d'){moveCursor(0,1);e.preventDefault()}
+  else if(key==='u'||(key==='z'&&(e.ctrlKey||e.metaKey))){undo();e.preventDefault()}
+  else if(e.key===' '&&e.target===document.body){e.preventDefault()}
+});
+
+// Cronômetro: só corre com a partida em andamento e sem pausa.
+setInterval(function(){
+  const now=Date.now(),delta=lastTick?(now-lastTick)/1000:0;
+  lastTick=now;
+  if(paused||finished||moves===0||document.hidden)return;
+  elapsed+=Math.min(delta,2);
+  $('timeCount').textContent=formatTime(elapsed);
+  if(elapsed-lastSaveAt>=5)saveGame();
+},250);
+
+paintSound();
+if(!restoreGame()){
+  render();
+  setMsg('Salte sobre uma peça para removê-la. Objetivo: deixar apenas uma!');
+}
+})();
+</script>
+</body>
 </html>
