@@ -3,12 +3,492 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#070b14">
-<meta http-equiv="refresh" content="0;url=./classicos-arcade.html?game=domino">
-<title>Dominó · Jogos do Jhon · v1.1</title>
+<meta name="theme-color" content="#07151d">
+<title>Dominó · Jogos do Jhon · v1.2</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(700px 400px at 50% 0,#172554,transparent 70%),#070b14;color:#e2e8f0;font-family:system-ui,sans-serif}.box{width:min(440px,100%);background:#111b2d;border:1px solid #334155;border-radius:20px;padding:26px;text-align:center;box-shadow:0 20px 60px #0008}.icon{font-size:44px}.box h1{font-size:24px;margin:8px 0}.box p{color:#a9b8cb;line-height:1.55;font-size:14px}.btn{display:inline-block;padding:12px 18px;border-radius:12px;background:linear-gradient(110deg,#0e7490,#5b3bab);color:white;text-decoration:none;font-weight:800}.back{display:block;margin-top:14px;color:#94a3b8;text-decoration:none;font-size:13px}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;min-height:100vh;padding:14px;background:radial-gradient(ellipse at 50% -10%,#164e63 0,transparent 48%),linear-gradient(145deg,#07151d,#0b1d25 58%,#07111b);color:#e2e8f0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overscroll-behavior-y:none}
+.wrap{width:min(760px,100%);margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.back{color:#a5f3fc;text-decoration:none;font-weight:700;display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+.ver{background:#0e7490;color:#fff;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:900;letter-spacing:.5px}
+h1{margin:6px 0 2px;font-size:clamp(28px,7vw,40px)}
+.sub{margin:0 0 14px;color:#a9c6cf;line-height:1.45}
+.panel{background:linear-gradient(155deg,#12343a,#0b2029 60%,#0a1722);border:1px solid #367581;border-radius:20px;padding:16px;box-shadow:0 24px 55px #0009}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+@media(min-width:620px){.stats{grid-template-columns:repeat(6,1fr)}}
+.stat{background:linear-gradient(145deg,#153944,#0b202b);border:1px solid #34717c;border-radius:13px;padding:8px 6px;text-align:center}
+.stat small{display:block;color:#9fc6cc;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.6px}
+.stat b{display:block;color:#fef3c7;font-size:19px;margin-top:2px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+button,select{font:inherit;touch-action:manipulation}
+.btn{min-height:44px;padding:10px 15px;border-radius:12px;border:1px solid #3e7681;background:linear-gradient(145deg,#164e63,#0b3442);color:#e0f2fe;font-weight:800;cursor:pointer}
+.btn.primary{background:linear-gradient(110deg,#0e7490,#0f766e);border-color:#67e8f9;color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:not(:disabled):hover{filter:brightness(1.15)}
+select{min-height:44px;border-radius:12px;border:1px solid #3e7681;background:#0b3442;color:#e0f2fe;font-weight:700;padding:0 10px}
+label.dif{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:#b7e2e4}
+:focus-visible{outline:3px solid #facc15;outline-offset:2px}
+.table{padding:12px;border:1px solid #2f6d6d;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,#1b5360,#0b2a32 70%)}
+.table-title{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#b7e2e4;font-size:11px;letter-spacing:1px;font-weight:900;text-transform:uppercase;margin-bottom:8px}
+.ends{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.ends span{background:#06222b;border:1px solid #2f6d6d;border-radius:999px;padding:6px 12px;font-weight:800;color:#fef3c7}
+.board{display:flex;flex-wrap:wrap;gap:7px;min-height:76px;align-items:center;align-content:center;justify-content:center;padding:12px 8px;border:1px solid #45818a;border-radius:15px;background:repeating-linear-gradient(0deg,#06323b,#06323b 24px,#073641 24px,#073641 48px)}
+.tile{display:inline-flex;flex:none;align-items:center;width:70px;height:42px;padding:3px;border-radius:9px;background:linear-gradient(145deg,#fffef4,#d9e3e1);border:1px solid #fff;box-shadow:0 4px 0 #71838a,0 7px 10px #0006;color:#0f172a;position:relative}
+.tile.last{outline:3px solid #facc15;outline-offset:1px}
+.half{width:50%;height:100%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);place-items:center;padding:2px;position:relative}
+.half b{position:absolute;right:0;bottom:-1px;font-size:9px;color:#64748b}
+.pip{width:5px;height:5px;border-radius:50%}
+.pip.on{background:radial-gradient(circle at 30% 25%,#334155,#020617 75%)}
+.divider{height:28px;width:1px;background:#64748b;flex:none}
+.hand-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:15px 2px 7px;color:#d7eff0}
+.hand-title h2{margin:0;font-size:16px}
+.hand{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:9px;padding:11px;border-radius:16px;border:1px solid #2b5d68;background:linear-gradient(145deg,#0a202b,#102b34)}
+.hand button{min-height:58px;min-width:44px;display:flex;justify-content:center;align-items:center;padding:7px 3px;border:2px solid #94a3b8;border-radius:12px;background:linear-gradient(145deg,#fffef4,#d9e3e1);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.hand button .tile{width:68px;height:38px;border:0;box-shadow:none;background:transparent}
+.hand button.playable{border-color:#22c55e;box-shadow:0 0 0 2px #22c55e66,0 6px 12px #0006}
+.hand button:not(.playable){opacity:.72}
+.hand button.selected{border-color:#facc15;box-shadow:0 0 0 3px #facc1588;transform:translateY(-4px)}
+.hand button.hinting{animation:pulse .45s ease-in-out 3}
+.hand button:disabled{cursor:not-allowed;opacity:.55}
+@keyframes pulse{50%{transform:translateY(-7px) scale(1.05)}}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.shake{animation:shake .25s ease-in-out 2}
+.side-choice{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:11px}
+.side-choice[hidden]{display:none}
+.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:13px}
+.msg{margin-top:13px;border-radius:13px;padding:12px 14px;background:#06222b;border:1px solid #2f6d6d;line-height:1.5;min-height:50px}
+.msg[data-state="win"]{border-color:#22c55e;background:#052e1b}
+.msg[data-state="end"]{border-color:#f59e0b;background:#2b1d05}
+.hintline{color:#9fc6cc;font-size:13px;line-height:1.55;margin:11px 2px 0}
+.overlay{position:fixed;inset:0;background:#020617cc;display:grid;place-items:center;padding:18px;z-index:20}
+.overlay[hidden]{display:none}
+.overlay .box{width:min(420px,100%);background:#0b2029;border:1px solid #367581;border-radius:20px;padding:24px;text-align:center;box-shadow:0 24px 60px #000c}
+.overlay h2{margin:0 0 8px;font-size:26px}
+.overlay p{color:#a9c6cf;line-height:1.55}
+.overlay .row{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+footer{text-align:center;color:#7d99a3;font-size:12px;margin-top:14px}
+@media(max-width:430px){.tile{width:60px;height:38px}.hand button .tile{width:62px}.panel{padding:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body><main class="box"><div class="icon">🎮</div><h1>Abrindo Dominó…</h1><p>Encaixe suas peças e tente ficar sem pedras primeiro.</p><a class="btn" href="./classicos-arcade.html?game=domino">▶ Abrir jogo</a><a class="back" href="../index.html">← Voltar ao catálogo</a></main></body>
+<body>
+<main class="wrap">
+  <div class="top">
+    <a class="back" href="../index.html">← Voltar ao catálogo</a>
+    <span class="ver">JOGO v1.2</span>
+  </div>
+  <h1>🁣 Dominó</h1>
+  <p class="sub">Encaixe suas peças, bloqueie a IA e seja o primeiro a ficar sem pedras.</p>
+
+  <section class="panel" aria-label="Partida de dominó">
+    <div class="stats" aria-label="Placar">
+      <div class="stat"><small>Pontos</small><b id="score">0</b></div>
+      <div class="stat"><small>Recorde</small><b id="record">0</b></div>
+      <div class="stat"><small>Suas peças</small><b id="mine">7</b></div>
+      <div class="stat"><small>Peças da IA</small><b id="aiCount">7</b></div>
+      <div class="stat"><small>Monte</small><b id="stockCount">13</b></div>
+      <div class="stat"><small>Tempo</small><b id="time">00:00</b></div>
+    </div>
+
+    <div class="toolbar">
+      <button class="btn" id="pauseBtn" type="button" aria-pressed="false">⏸ Pausar</button>
+      <button class="btn" id="soundBtn" type="button" aria-pressed="false">🔇 Som</button>
+      <button class="btn" id="hintBtn" type="button">💡 Dica</button>
+      <button class="btn" id="sortBtn" type="button" aria-pressed="false">↕ Ordenar mão</button>
+      <label class="dif" for="difficulty">IA
+        <select id="difficulty" aria-label="Dificuldade da IA">
+          <option value="easy">Fácil</option>
+          <option value="normal">Normal</option>
+          <option value="hard">Difícil</option>
+        </select>
+      </label>
+    </div>
+
+    <section class="table" aria-label="Mesa de jogo">
+      <div class="table-title"><span>🁣 Mesa de jogo</span><span id="boardCount">1 peça na mesa</span></div>
+      <div class="ends"><span id="leftEnd">◀ Ponta esquerda: —</span><span id="rightEnd">Ponta direita: —</span></div>
+      <div class="board" id="board" role="list" aria-label="Peças já colocadas na mesa"></div>
+    </section>
+
+    <div class="hand-title"><h2>🀄 Sua mão</h2><small id="handCount">7 peças</small></div>
+    <div class="hand" id="hand" role="group" aria-label="Suas peças. As com borda verde encaixam numa das pontas."></div>
+    <div class="side-choice" id="sideChoice" hidden>
+      <button class="btn primary" id="playLeft" type="button">◀ Colocar à esquerda</button>
+      <button class="btn primary" id="playRight" type="button">Colocar à direita ▶</button>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="drawBtn" type="button">＋ Comprar peça</button>
+      <button class="btn" id="passBtn" type="button">Passar a vez</button>
+      <button class="btn primary" id="newBtn" type="button">🔄 Nova partida</button>
+    </div>
+
+    <div class="msg" id="msg" role="status" aria-live="polite" aria-atomic="true"></div>
+    <p class="hintline" id="turnHint"></p>
+    <p class="hintline">⌨️ Teclado: <b>setas</b> navegam pelas peças · <b>1–9/0</b> escolhem uma peça · <b>←/→</b> escolhem o lado quando ela encaixa nos dois · <b>C</b> compra · <b>X</b> passa · <b>H</b> dica · <b>P</b> ou <b>Esc</b> pausa/retoma. Só dá para comprar sem jogada válida; passar, só com o monte vazio.</p>
+  </section>
+  <footer>Jogos do Jhon · Dominó v1.2</footer>
+</main>
+
+<div class="overlay" id="pauseOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+  <div class="box">
+    <h2 id="pauseTitle">⏸ Partida pausada</h2>
+    <p>O tempo e a IA estão parados. A partida fica salva neste aparelho; retome quando quiser.</p>
+    <div class="row">
+      <button class="btn primary" id="resumeBtn" type="button">▶ Retomar</button>
+      <button class="btn" id="pauseNewBtn" type="button">🔄 Nova partida</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="endOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="endTitle">
+  <div class="box">
+    <h2 id="endTitle">Fim de jogo</h2>
+    <p id="endDetail"></p>
+    <div class="row">
+      <button class="btn primary" id="endNewBtn" type="button">🔄 Jogar de novo</button>
+      <a class="btn" href="../index.html" style="text-decoration:none;display:inline-flex;align-items:center">← Catálogo</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(()=>{'use strict';
+/*PURE-START*/
+function makeDeck(){const d=[];for(let a=0;a<=6;a++)for(let b=a;b<=6;b++)d.push([a,b]);return d}
+function tileKey(p){return Math.min(p[0],p[1])+'-'+Math.max(p[0],p[1])}
+function boardEnds(board){return board.length?[board[0][0],board[board.length-1][1]]:[null,null]}
+function legalSides(p,board){
+  if(!board.length)return['L','R'];
+  const e=boardEnds(board),sides=[];
+  if(p[0]===e[0]||p[1]===e[0])sides.push('L');
+  if(p[0]===e[1]||p[1]===e[1])sides.push('R');
+  return sides;
+}
+function placeTile(board,p,side){
+  if(!legalSides(p,board).includes(side))return null;
+  const next=board.map(t=>[t[0],t[1]]);
+  if(!next.length){next.push([p[0],p[1]]);return next}
+  const e=boardEnds(next);
+  if(side==='L')next.unshift(p[1]===e[0]?[p[0],p[1]]:[p[1],p[0]]);
+  else next.push(p[0]===e[1]?[p[0],p[1]]:[p[1],p[0]]);
+  return next;
+}
+function hasMove(hand,board){return hand.some(p=>legalSides(p,board).length>0)}
+function handSum(hand){return hand.reduce((s,p)=>s+p[0]+p[1],0)}
+function validTiles(a){return Array.isArray(a)&&a.every(p=>Array.isArray(p)&&p.length===2&&p.every(n=>Number.isInteger(n)&&n>=0&&n<=6))}
+function validateState(d){
+  if(!d||d.v!==1||!validTiles(d.deck)||!validTiles(d.hand)||!validTiles(d.ai)||!validTiles(d.board)||!d.board.length)return false;
+  const all=[...d.deck,...d.hand,...d.ai,...d.board];
+  if(all.length!==28)return false;
+  const seen=new Set(all.map(tileKey));
+  if(seen.size!==28)return false;
+  for(const t of makeDeck())if(!seen.has(tileKey(t)))return false;
+  for(let i=0;i+1<d.board.length;i++)if(d.board[i][1]!==d.board[i+1][0])return false;
+  return true;
+}
+function aiChoose(ai,board,level,rand){
+  const options=[];
+  ai.forEach((p,index)=>legalSides(p,board).forEach(side=>options.push({index,side,piece:p})));
+  if(!options.length)return null;
+  const random=typeof rand==='function'?rand:Math.random;
+  if(level==='easy')return options[Math.floor(random()*options.length)];
+  const unseen=makeDeck().filter(t=>!board.some(b=>tileKey(b)===tileKey(t))&&!ai.some(b=>tileKey(b)===tileKey(t)));
+  let bestOption=null,bestScore=-Infinity;
+  for(const o of options){
+    let value=o.piece[0]+o.piece[1];
+    if(level==='hard'){
+      const next=placeTile(board,o.piece,o.side),e=boardEnds(next);
+      const freq=n=>unseen.reduce((s,t)=>s+(t[0]===n)+(t[1]===n),0);
+      value=value*2-(freq(e[0])+freq(e[1]))+(o.piece[0]===o.piece[1]?2:0);
+    }
+    if(value>bestScore){bestScore=value;bestOption=o}
+  }
+  return bestOption;
+}
+/*PURE-END*/
+
+const $=id=>document.getElementById(id);
+const SAVE_KEY='jhon-domino-save-v1',RECORD_KEY='jhon-domino',SOUND_KEY='jhon-arcade-sound',PREFS_KEY='jhon-domino-prefs-v1';
+function readJSON(key){try{return JSON.parse(localStorage.getItem(key)||'null')}catch(e){return null}}
+function writeJSON(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch(e){}}
+function removeKey(key){try{localStorage.removeItem(key)}catch(e){}}
+function record(){try{return Math.max(0,Number(localStorage.getItem(RECORD_KEY))||0)}catch(e){return 0}}
+function saveRecord(v){try{if(v>record())localStorage.setItem(RECORD_KEY,String(v))}catch(e){}}
+
+const prefs=Object.assign({difficulty:'normal',autoSort:false,wins:0,losses:0,draws:0},readJSON(PREFS_KEY)||{});
+if(!['easy','normal','hard'].includes(prefs.difficulty))prefs.difficulty='normal';
+let sound=false;try{sound=localStorage.getItem(SOUND_KEY)==='1'}catch(e){}
+let audio=null;
+function beep(freq,dur){if(!sound)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audio=audio||new AC();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.05,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+(dur||.15));o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+(dur||.15)+.02)}catch(e){}}
+function savePrefs(){writeJSON(PREFS_KEY,prefs)}
+
+let deck=[],hand=[],ai=[],board=[],score=0,blocked=0,turn='player',finished=false,paused=false;
+let pending=-1,elapsed=0,aiTimer=0,lastSide=null,hintUntil=0;
+const fmtTime=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function sortHand(){hand.sort((a,b)=>(b[0]+b[1])-(a[0]+a[1])||b[0]-a[0])}
+function setMsg(text,state){
+  const el=$('msg');el.textContent=text;el.dataset.state=state||'info';
+  el.setAttribute('aria-live',state==='win'||state==='end'?'assertive':'polite');
+}
+function save(){
+  if(finished){removeKey(SAVE_KEY);return}
+  if(!board.length)return;
+  writeJSON(SAVE_KEY,{v:1,deck,hand,ai,board,score,blocked,locked:turn==='ai',elapsed,paused,lastSide});
+}
+function pipFace(n){
+  const pos={0:[],1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]}[n]||[];
+  return '<span class="half" aria-hidden="true">'+Array.from({length:9},(_,i)=>'<i class="pip '+(pos.includes(i)?'on':'')+'"></i>').join('')+'<b>'+n+'</b></span>';
+}
+function tileMarkup(p,last){
+  return '<span class="tile'+(last?' last':'')+'" role="listitem" aria-label="Peça '+p[0]+' e '+p[1]+'">'+pipFace(p[0])+'<i class="divider" aria-hidden="true"></i>'+pipFace(p[1])+'</span>';
+}
+function render(){
+  $('score').textContent=score;$('record').textContent=record();
+  $('mine').textContent=hand.length;$('aiCount').textContent=ai.length;$('stockCount').textContent=deck.length;
+  $('time').textContent=fmtTime(elapsed);
+  $('boardCount').textContent=board.length+' peça(s) na mesa';
+  const e=boardEnds(board);
+  $('leftEnd').textContent='◀ Ponta esquerda: '+(e[0]===null?'—':e[0]);
+  $('rightEnd').textContent='Ponta direita: '+(e[1]===null?'—':e[1]);
+  $('board').innerHTML=board.map((p,i)=>tileMarkup(p,(lastSide==='L'&&i===0)||(lastSide==='R'&&i===board.length-1))).join('');
+  const myTurn=turn==='player'&&!finished&&!paused;
+  const handEl=$('hand');handEl.innerHTML='';
+  hand.forEach((p,i)=>{
+    const sides=legalSides(p,board),playable=sides.length>0;
+    const b=document.createElement('button');
+    b.type='button';b.dataset.index=i;
+    b.className=(playable?'playable':'')+(i===pending?' selected':'')+(Date.now()<hintUntil&&playable?' hinting':'');
+    b.disabled=!myTurn;
+    b.setAttribute('aria-label','Peça '+(i+1)+' da mão: '+p[0]+' e '+p[1]+(playable?', encaixa '+(sides.length===2?'nas duas pontas':'na ponta '+(sides[0]==='L'?'esquerda':'direita')):', não encaixa em nenhuma ponta'));
+    b.innerHTML=tileMarkup(p,false);
+    b.addEventListener('click',()=>choose(i,b));
+    handEl.appendChild(b);
+  });
+  $('handCount').textContent=hand.length+' peça(s) · '+hand.filter(p=>legalSides(p,board).length).length+' jogável(is)';
+  $('sideChoice').hidden=pending<0||!myTurn;
+  const canDraw=myTurn&&deck.length>0&&!hasMove(hand,board);
+  const canPass=myTurn&&deck.length===0&&!hasMove(hand,board);
+  $('drawBtn').disabled=!canDraw;
+  $('drawBtn').title=canDraw?'Comprar uma peça do monte':(hasMove(hand,board)?'Você já tem jogada válida':'Monte vazio');
+  $('passBtn').disabled=!canPass;
+  $('passBtn').title=canPass?'Passar a vez':(deck.length?'Compre do monte antes de passar':'Você ainda tem jogada válida');
+  $('pauseBtn').textContent=paused?'▶ Retomar':'⏸ Pausar';
+  $('pauseBtn').setAttribute('aria-pressed',String(paused));
+  $('pauseBtn').disabled=finished;
+  $('soundBtn').textContent=sound?'🔊 Som':'🔇 Som';
+  $('soundBtn').setAttribute('aria-pressed',String(sound));
+  $('sortBtn').setAttribute('aria-pressed',String(!!prefs.autoSort));
+  $('difficulty').value=prefs.difficulty;
+  $('pauseOverlay').hidden=!paused||finished;
+  $('turnHint').textContent=finished?'Partida encerrada. Toque em “Jogar de novo” para uma nova rodada.':
+    paused?'⏸ Pausado — tempo e IA parados.':
+    turn==='ai'?'🤖 Vez da IA…':
+    hasMove(hand,board)?'🟢 Sua vez: toque numa peça com borda verde.':
+    deck.length?'🟡 Sem encaixe: compre do monte ('+deck.length+' peça(s)) até achar uma jogável.':
+    '🔴 Sem encaixe e monte vazio: passe a vez.';
+  save();
+}
+function fresh(){
+  clearTimeout(aiTimer);aiTimer=0;
+  deck=shuffle(makeDeck());hand=deck.splice(0,7);ai=deck.splice(0,7);board=[deck.pop()];
+  if(prefs.autoSort)sortHand();
+  score=0;blocked=0;turn='player';finished=false;paused=false;pending=-1;elapsed=0;lastSide=null;
+  $('endOverlay').hidden=true;
+  render();
+  setMsg('Sua vez! Escolha uma peça que combine com uma das pontas da mesa.');
+}
+function restore(){
+  const d=readJSON(SAVE_KEY);
+  if(!validateState(d))return false;
+  deck=d.deck;hand=d.hand;ai=d.ai;board=d.board;
+  score=Math.max(0,Number(d.score)||0);blocked=Math.max(0,Math.min(1,Number(d.blocked)||0));
+  elapsed=Math.max(0,Math.floor(Number(d.elapsed)||0));
+  turn=d.locked?'ai':'player';paused=!!d.paused;finished=false;pending=-1;
+  lastSide=d.lastSide==='L'||d.lastSide==='R'?d.lastSide:null;
+  render();
+  setMsg('💾 Partida restaurada. '+(paused?'Ela está pausada — toque em Retomar.':turn==='ai'?'A IA vai jogar…':'Sua vez!'));
+  if(turn==='ai'&&!paused)scheduleAi(600);
+  return true;
+}
+function scheduleAi(ms){
+  clearTimeout(aiTimer);
+  aiTimer=setTimeout(()=>{aiTimer=0;if(turn==='ai'&&!finished&&!paused)aiTurn()},ms);
+}
+function commit(i,side){
+  const p=hand[i];if(!p)return;
+  const next=placeTile(board,p,side);
+  if(!next){setMsg('Essa peça não encaixa nessa ponta.','end');beep(180);return}
+  board=next;hand.splice(i,1);pending=-1;score+=p[0]+p[1];blocked=0;lastSide=side;
+  beep(620);
+  if(!hand.length){finish('win','Você ficou sem peças!');return}
+  turn='ai';render();
+  setMsg('Boa jogada: '+p[0]+'|'+p[1]+' na ponta '+(side==='L'?'esquerda':'direita')+'. A IA está pensando…');
+  scheduleAi(650);
+}
+function choose(i,btn){
+  if(turn!=='player'||finished||paused)return;
+  const p=hand[i];if(!p)return;
+  const sides=legalSides(p,board),e=boardEnds(board);
+  if(!sides.length){
+    pending=-1;render();
+    setMsg('❌ A peça '+p[0]+'|'+p[1]+' não encaixa: as pontas são '+e[0]+' e '+e[1]+'. '+(hasMove(hand,board)?'Use uma peça com borda verde.':deck.length?'Compre do monte.':'Passe a vez.'),'end');
+    beep(180);if(navigator.vibrate)navigator.vibrate(40);
+    const el=document.querySelector('#hand button[data-index="'+i+'"]');
+    if(el){el.classList.add('shake');el.focus()}
+    return;
+  }
+  if(sides.length===2&&e[0]!==e[1]){
+    pending=i;render();
+    setMsg('A peça '+p[0]+'|'+p[1]+' encaixa nas duas pontas. Escolha o lado (ou use ← / →).');
+    $('playLeft').focus();
+    return;
+  }
+  commit(i,sides[0]);
+}
+function aiTurn(){
+  let choice=aiChoose(ai,board,prefs.difficulty);
+  let bought=0;
+  while(!choice&&deck.length){ai.push(deck.pop());bought++;choice=aiChoose(ai,board,prefs.difficulty)}
+  if(!choice){
+    blocked++;turn='player';render();
+    if(blocked>=2){finishBlocked();return}
+    setMsg('A IA não tinha encaixe e passou'+(bought?' após comprar '+bought+' peça(s)':'')+'. Sua vez!');
+    beep(440);return;
+  }
+  const p=ai.splice(choice.index,1)[0];
+  board=placeTile(board,p,choice.side);blocked=0;lastSide=choice.side;
+  beep(520);
+  if(!ai.length){turn='player';finish('loss','A IA ficou sem peças.');return}
+  turn='player';render();
+  setMsg('A IA '+(bought?'comprou '+bought+' peça(s) e ':'')+'jogou '+p[0]+'|'+p[1]+' na ponta '+(choice.side==='L'?'esquerda':'direita')+'. Sua vez!');
+}
+function finishBlocked(){
+  const my=handSum(hand),opp=handSum(ai);
+  if(my<opp)finish('win','Rodada bloqueada: você venceu pelos pontos ('+my+' contra '+opp+').');
+  else if(opp<my)finish('loss','Rodada bloqueada: a IA venceu pelos pontos ('+opp+' contra '+my+').');
+  else finish('draw','Rodada bloqueada e empate nos pontos ('+my+' a '+opp+').');
+}
+function finish(result,reason){
+  if(finished)return;
+  finished=true;paused=false;pending=-1;clearTimeout(aiTimer);aiTimer=0;
+  if(result==='win'){if(!hand.length)score+=handSum(ai);saveRecord(score);prefs.wins=(prefs.wins||0)+1}
+  else if(result==='loss')prefs.losses=(prefs.losses||0)+1;
+  else prefs.draws=(prefs.draws||0)+1;
+  savePrefs();
+  const title=result==='win'?'🏆 Você venceu!':result==='draw'?'🤝 Empate!':'🤖 A IA venceu';
+  const detail=reason+' Pontuação: '+score+' · Recorde: '+record()+' · Tempo: '+fmtTime(elapsed)+
+    ' · Vitórias '+prefs.wins+' × Derrotas '+prefs.losses+' × Empates '+prefs.draws+'.';
+  render();
+  setMsg(title+' '+detail,result==='win'?'win':'end');
+  $('endTitle').textContent=title;
+  $('endDetail').textContent=detail;
+  $('endOverlay').hidden=false;
+  beep(result==='win'?880:result==='draw'?520:220,.3);
+  if(navigator.vibrate)navigator.vibrate(result==='win'?[60,40,60]:60);
+  $('endNewBtn').focus();
+}
+function setPaused(value,announce){
+  if(finished)return;
+  paused=!!value;
+  if(paused){clearTimeout(aiTimer);aiTimer=0}
+  render();
+  if(announce!==false)setMsg(paused?'⏸ Partida pausada e salva.':'▶ Partida retomada.'+(turn==='ai'?' A IA vai jogar…':' Sua vez!'));
+  if(paused)$('resumeBtn').focus();
+  else if(turn==='ai')scheduleAi(500);
+}
+function newGame(){
+  if(!finished&&board.length>1&&!window.confirm('Começar uma nova partida e descartar a atual?'))return;
+  removeKey(SAVE_KEY);fresh();
+}
+
+$('playLeft').addEventListener('click',()=>{if(pending>=0)commit(pending,'L')});
+$('playRight').addEventListener('click',()=>{if(pending>=0)commit(pending,'R')});
+$('drawBtn').addEventListener('click',()=>{
+  if(turn!=='player'||finished||paused)return;
+  if(hasMove(hand,board)){setMsg('Você já tem uma peça jogável (borda verde); não precisa comprar.','end');return}
+  if(!deck.length){setMsg('O monte acabou. Passe a vez.','end');return}
+  const p=deck.pop();hand.push(p);if(prefs.autoSort)sortHand();
+  render();beep(480);
+  setMsg('Você comprou a peça '+p[0]+'|'+p[1]+'. '+(legalSides(p,board).length?'Ela encaixa!':hasMove(hand,board)?'Agora você tem jogada.':deck.length?'Ainda sem encaixe: compre outra.':'Monte vazio: passe a vez.'));
+});
+$('passBtn').addEventListener('click',()=>{
+  if(turn!=='player'||finished||paused)return;
+  if(hasMove(hand,board)){setMsg('Você ainda tem uma peça que encaixa (borda verde).','end');return}
+  if(deck.length){setMsg('Antes de passar, compre do monte ('+deck.length+' peça(s)).','end');return}
+  blocked++;pending=-1;render();
+  if(blocked>=2){finishBlocked();return}
+  turn='ai';render();setMsg('Você passou. A IA vai jogar…');scheduleAi(500);
+});
+$('newBtn').addEventListener('click',newGame);
+$('pauseNewBtn').addEventListener('click',newGame);
+$('endNewBtn').addEventListener('click',()=>{removeKey(SAVE_KEY);fresh()});
+$('pauseBtn').addEventListener('click',()=>setPaused(!paused));
+$('resumeBtn').addEventListener('click',()=>setPaused(false));
+$('soundBtn').addEventListener('click',()=>{
+  sound=!sound;
+  try{localStorage.setItem(SOUND_KEY,sound?'1':'0')}catch(e){}
+  render();beep(660);
+  setMsg(sound?'🔊 Som ligado (preferência salva).':'🔇 Som desligado (preferência salva).');
+});
+$('hintBtn').addEventListener('click',()=>{
+  if(finished||paused||turn!=='player'){setMsg('A dica vale na sua vez, com a partida em andamento.','end');return}
+  const playable=hand.map((p,i)=>legalSides(p,board).length?i+1:null).filter(Boolean);
+  hintUntil=Date.now()+1600;render();
+  setTimeout(render,1650);
+  setMsg(playable.length?'💡 Peça(s) jogável(is): nº '+playable.join(', ')+' (piscando na mão).':
+    deck.length?'💡 Nenhuma peça encaixa: compre do monte.':'💡 Nenhuma peça encaixa e o monte acabou: passe a vez.');
+  beep(740);
+});
+$('sortBtn').addEventListener('click',()=>{
+  prefs.autoSort=!prefs.autoSort;savePrefs();
+  if(prefs.autoSort)sortHand();
+  render();
+  setMsg(prefs.autoSort?'↕ Mão ordenada por soma (preferência salva).':'Ordenação automática desligada (preferência salva).');
+});
+$('difficulty').addEventListener('change',e=>{
+  prefs.difficulty=e.target.value;savePrefs();render();
+  setMsg('🤖 Dificuldade da IA: '+e.target.selectedOptions[0].textContent+' (preferência salva).');
+});
+
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!finished&&!paused)setPaused(true,false)});
+window.addEventListener('pagehide',()=>{if(!finished){paused=true;save()}});
+setInterval(()=>{if(!paused&&!finished&&board.length){elapsed++;$('time').textContent=fmtTime(elapsed);if(elapsed%5===0)save()}},1000);
+
+document.addEventListener('keydown',e=>{
+  const tag=(e.target&&e.target.tagName)||'';
+  if(tag==='SELECT'||tag==='INPUT'||tag==='TEXTAREA')return;
+  const key=e.key;
+  if(key==='p'||key==='P'||key==='Escape'){e.preventDefault();if(!finished)setPaused(!paused);return}
+  if(paused||finished)return;
+  if(pending>=0&&(key==='ArrowLeft'||key==='ArrowRight')){
+    e.preventDefault();commit(pending,key==='ArrowLeft'?'L':'R');return;
+  }
+  if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(key)){
+    e.preventDefault();
+    const buttons=[...document.querySelectorAll('#hand button:not(:disabled)')];
+    if(!buttons.length)return;
+    const idx=buttons.indexOf(document.activeElement);
+    const delta=(key==='ArrowRight'||key==='ArrowDown')?1:-1;
+    buttons[(idx+delta+buttons.length)%buttons.length].focus();
+    return;
+  }
+  if(/^[0-9]$/.test(key)){
+    const i=key==='0'?9:Number(key)-1;
+    if(hand[i]){e.preventDefault();choose(i)}
+    return;
+  }
+  const k=key.toLowerCase();
+  if(k==='c'&&!$('drawBtn').disabled)$('drawBtn').click();
+  else if(k==='x'&&!$('passBtn').disabled)$('passBtn').click();
+  else if(k==='h')$('hintBtn').click();
+});
+
+if(!restore())fresh();
+})();
+</script>
+</body>
 </html>

@@ -1,7 +1,70 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#080d1a"><title>Corte de Frutas · Jogos do Jhon · v1.2</title><style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d1a"><title>Corte de Frutas · Jogos do Jhon · v1.3</title><style>
 :root{color-scheme:dark;--bg:#080d1a;--panel:#111c30;--line:#263750;--txt:#edf5ff;--muted:#9fb0c8;--cyan:#22d3ee;--purple:#a78bfa;--green:#34d399;--gold:#fbbf24}*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:16px;background:radial-gradient(900px 450px at 12% -10%,#12334a 0,transparent 65%),radial-gradient(750px 430px at 100% 0,#291a4b 0,transparent 65%),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,sans-serif;display:flex;justify-content:center}.wrap{width:min(100%,960px)}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:11px}.brand .emoji{font-size:34px}.brand h1{font-size:clamp(20px,4vw,30px);margin:0}.brand p{margin:4px 0 0;color:var(--muted);font-size:12px}.ver{display:inline-block;color:#9fb0c8;font-size:11px;border:1px solid var(--line);padding:4px 9px;border-radius:99px;margin-top:6px}.back{color:#a5f3fc;text-decoration:none;border:1px solid #276078;background:#0b2635;padding:10px 13px;border-radius:11px;font-weight:700;font-size:13px}.panel{background:linear-gradient(145deg,#142139,#0d1729);border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:0 12px 40px #0004}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-bottom:12px}.stat{background:#091321;border:1px solid var(--line);border-radius:11px;padding:8px 12px;min-width:88px;text-align:center}.stat b{display:block;font-size:18px}.stat small{display:block;color:var(--muted);font-size:10px}.btn,select{border:1px solid #35506d;background:#172944;color:#eff8ff;border-radius:10px;padding:10px 13px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.btn.primary{background:linear-gradient(100deg,#087e98,#5b3bab);border-color:#4b9ab0}.btn:active{transform:scale(.98)}.note{text-align:center;color:var(--muted);font-size:12px;line-height:1.5;margin:12px auto 2px;max-width:700px}.game{display:flex;align-items:center;justify-content:center;min-height:260px;overflow:hidden}canvas{display:block;max-width:100%;border-radius:12px;background:#07111e;touch-action:none}.message{text-align:center;color:#a5f3fc;font-weight:800;min-height:25px;margin:8px 0}canvas{width:min(100%,600px);height:auto;aspect-ratio:600/390;background:radial-gradient(ellipse at 50% 100%,#15364a,#071322 70%);border:1px solid #4b8791;box-shadow:inset 0 0 35px #22d3ee18,0 18px 38px #0009;touch-action:none;cursor:crosshair}
-@media(max-width:560px){body{padding:10px}.panel{padding:10px}.back{padding:8px 10px}.stat{min-width:72px;padding:7px}.stat b{font-size:16px}}.panel{background:radial-gradient(ellipse at 50% 0%,#17404a,#0d182b 78%);border-color:#28616a}.game canvas{box-shadow:inset 0 0 25px #34d39915,0 12px 28px #0008}.stat{background:linear-gradient(145deg,#10283a,#081522);border-color:#2a5360}</style></head><body><main class="wrap"><header><div class="brand"><span class="emoji">🍉</span><div><h1>Corte de Frutas</h1><p>Corte frutas, faça combos e fuja das bombas.</p><span class="ver">Jogos do Jhon · v1.2</span></div></div><a class="back" href="../index.html">← Catálogo</a></header><section class="panel"><div class="toolbar"><div class="stat"><b id="score">0</b><small>PONTOS</small></div><div class="stat"><b id="time">60</b><small>SEGUNDOS</small></div><div class="stat"><b id="best">0</b><small>RECORDE</small></div><button class="btn primary" id="start">▶ Começar</button></div><div class="game"><canvas id="c" width="600" height="390"></canvas></div><p class="message" id="msg">Arraste o dedo ou mouse sobre as frutas para cortar!</p><p class="note">Cada fruta vale pontos. Acerte várias em sequência para ganhar bônus. Não corte as bombas! O jogo dura 60 segundos.</p></section></main><script>(()=>{'use strict';const c=document.getElementById('c'),ctx=c.getContext('2d'),msg=document.getElementById('msg');let items=[],particles=[],trail=[],score=0,time=60,playing=false,last=0,spawn=0,slash=false,prev=null,raf=0,best=Number(localStorage.getItem('fruitBest')||0);document.getElementById('best').textContent=best;
-function start(){items=[];particles=[];trail=[];score=0;time=60;playing=true;last=performance.now();spawn=0;document.getElementById('score').textContent=0;document.getElementById('time').textContent=60;msg.textContent='Corte as frutas!';cancelAnimationFrame(raf);loop(last)}
+@media(max-width:560px){body{padding:10px}.panel{padding:10px}.back{padding:8px 10px}.stat{min-width:72px;padding:7px}.stat b{font-size:16px}}.panel{background:radial-gradient(ellipse at 50% 0%,#17404a,#0d182b 78%);border-color:#28616a}.game canvas{box-shadow:inset 0 0 25px #34d39915,0 12px 28px #0008}.stat{background:linear-gradient(145deg,#10283a,#081522);border-color:#2a5360}.btn,.back{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}.btn:disabled{opacity:.45;cursor:not-allowed}:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}canvas:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}</style></head><body><main class="wrap"><header><div class="brand"><span class="emoji">🍉</span><div><h1>Corte de Frutas</h1><p>Corte frutas, faça combos e fuja das bombas.</p><span class="ver">Jogos do Jhon · v1.3</span></div></div><a class="back" href="../index.html">← Catálogo</a></header><section class="panel"><div class="toolbar"><div class="stat"><b id="score">0</b><small>PONTOS</small></div><div class="stat"><b id="time">60</b><small>SEGUNDOS</small></div><div class="stat"><b id="best">0</b><small>RECORDE</small></div><div class="stat"><b id="combo">×0</b><small>COMBO</small></div><button class="btn primary" id="start" type="button" aria-label="Começar ou reiniciar a partida">▶ Começar</button><button class="btn" id="pause" type="button" aria-label="Pausar ou continuar a partida" aria-pressed="false" disabled>⏸ Pausar</button><button class="btn" id="sound" type="button" aria-label="Ligar ou desligar o som" aria-pressed="true">🔊 Som</button></div><div class="game"><canvas id="c" width="600" height="390" tabindex="0" role="application" aria-label="Área do jogo Corte de Frutas. Arraste o dedo ou o mouse para cortar. No teclado, use as setas ou W A S D para mover a lâmina e segure Espaço para cortar. Tecla P pausa ou continua."></canvas></div><p class="message" id="msg" role="status" aria-live="polite" aria-atomic="true">Arraste o dedo ou mouse sobre as frutas para cortar!</p><p class="note">Cada fruta vale 10 pontos; cortes em sequência rápida aumentam o combo e dão bônus. Não corte as bombas (−15 pontos e −5 segundos)! O jogo dura 60 segundos. Teclado: setas/WASD movem a lâmina, segure Espaço para cortar, P pausa. A partida em andamento e o recorde ficam salvos neste aparelho.</p></section></main><script>(()=>{'use strict';
+const c=document.getElementById('c'),ctx=c.getContext('2d'),msg=document.getElementById('msg');
+const scoreEl=document.getElementById('score'),timeEl=document.getElementById('time'),
+bestEl=document.getElementById('best'),comboEl=document.getElementById('combo'),
+startBtn=document.getElementById('start'),pauseBtn=document.getElementById('pause'),
+soundBtn=document.getElementById('sound');
+// Chave antiga preservada: 'fruitBest'. Novas: 'fruitSound' (preferência) e 'fruitSaveV1' (partida).
+function storedNum(key){try{const n=Number(localStorage.getItem(key));return Number.isFinite(n)&&n>0?Math.floor(n):0}catch(e){return 0}}
+let items=[],particles=[],trail=[],score=0,time=60,playing=false,paused=false,last=0,spawn=0,
+slash=false,prev=null,raf=0,best=storedNum('fruitBest'),combo=0,comboTimer=0,cuts=0,bombsHit=0,
+saveTick=0,audioCtx=null;
+let soundOn=true;try{soundOn=localStorage.getItem('fruitSound')!=='0'}catch(e){}
+const kb={x:300,y:195,active:false,slash:false},keys=new Set();
+function updateHUD(){scoreEl.textContent=score;timeEl.textContent=Math.max(0,Math.ceil(time));
+bestEl.textContent=best;comboEl.textContent='×'+combo}
+function updateSoundBtn(){soundBtn.textContent=soundOn?'🔊 Som':'🔇 Som';
+soundBtn.setAttribute('aria-pressed',String(soundOn))}
+function updatePauseBtn(){pauseBtn.disabled=!playing;
+pauseBtn.textContent=paused?'▶ Continuar':'⏸ Pausar';
+pauseBtn.setAttribute('aria-pressed',String(paused))}
+function tone(freq,dur,type){if(!soundOn)return;try{
+audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+if(audioCtx.state==='suspended')audioCtx.resume();
+const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime;
+o.type=type||'sine';o.frequency.setValueAtTime(freq,t);
+g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+dur)}catch(e){}}
+function saveGame(){if(!playing||time<=0)return;try{localStorage.setItem('fruitSaveV1',JSON.stringify(
+{score:score,time:time,combo:combo,cuts:cuts,bombsHit:bombsHit,items:items}))}catch(e){}}
+function clearSave(){try{localStorage.removeItem('fruitSaveV1')}catch(e){}}
+function restoreGame(){let d=null;try{d=JSON.parse(localStorage.getItem('fruitSaveV1')||'null')}catch(e){}
+if(!d||!Array.isArray(d.items)||!Number.isFinite(d.time)||d.time<=0||d.time>60||!Number.isFinite(d.score))return false;
+const clean=d.items.filter(a=>a&&[a.x,a.y,a.vx,a.vy,a.r].every(Number.isFinite)&&a.y<430&&a.x>-60&&a.x<660).slice(0,40)
+.map(a=>({x:a.x,y:a.y,vx:a.vx,vy:a.vy,r:Math.min(30,Math.max(8,a.r)),bomb:!!a.bomb,
+emoji:typeof a.emoji==='string'?a.emoji:'🍉',cut:false,
+rot:Number.isFinite(a.rot)?a.rot:0,spin:Number.isFinite(a.spin)?a.spin:0}));
+score=Math.max(0,Math.floor(d.score));time=d.time;items=clean;
+combo=Number.isFinite(d.combo)?Math.max(0,Math.floor(d.combo)):0;comboTimer=combo?1.2:0;
+cuts=Number.isFinite(d.cuts)?Math.max(0,Math.floor(d.cuts)):0;
+bombsHit=Number.isFinite(d.bombsHit)?Math.max(0,Math.floor(d.bombsHit)):0;
+playing=true;paused=true;startBtn.textContent='↻ Reiniciar';updatePauseBtn();updateHUD();
+msg.textContent='💾 Partida restaurada e pausada ('+score+' pontos, '+Math.ceil(time)+'s). Toque em Continuar ou aperte P.';
+return true}
+function setPaused(value,reason){if(!playing||paused===value)return;paused=value;
+slash=false;prev=null;trail=[];kb.slash=false;keys.clear();updatePauseBtn();
+if(paused){cancelAnimationFrame(raf);saveGame();
+msg.textContent=reason==='auto'?'⏸ Pausado automaticamente. Toque em Continuar ou aperte P.':'⏸ Pausado. Toque em Continuar ou aperte P.'}
+else{last=performance.now();msg.textContent='▶ Continuando! Corte as frutas!';
+cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}draw()}
+function endGame(){if(!playing)return;playing=false;paused=false;slash=false;prev=null;trail=[];
+kb.slash=false;keys.clear();time=Math.max(0,time);cancelAnimationFrame(raf);
+const isRecord=score>best;best=Math.max(best,score);
+try{localStorage.setItem('fruitBest',String(best))}catch(e){}
+clearSave();updateHUD();updatePauseBtn();startBtn.textContent='▶ Jogar novamente';
+msg.textContent='🏁 Fim de jogo! '+score+' pontos · '+cuts+' frutas cortadas · '+bombsHit+
+(bombsHit===1?' bomba.':' bombas.')+(isRecord?' 🏆 Novo recorde!':' Recorde: '+best+'.');
+tone(isRecord?880:520,.35,'triangle');draw();
+try{startBtn.focus({preventScroll:true})}catch(e){startBtn.focus()}}
+function start(){items=[];particles=[];trail=[];score=0;time=60;combo=0;comboTimer=0;cuts=0;
+bombsHit=0;playing=true;paused=false;slash=false;prev=null;kb.slash=false;keys.clear();
+last=performance.now();spawn=0;saveTick=0;clearSave();saveGame();
+startBtn.textContent='↻ Reiniciar';updatePauseBtn();updateHUD();
+msg.textContent='Corte as frutas!';tone(660,.12,'triangle');
+cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+try{c.focus({preventScroll:true})}catch(e){}}
 function add(){let bomb=Math.random()<.18;items.push({x:45+Math.random()*510,y:405,vx:(Math.random()-.5)*2.7,vy:-7-Math.random()*4,r:bomb?19:17+Math.random()*5,bomb,emoji:bomb?'💣':['🍉','🍊','🍓','🍍','🍎','🥝'][Math.floor(Math.random()*6)],cut:false,rot:(Math.random()-.5)*.65,spin:(Math.random()-.5)*2.6})}
 function drawFruit(a){
  ctx.save();ctx.translate(a.x,a.y);ctx.rotate(a.rot||0);ctx.scale(a.r/22,a.r/22);
@@ -55,7 +118,72 @@ function draw(){
  items.forEach(a=>{if(!a.cut)drawFruit(a)});
  particles.forEach(p=>{ctx.save();ctx.globalAlpha=Math.max(0,p.life/.7);ctx.fillStyle=p.color;ctx.shadowColor=p.color;ctx.shadowBlur=10;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();ctx.restore()});
  if(slash&&trail.length>1){ctx.save();ctx.lineCap='round';ctx.lineJoin='round';for(let i=1;i<trail.length;i++){let alpha=i/trail.length;ctx.globalAlpha=alpha;ctx.strokeStyle=i>trail.length-3?'#fff':'#67e8f9';ctx.lineWidth=2+alpha*5;ctx.shadowColor='#67e8f9';ctx.shadowBlur=16;ctx.beginPath();ctx.moveTo(trail[i-1].x,trail[i-1].y);ctx.lineTo(trail[i].x,trail[i].y);ctx.stroke()}ctx.restore()}
+if(kb.active){ctx.save();ctx.strokeStyle=kb.slash?'#fff':'#67e8f9';ctx.lineWidth=3;ctx.shadowColor='#67e8f9';ctx.shadowBlur=12;ctx.beginPath();ctx.moveTo(kb.x-16,kb.y+16);ctx.lineTo(kb.x+16,kb.y-16);ctx.stroke();ctx.beginPath();ctx.arc(kb.x,kb.y,5,0,Math.PI*2);ctx.stroke();ctx.restore()}
+if(paused){ctx.save();ctx.fillStyle='#020617b8';ctx.fillRect(0,0,600,390);ctx.fillStyle='#edf5ff';ctx.font='bold 34px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('⏸ Pausado',300,195);ctx.restore()}
 }
-function cutAt(px,py){if(!playing)return;for(let a of items){if(!a.cut&&Math.hypot(a.x-px,a.y-py)<a.r+15){a.cut=true;burst(a);if(a.bomb){score=Math.max(0,score-15);time=Math.max(0,time-5);msg.textContent='💥 Bomba! -15 pontos e -5 segundos.'}else{score+=10;msg.textContent='🍉 +10 pontos!'}}}document.getElementById('score').textContent=score}
-function point(e){let r=c.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*600,y:(e.clientY-r.top)/r.height*390}}c.addEventListener('pointerdown',e=>{slash=true;prev=point(e);trail=[{x:prev.x,y:prev.y}];cutAt(prev.x,prev.y)});c.addEventListener('pointermove',e=>{if(!slash)return;let p=point(e);for(let i=1;i<=5;i++)cutAt(prev.x+(p.x-prev.x)*i/5,prev.y+(p.y-prev.y)*i/5);trail.push({x:p.x,y:p.y});if(trail.length>10)trail.shift();prev=p});window.addEventListener('pointerup',()=>{slash=false;prev=null;trail=[]});
-function loop(now){if(!playing)return;let dt=Math.min(.04,(now-last)/1000);last=now;time-=dt;spawn+=dt;if(spawn>.72){add();spawn=0}items.forEach(a=>{a.vy+=.18;a.x+=a.vx;a.y+=a.vy;a.rot+=(a.spin||0)*dt});particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.life-=dt});particles=particles.filter(p=>p.life>0);items=items.filter(a=>a.y<430&&!a.cut);document.getElementById('time').textContent=Math.ceil(time);draw();if(time<=0){playing=false;best=Math.max(best,score);localStorage.setItem('fruitBest',best);document.getElementById('best').textContent=best;msg.textContent='⏱️ Tempo encerrado! Pontuação: '+score;return}raf=requestAnimationFrame(loop)}document.getElementById('start').onclick=start;draw();})();</script></body></html>
+function cutAt(px,py){if(!playing||paused)return;let ended=false,hit=false;
+for(const a of items){if(a.cut||Math.hypot(a.x-px,a.y-py)>=a.r+15)continue;
+a.cut=true;hit=true;burst(a);
+if(a.bomb){bombsHit++;combo=0;comboTimer=0;score=Math.max(0,score-15);
+time=Math.max(0,time-5);msg.textContent='💥 Bomba! −15 pontos e −5 segundos.';tone(110,.3,'sawtooth');
+if(time<=0)ended=true}
+else{combo++;comboTimer=1.2;cuts++;const bonus=combo>1?(combo-1)*2:0,points=10+bonus;
+score+=points;msg.textContent=combo>1?'🔥 Combo ×'+combo+'! +'+points+' pontos':'🍉 +10 pontos!';
+tone(520+Math.min(combo,10)*45,.1,'triangle')}}
+if(hit){updateHUD();saveGame()}if(ended)endGame()}
+function point(e){const r=c.getBoundingClientRect();
+return{x:(e.clientX-r.left)/r.width*600,y:(e.clientY-r.top)/r.height*390}}
+c.addEventListener('pointerdown',e=>{e.preventDefault();if(!playing||paused)return;kb.active=false;slash=true;
+prev=point(e);trail=[{x:prev.x,y:prev.y}];
+try{c.setPointerCapture(e.pointerId)}catch(err){}
+cutAt(prev.x,prev.y)});
+c.addEventListener('pointermove',e=>{if(!slash||!prev)return;e.preventDefault();
+const p=point(e);for(let i=1;i<=5;i++)cutAt(prev.x+(p.x-prev.x)*i/5,prev.y+(p.y-prev.y)*i/5);
+trail.push({x:p.x,y:p.y});if(trail.length>10)trail.shift();prev=p});
+function endPointer(){slash=false;prev=null;trail=[]}
+window.addEventListener('pointerup',endPointer);
+window.addEventListener('pointercancel',endPointer);
+const MOVE_KEYS=['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'];
+c.addEventListener('keydown',e=>{const k=e.key.toLowerCase();
+if(MOVE_KEYS.includes(k)||k===' '||k==='enter'){e.preventDefault();kb.active=true;
+if(k===' '||k==='enter'){if(!kb.slash){kb.slash=true;cutAt(kb.x,kb.y)}}else keys.add(k)}});
+c.addEventListener('keyup',e=>{const k=e.key.toLowerCase();
+if(MOVE_KEYS.includes(k)||k===' '||k==='enter')e.preventDefault();
+keys.delete(k);if(k===' '||k==='enter')kb.slash=false});
+document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();
+if(k==='p'||k==='escape'){if(playing){e.preventDefault();setPaused(!paused)}}
+else if(k==='m'){toggleSound()}});
+function toggleSound(){soundOn=!soundOn;
+try{localStorage.setItem('fruitSound',soundOn?'1':'0')}catch(e){}
+updateSoundBtn();msg.textContent=soundOn?'🔊 Som ligado.':'🔇 Som desligado.';
+if(soundOn)tone(660,.12,'triangle')}
+soundBtn.addEventListener('click',toggleSound);
+pauseBtn.addEventListener('click',()=>setPaused(!paused));
+startBtn.addEventListener('click',start);
+document.addEventListener('visibilitychange',()=>{
+if(document.hidden){saveGame();if(playing&&!paused)setPaused(true,'auto')}});
+window.addEventListener('pagehide',saveGame);
+function loop(now){if(!playing||paused)return;
+const dt=Math.min(.04,Math.max(0,(now-last)/1000));last=now;const f=dt*60;
+time-=dt;spawn+=dt;while(spawn>=.72){add();spawn-=.72}
+if(comboTimer>0){comboTimer-=dt;if(comboTimer<=0)combo=0}
+let mx=0,my=0;
+if(keys.has('arrowleft')||keys.has('a'))mx-=1;
+if(keys.has('arrowright')||keys.has('d'))mx+=1;
+if(keys.has('arrowup')||keys.has('w'))my-=1;
+if(keys.has('arrowdown')||keys.has('s'))my+=1;
+if(mx||my){const len=Math.hypot(mx,my);kb.x=Math.min(600,Math.max(0,kb.x+mx/len*430*dt));
+kb.y=Math.min(390,Math.max(0,kb.y+my/len*430*dt))}
+if(kb.slash)cutAt(kb.x,kb.y)
+items.forEach(a=>{a.vy+=.18*f;a.x+=a.vx*f;a.y+=a.vy*f;a.rot+=(a.spin||0)*dt});
+particles.forEach(p=>{p.x+=p.vx*f;p.y+=p.vy*f;p.vy+=.12*f;p.life-=dt});
+particles=particles.filter(p=>p.life>0);
+items=items.filter(a=>a.y<430&&!a.cut);
+saveTick+=dt;if(saveTick>=2){saveTick=0;saveGame()}
+updateHUD();draw();
+if(time<=0){endGame();return}
+raf=requestAnimationFrame(loop)}
+updateSoundBtn();updatePauseBtn();updateHUD();
+restoreGame();draw();
+})();
+</script></body></html>
