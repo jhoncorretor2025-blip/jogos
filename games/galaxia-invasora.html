@@ -2,13 +2,13 @@
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070b18">
-<title>Galáxia Invasora · Jogos do Jhon v1.1</title>
+<title>Galáxia Invasora · Jogos do Jhon v1.2</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark}
 body{margin:0;min-height:100vh;padding:14px 10px 28px;background:radial-gradient(850px 520px at 50% -10%,#162d66 0,transparent 68%),#070b18;color:#e5eefc;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 .wrap{width:min(100%,720px);margin:auto}
-header{text-align:center;margin:2px 0 12px}.back{display:inline-block;color:#94a3b8;text-decoration:none;font-size:12px;margin-bottom:8px}.back:hover{color:#67e8f9}
+header{text-align:center;margin:2px 0 12px}.back{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:#94a3b8;text-decoration:none;font-size:12px;margin-bottom:8px}.back:hover{color:#67e8f9}
 h1{margin:0;font-size:clamp(27px,7vw,42px);letter-spacing:-1px;color:#67e8f9;text-shadow:0 0 18px #0891b277}
 .sub{margin:4px 0;color:#94a3b8;font-size:13px}
 .version{display:inline-block;border:1px solid #24527c;background:#0b2342;color:#bae6fd;border-radius:99px;padding:4px 10px;font-size:11px;margin-top:5px}
@@ -17,14 +17,14 @@ h1{margin:0;font-size:clamp(27px,7vw,42px);letter-spacing:-1px;color:#67e8f9;tex
 .stat small{display:block;font-size:10px;color:#93a4bd;letter-spacing:.5px}
 .stat b{display:block;font-size:20px;font-variant-numeric:tabular-nums;color:#f8fafc}
 .stage{position:relative;width:min(100%,520px);margin:auto;padding:7px;border:1px solid #2d5681;border-radius:17px;background:linear-gradient(145deg,#102347,#070d1d);box-shadow:0 18px 60px #0008,0 0 32px #0ea5e922}
-canvas{display:block;width:100%;height:auto;aspect-ratio:480/680;border-radius:10px;background:#050a1a;touch-action:pan-y;outline:none}
+canvas{display:block;width:100%;height:auto;aspect-ratio:480/680;border-radius:10px;background:#050a1a;touch-action:none;outline:none}
 .overlay{position:absolute;inset:7px;border-radius:10px;display:grid;place-items:center;padding:18px;background:#020617d9;backdrop-filter:blur(4px)}
 .dialog{width:min(390px,100%);text-align:center;padding:22px 19px;border:1px solid #285681;border-radius:17px;background:linear-gradient(150deg,#102747,#101a31);box-shadow:0 18px 50px #0009}
 .dialog .emblem{font-size:49px;line-height:1;margin-bottom:8px}
 .dialog h2{margin:0 0 8px;color:#facc15;font-size:23px}
 .dialog p{margin:0;color:#cbd5e1;font-size:13px;line-height:1.55}
 .dialog .btn{margin-top:15px}
-.btn{border:1px solid #385579;border-radius:10px;background:#142741;color:#e5eefc;padding:10px 13px;font-weight:800;font-size:13px;cursor:pointer}
+.btn{min-height:44px;border:1px solid #385579;border-radius:10px;background:#142741;color:#e5eefc;padding:10px 13px;font-weight:800;font-size:13px;cursor:pointer}
 .btn.primary{background:linear-gradient(110deg,#0e7490,#0369a1);border-color:#38bdf8;color:white}
 .btn.gold{background:linear-gradient(110deg,#facc15,#f59e0b);border-color:#fde68a;color:#422006}
 .btn:active,.pad button:active{transform:scale(.96)}
@@ -39,7 +39,8 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:480/680;border-radius:1
 .fire{width:92px;height:72px;border-radius:20px;background:linear-gradient(145deg,#be123c,#7f1d1d);border-color:#fb7185;color:white;font-size:15px;box-shadow:0 8px 24px #be123c33}
 .help{text-align:center;color:#94a3b8;font-size:11px;line-height:1.6;margin:12px auto 0;max-width:520px}
 .hidden{display:none!important}
-@media(max-width:420px){.hud{gap:5px}.stat{padding:6px 3px}.stat b{font-size:17px}.stat small{font-size:9px}.pad{grid-template-columns:repeat(3,42px);gap:5px}.pad button{height:42px}.fire{width:82px;height:66px}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:420px){.hud{gap:5px}.stat{padding:6px 3px}.stat b{font-size:17px}.stat small{font-size:9px}.pad{grid-template-columns:repeat(3,46px);gap:5px}.pad button{height:46px}.fire{width:82px;height:66px}}
 @media(min-width:650px){body{padding-top:20px}.stage{width:480px}.hud{width:480px}}
 .btn:focus-visible, button:focus-visible{
   outline: 2px solid #67e8f9;
@@ -52,7 +53,8 @@ input:focus-visible, select:focus-visible{
 }
 </style></head><body data-arcade-controls="joystick">
 <main class="wrap">
-<header><a class="back" href="../index.html">← Voltar ao Arcade</a><h1>🚀 Galáxia Invasora</h1><p class="sub">A formação alienígena está chegando. Defenda a Terra!</p><span class="version">Arcade clássico · inspirado nos shooters de 1979 · v1.0</span></header>
+<header><a class="back" href="../index.html">← Voltar ao Arcade</a><h1>🚀 Galáxia Invasora</h1><p class="sub">A formação alienígena está chegando. Defenda a Terra!</p><span class="version">Arcade clássico · inspirado nos shooters de 1979 · v1.2</span></header>
+<p id="status" class="sr-only" aria-live="polite"></p>
 <div class="hud">
  <div class="stat"><small>PONTOS</small><b id="score" aria-live="polite">0</b></div>
  <div class="stat"><small>RECORDE</small><b id="best">0</b></div>
@@ -67,24 +69,24 @@ input:focus-visible, select:focus-visible{
   <button class="btn gold" id="overlayButton">▶ Iniciar missão</button>
  </div></div>
 </div>
-<div class="actions"><button class="btn primary" id="pause">Ⅱ Pausar</button><button class="btn" id="restart">↻ Reiniciar</button><button class="btn" id="sound">🔊 Som ligado</button></div>
+<div class="actions"><button class="btn primary" id="pause" aria-pressed="false">Ⅱ Pausar</button><button class="btn" id="restart">↻ Reiniciar</button><button class="btn" id="sound" aria-pressed="true">🔊 Som ligado</button></div>
 <div class="mobile-controls" aria-label="Controles do jogo">
  <div class="pad"><button data-move="up" aria-label="Subir">▲</button><button data-move="left" aria-label="Esquerda">◀</button><button data-move="down" aria-label="Descer">▼</button><button data-move="right" aria-label="Direita">▶</button></div>
  <span style="font-size:10px;color:#8ba2c0;text-align:center">MOVER<br>e atirar</span>
  <button class="fire" id="fireButton">🔥<br>ATIRAR</button>
 </div>
-<p class="help">PC: ← → ou A/D para mover · Espaço para atirar · P para pausar.<br>Celular: use as setas e segure ATIRAR. Também pode arrastar a nave no campo de jogo.</p>
+<p class="help">PC: ← → ou A/D para mover · Espaço para atirar · P/Esc para pausar · M para som · Enter para começar.<br>Celular: use as setas e segure ATIRAR. Também pode arrastar a nave no campo de jogo.</p>
 </main>
 <script>
 (()=>{'use strict';
 const W=480,H=680,canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
 const KEYS={left:false,right:false,up:false,down:false,fire:false};
 const COLORS=['#fb7185','#f97316','#facc15','#34d399','#60a5fa'];
-let state='ready',score=0,best=0,lives=3,wave=1,diff='normal',soundOn=true,player,aliens=[],shots=[],sparks=[],stars=[],formationOffset=0,formationDir=1,formationSpeed=22,alienShotClock=0,diveClock=0,fireClock=0,last=0,raf=0,elapsed=0,invuln=0,shake=0,flash=0,dragging=false,pointerX=null;
-const STORAGE='jhon_galaxia_invasora_best';const diffSpeed={easy:.7,normal:1,hard:1.35};let audioCtx=null;function ensureAudio(){if(!audioCtx){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}}function tone(f,d,t='square',v=.05){if(!soundOn||!audioCtx)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+d);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+d)}
-try{best=Number(localStorage.getItem(STORAGE)||0)||0}catch(e){}
+let state='ready',score=0,best=0,lives=3,wave=1,diff='normal',soundOn=true,player,aliens=[],shots=[],sparks=[],stars=[],formationOffset=0,formationDir=1,formationSpeed=22,alienShotClock=0,diveClock=0,fireClock=0,last=0,raf=0,elapsed=0,invuln=0,shake=0,flash=0,dragging=false,pointerX=null,newRecord=false,bestAtStart=0,saveClock=0;const reducedMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const STORAGE='jhon_galaxia_invasora_best',STORAGE_SOUND='jhon_galaxia_invasora_sound',STORAGE_SAVE='jhon_galaxia_invasora_save_v1';const diffSpeed={easy:.7,normal:1,hard:1.35};let audioCtx=null;function ensureAudio(){try{if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;audioCtx=new AC()}if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}catch(e){return null}}
+try{best=Math.max(0,Number(localStorage.getItem(STORAGE)||0)||0);const sv=localStorage.getItem(STORAGE_SOUND);if(sv!==null)soundOn=sv==='1'}catch(e){}bestAtStart=best;
 function settingSound(){try{const s=JSON.parse(localStorage.getItem('jhonArcadeSettingsV1')||'{}');return s.sound!==false&&Number(s.volume??45)>0}catch(e){return true}}
-function tone(freq=440,dur=.08,type='square',volume=.045){if(!soundOn||!settingSound())return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const a=new AC(),o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(freq,a.currentTime);g.gain.setValueAtTime(volume,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+dur);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+dur);o.onended=()=>a.close()}catch(e){}}
+function tone(freq=440,dur=.08,type='square',volume=.045){if(!soundOn||!settingSound())return;const a=ensureAudio();if(!a)return;try{const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(freq,a.currentTime);g.gain.setValueAtTime(volume,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+dur);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+dur)}catch(e){}}
 function makeStars(){stars=Array.from({length:95},()=>({x:Math.random()*W,y:Math.random()*H,s:.5+Math.random()*1.7,a:.25+Math.random()*.65,v:12+Math.random()*28}))}
 function spawnWave(){
  aliens=[];shots=[];formationOffset=0;formationDir=1;
@@ -95,16 +97,31 @@ function spawnWave(){
 
 }
 function resetGame(){
- cancelAnimationFrame(raf);score=0;lives=3;wave=1;elapsed=0;invuln=1.5;shake=0;flash=0;
+ cancelAnimationFrame(raf);clearSnapshot();score=0;lives=3;wave=1;elapsed=0;invuln=1.5;shake=0;flash=0;newRecord=false;bestAtStart=best;saveClock=0;clearKeys();
  player={x:W/2,y:H-66,w:38,h:34,speed:310};
  sparks=[];shots=[];makeStars();spawnWave();updateHud();state='ready';draw();
- showOverlay('Galáxia Invasora','Enfrente esquadrões de invasores, desvie dos disparos e proteja sua nave. Use seus tiros para limpar a formação e avançar de onda.','▶ Iniciar missão');
+ updatePauseButton();showOverlay('Galáxia Invasora','Enfrente esquadrões de invasores, desvie dos disparos e proteja sua nave. Use seus tiros para limpar a formação e avançar de onda.','▶ Iniciar missão');
 }
 function showOverlay(title,text,button){$('overlayTitle').textContent=title;$('overlayText').textContent=text;$('overlayButton').textContent=button;$('overlay').classList.remove('hidden')}
 function hideOverlay(){$('overlay').classList.add('hidden')}
-function start(){ensureAudio();if(state==='paused'){state='playing';hideOverlay();last=performance.now();raf=requestAnimationFrame(loop);return}resetGame();state='playing';hideOverlay();last=performance.now();raf=requestAnimationFrame(loop);tone(520,.09,'triangle')}
+function announce(msg){$('status').textContent=msg}
+function updatePauseButton(){const b=$('pause');const paused=state==='paused';b.textContent=paused?'▶ Continuar':'Ⅱ Pausar';b.setAttribute('aria-pressed',String(paused))}
+function updateSoundButton(){const b=$('sound');b.textContent=soundOn?'🔊 Som ligado':'🔇 Som desligado';b.setAttribute('aria-pressed',String(soundOn))}
+function saveSnapshot(){if((state!=='playing'&&state!=='paused')||lives<=0||!player)return;try{localStorage.setItem(STORAGE_SAVE,JSON.stringify({v:1,score,lives,wave,elapsed,player,aliens,shots,formationOffset,formationDir,formationSpeed,alienShotClock,diveClock,fireClock,invuln}))}catch(e){}}
+function clearSnapshot(){try{localStorage.removeItem(STORAGE_SAVE)}catch(e){}}
+function restoreSnapshot(){let d;try{d=JSON.parse(localStorage.getItem(STORAGE_SAVE)||'null')}catch(e){return false}
+ if(!d||d.v!==1||!Array.isArray(d.aliens)||!d.aliens.length||d.aliens.length>45||!d.player)return false;
+ const num=(v,f)=>Number.isFinite(Number(v))?Number(v):f;
+ score=Math.max(0,Math.floor(num(d.score,0)));lives=Math.max(1,Math.min(5,Math.floor(num(d.lives,3))));wave=Math.max(1,Math.floor(num(d.wave,1)));elapsed=Math.max(0,num(d.elapsed,0));
+ player={x:Math.max(24,Math.min(W-24,num(d.player.x,W/2))),y:Math.max(H-180,Math.min(H-45,num(d.player.y,H-66))),w:38,h:34,speed:310};
+ aliens=d.aliens.filter(a=>a&&Number.isFinite(Number(a.x))&&Number.isFinite(Number(a.y))).map((a,i)=>({id:i,row:Math.max(0,Math.min(4,Math.floor(num(a.row,0)))),col:Math.max(0,Math.min(8,Math.floor(num(a.col,0)))),x:num(a.x,0),baseX:num(a.baseX,a.x),y:num(a.y,94),alive:a.alive!==false,diving:!!a.diving,diveT:num(a.diveT,0),startX:num(a.startX,a.x),startY:num(a.startY,a.y),targetX:num(a.targetX,W/2),diveSide:a.diveSide<0?-1:1,type:Math.max(0,Math.min(2,Math.floor(num(a.type,2)))),hp:1,phase:num(a.phase,0),shotChance:num(a.shotChance,0)}));
+ if(!aliens.some(a=>a.alive))return false;
+ shots=Array.isArray(d.shots)?d.shots.filter(x=>x&&Number.isFinite(Number(x.x))&&Number.isFinite(Number(x.y))).slice(0,80).map(x=>({x:num(x.x,0),y:num(x.y,0),vy:num(x.vy,200),owner:x.owner==='player'?'player':'enemy',color:x.owner==='player'?'#67e8f9':'#fb7185',r:4})):[];
+ formationOffset=Math.max(-38,Math.min(38,num(d.formationOffset,0)));formationDir=d.formationDir<0?-1:1;formationSpeed=Math.max(5,num(d.formationSpeed,22));alienShotClock=Math.max(.1,num(d.alienShotClock,.9));diveClock=Math.max(.1,num(d.diveClock,2));fireClock=0;invuln=Math.max(1,num(d.invuln,1));sparks=[];shake=0;flash=0;newRecord=false;bestAtStart=best;makeStars();state='paused';updateHud();updatePauseButton();draw();
+ showOverlay('Partida restaurada','Pontuação: '+score.toLocaleString('pt-BR')+' · Vidas: '+lives+' · Onda: '+wave+'. Continue de onde parou ou reinicie.','▶ Continuar');announce('Partida restaurada na onda '+wave);return true}
+function start(){ensureAudio();if(state==='paused'){state='playing';hideOverlay();updatePauseButton();announce('Jogo retomado');last=performance.now();raf=requestAnimationFrame(loop);return}resetGame();state='playing';hideOverlay();updatePauseButton();saveSnapshot();last=performance.now();raf=requestAnimationFrame(loop);tone(520,.09,'triangle')}
 function updateHud(){$('score').textContent=score.toLocaleString('pt-BR');$('best').textContent=best.toLocaleString('pt-BR');$('lives').textContent=lives?'♥ '.repeat(lives).trim():'0';$('wave').textContent=wave}
-function addScore(n){score+=n;if(score>best){best=score;try{localStorage.setItem(STORAGE,String(best))}catch(e){}}updateHud()}
+function addScore(n){score+=n;if(score>bestAtStart)newRecord=true;if(score>best){best=score;try{localStorage.setItem(STORAGE,String(best))}catch(e){}}updateHud()}
 function burst(x,y,color,n=12){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=35+Math.random()*150;sparks.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:.35+Math.random()*.55,max:.9,color,size:1.5+Math.random()*3})}}
 function playerFire(){if(state!=='playing'||fireClock>0)return;shots.push({x:player.x,y:player.y-22,vy:-520,owner:'player',color:'#67e8f9',r:4});fireClock=.19;tone(640,.045,'square',.018)}
 function enemyFire(a){shots.push({x:a.x+(a.diving?0:formationOffset),y:a.y+16,vy:205+(wave-1)*10,owner:'enemy',color:'#fb7185',r:4});}
@@ -114,15 +131,15 @@ function diveAlien(){
  const a=options[Math.floor(Math.random()*options.length)];
  a.diving=true;a.diveT=0;a.startX=a.x+formationOffset;a.startY=a.y;a.targetX=player.x;a.diveSide=Math.random()<.5?-1:1;
 }
-function nextWave(){wave++;invuln=1.8;player.x=W/2;spawnWave();updateHud();flash=.35;tone(760,.22,'triangle');}
+function nextWave(){wave++;invuln=1.8;player.x=W/2;spawnWave();updateHud();flash=reducedMotion?0:.35;tone(760,.22,'triangle');announce('Onda '+wave);saveSnapshot()}
 function loseLife(){
- if(invuln>0||state!=='playing')return;lives--;invuln=1.45;shake=.28;burst(player.x,player.y,'#67e8f9',24);tone(125,.24,'sawtooth',.05);updateHud();
- if(lives<=0){gameOver();return}
+ if(invuln>0||state!=='playing')return;lives--;invuln=1.45;shake=reducedMotion?0:.28;burst(player.x,player.y,'#67e8f9',24);tone(125,.24,'sawtooth',.05);updateHud();
+ if(lives<=0){gameOver();return}announce('Você perdeu uma vida. Restam '+lives);
  player.x=W/2;shots=shots.filter(s=>s.owner!=='enemy');
 }
 function gameOver(){
- state='over';if(score>best){best=score;try{localStorage.setItem(STORAGE,String(best))}catch(e){}}
- updateHud();showOverlay('Fim de jogo','Pontuação: '+score.toLocaleString('pt-BR')+' · Recorde: '+best.toLocaleString('pt-BR')+'. Sua defesa terminou, mas a próxima missão pode ir ainda mais longe!','↻ Jogar novamente');
+ state='over';clearKeys();clearSnapshot();updatePauseButton();announce('Fim de jogo. Pontuação '+score);if(score>best){best=score;try{localStorage.setItem(STORAGE,String(best))}catch(e){}}
+ updateHud();showOverlay(newRecord?'🏆 Novo recorde!':'Fim de jogo','Pontuação: '+score.toLocaleString('pt-BR')+' · Recorde: '+best.toLocaleString('pt-BR')+'. Sua defesa terminou, mas a próxima missão pode ir ainda mais longe!','↻ Jogar novamente');
 }
 function update(dt){
  elapsed+=dt;
@@ -141,16 +158,17 @@ function update(dt){
  aliens.forEach(a=>{
   if(!a.alive)return;
   if(a.diving){a.diveT+=dt/(1.55+Math.max(0,1.2-wave*.035));const t=Math.min(1,a.diveT);a.x=a.startX+(a.targetX-a.startX)*t+Math.sin(t*Math.PI*2)*58*a.diveSide;a.y=a.startY+t*450;
-   if(t>=1){a.diving=false;a.diveT=0;a.x=a.baseX;a.y=88+a.row*42;a.phase=Math.random()*6.28}
+   if(t>=1){a.diving=false;a.diveT=0;a.x=a.baseX;a.y=94+a.row*42;a.phase=Math.random()*6.28}
   }else{a.y=94+a.row*42+Math.sin(elapsed*2+a.phase)*3;}
   if(a.diving&&Math.abs(a.x-player.x)<25&&Math.abs(a.y-player.y)<23)loseLife();
  });
+ if(state!=='playing')return;
  shots.forEach(s=>{s.y+=s.vy*dt});
  for(let i=shots.length-1;i>=0;i--){const s=shots[i];if(s.y< -15||s.y>H+15){shots.splice(i,1);continue}
   if(s.owner==='player'){
    const target=aliens.find(a=>a.alive&&Math.abs(s.x-(a.x+(a.diving?0:formationOffset)))<18&&Math.abs(s.y-a.y)<16);
-   if(target){target.alive=false;shots.splice(i,1);addScore(target.type===0?40:target.type===1?25:15);burst(target.x+formationOffset,target.y,COLORS[target.type],10);tone(240+target.type*90,.06,'square',.018);continue}
-  }else if(Math.abs(s.x-player.x)<20&&Math.abs(s.y-player.y)<22){shots.splice(i,1);loseLife()}
+   if(target){target.alive=false;shots.splice(i,1);addScore(target.type===0?40:target.type===1?25:15);burst(target.x+(target.diving?0:formationOffset),target.y,COLORS[target.type],10);tone(240+target.type*90,.06,'square',.018);continue}
+  }else if(Math.abs(s.x-player.x)<20&&Math.abs(s.y-player.y)<22){shots.splice(i,1);loseLife();if(state!=='playing')return}
  }
  sparks.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=Math.pow(.08,dt);p.vy*=Math.pow(.08,dt);p.life-=dt});sparks=sparks.filter(p=>p.life>0);
  if(!aliens.some(a=>a.alive))nextWave();
@@ -188,19 +206,20 @@ function draw(){
  if(flash>0){ctx.fillStyle='#67e8f9';ctx.globalAlpha=flash/.35*.12;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1}
  ctx.restore();
 }
-function loop(now){if(state!=='playing')return;const dt=Math.min(.035,(now-last)/1000||.016);last=now;update(dt);draw();raf=requestAnimationFrame(loop)}
-function pause(){if(state==='playing'){state='paused';cancelAnimationFrame(raf);showOverlay('Pausa','A formação inimiga aguarda. Quando estiver pronto, continue a defesa!','▶ Continuar')}else if(state==='paused'){state='playing';hideOverlay();last=performance.now();raf=requestAnimationFrame(loop)}}
+function loop(now){if(state!=='playing')return;const dt=Math.min(.035,(now-last)/1000||.016);last=now;update(dt);draw();if(state!=='playing')return;saveClock+=dt;if(saveClock>=2.5){saveClock=0;saveSnapshot()}raf=requestAnimationFrame(loop)}
+function pause(){if(state==='playing'){state='paused';cancelAnimationFrame(raf);clearKeys();saveSnapshot();updatePauseButton();announce('Jogo pausado');showOverlay('Pausa','A formação inimiga aguarda. Quando estiver pronto, continue a defesa!','▶ Continuar')}else if(state==='paused'){state='playing';hideOverlay();updatePauseButton();announce('Jogo retomado');last=performance.now();raf=requestAnimationFrame(loop)}}
 function clearKeys(){Object.keys(KEYS).forEach(k=>KEYS[k]=false)}
 function setKey(k,v){KEYS[k]=v}
-window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['arrowleft','arrowright','arrowup','arrowdown',' '].includes(k))e.preventDefault();if(k==='arrowleft'||k==='a')setKey('left',true);if(k==='arrowright'||k==='d')setKey('right',true);if(k==='arrowup'||k==='w')setKey('up',true);if(k==='arrowdown'||k==='s')setKey('down',true);if(k===' '||k==='j')setKey('fire',true);if(k==='p'||k==='escape')pause();if(state==='ready'&&k==='enter')start()});
+window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['arrowleft','arrowright','arrowup','arrowdown',' '].includes(k))e.preventDefault();if(k==='arrowleft'||k==='a')setKey('left',true);if(k==='arrowright'||k==='d')setKey('right',true);if(k==='arrowup'||k==='w')setKey('up',true);if(k==='arrowdown'||k==='s')setKey('down',true);if(k===' '||k==='j')setKey('fire',true);if(e.repeat&&['p','escape','enter','m'].includes(k))return;if(k==='p'||k==='escape')pause();if(k==='m')$('sound').click();if((state==='ready'||state==='over')&&k==='enter')start()});
 window.addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k==='arrowleft'||k==='a')setKey('left',false);if(k==='arrowright'||k==='d')setKey('right',false);if(k==='arrowup'||k==='w')setKey('up',false);if(k==='arrowdown'||k==='s')setKey('down',false);if(k===' '||k==='j')setKey('fire',false)});
-window.addEventListener('blur',clearKeys);
+window.addEventListener('blur',()=>{clearKeys();if(state==='playing')pause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearKeys();if(state==='playing')pause()}});
 document.querySelectorAll('[data-move]').forEach(b=>{const k=b.dataset.move;b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture?.(e.pointerId);setKey(k,true)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,e=>{e.preventDefault();setKey(k,false)}))});
 const fire=$('fireButton');fire.addEventListener('pointerdown',e=>{e.preventDefault();fire.setPointerCapture?.(e.pointerId);setKey('fire',true);playerFire()});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>fire.addEventListener(ev,e=>{e.preventDefault();setKey('fire',false)}));
-canvas.addEventListener('pointerdown',e=>{if(state!=='playing')return;dragging=true;const rect=canvas.getBoundingClientRect();pointerX=(e.clientX-rect.left)/rect.width*W;setKey('fire',true);});canvas.addEventListener('pointermove',e=>{if(!dragging)return;const rect=canvas.getBoundingClientRect();pointerX=(e.clientX-rect.left)/rect.width*W});['pointerup','pointercancel','pointerleave'].forEach(ev=>canvas.addEventListener(ev,()=>{dragging=false;pointerX=null;setKey('fire',false)}));
+canvas.addEventListener('pointerdown',e=>{if(state!=='playing')return;e.preventDefault();canvas.setPointerCapture?.(e.pointerId);dragging=true;const rect=canvas.getBoundingClientRect();pointerX=(e.clientX-rect.left)/rect.width*W;setKey('fire',true);});canvas.addEventListener('pointermove',e=>{if(!dragging)return;e.preventDefault();const rect=canvas.getBoundingClientRect();pointerX=(e.clientX-rect.left)/rect.width*W});['pointerup','pointercancel'].forEach(ev=>canvas.addEventListener(ev,()=>{dragging=false;pointerX=null;setKey('fire',false)}));
 $('overlayButton').onclick=()=>{if(state==='paused')pause();else start()};
-$('pause').onclick=pause;$('restart').onclick=()=>{clearKeys();resetGame()};$('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'🔊 Som ligado':'🔇 Som desligado';if(soundOn)tone(600,.08)};
-makeStars();resetGame();$('best').textContent=best.toLocaleString('pt-BR');
+$('pause').onclick=pause;$('restart').onclick=()=>{clearKeys();resetGame()};$('sound').onclick=()=>{soundOn=!soundOn;try{localStorage.setItem(STORAGE_SOUND,soundOn?'1':'0')}catch(e){}updateSoundButton();announce(soundOn?'Som ligado':'Som desligado');if(soundOn)tone(600,.08)};
+updateSoundButton();makeStars();if(!restoreSnapshot())resetGame();$('best').textContent=best.toLocaleString('pt-BR');
 })();
 </script>
 <script src="../arcade-common.js"></script>
