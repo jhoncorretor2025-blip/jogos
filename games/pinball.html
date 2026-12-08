@@ -4,11 +4,232 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070b14">
-<meta http-equiv="refresh" content="0;url=./classicos-arcade.html?game=pinball">
-<title>Pinball Neon · Jogos do Jhon · v1.1</title>
+<meta name="description" content="Pinball Neon: acione as palhetas, acerte os alvos e bata seu recorde.">
+<!-- Sem JavaScript, mantém o redirecionamento imediato original. -->
+<noscript><meta http-equiv="refresh" content="0;url=./classicos-arcade.html?game=pinball"></noscript>
+<title>Pinball Neon · Jogos do Jhon · v1.2</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(700px 400px at 50% 0,#172554,transparent 70%),#070b14;color:#e2e8f0;font-family:system-ui,sans-serif}.box{width:min(440px,100%);background:#111b2d;border:1px solid #334155;border-radius:20px;padding:26px;text-align:center;box-shadow:0 20px 60px #0008}.icon{font-size:44px}.box h1{font-size:24px;margin:8px 0}.box p{color:#a9b8cb;line-height:1.55;font-size:14px}.btn{display:inline-block;padding:12px 18px;border-radius:12px;background:linear-gradient(110deg,#0e7490,#5b3bab);color:white;text-decoration:none;font-weight:800}.back{display:block;margin-top:14px;color:#94a3b8;text-decoration:none;font-size:13px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));background:radial-gradient(700px 400px at 50% 0,#172554,transparent 70%),#070b14;color:#e2e8f0;font-family:system-ui,sans-serif;touch-action:manipulation}
+.box{width:min(440px,100%);background:#111b2d;border:1px solid #334155;border-radius:20px;padding:26px;text-align:center;box-shadow:0 20px 60px #0008}
+.icon{font-size:44px;line-height:1.1}
+.box h1{font-size:24px;margin:8px 0}
+.box p{color:#b6c4d6;line-height:1.55;font-size:14px}
+.version{display:inline-block;margin:0 0 4px;padding:2px 10px;border:1px solid #475569;border-radius:999px;color:#cbd5e1;font-size:12px;font-weight:700;letter-spacing:.04em}
+.status{min-height:1.55em;margin:14px 0 8px;color:#dbeafe;font-size:14px}
+.progress{height:8px;margin:0 0 16px;overflow:hidden;border-radius:999px;background:#1e293b}
+.progress>span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#22d3ee,#a78bfa);transition:width .1s linear}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn,.pause{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 18px;border-radius:12px;font:inherit;font-weight:800;cursor:pointer}
+.btn{background:linear-gradient(110deg,#0e7490,#5b3bab);color:#fff;text-decoration:none}
+.pause{border:1px solid #475569;background:#1e293b;color:#e2e8f0}
+.pause[disabled]{opacity:.55;cursor:not-allowed}
+.pref{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;margin-top:10px;color:#cbd5e1;font-size:14px;cursor:pointer}
+.pref input{width:22px;height:22px;flex:0 0 auto;accent-color:#0891b2}
+.back{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:6px;padding:8px 12px;color:#b6c4d6;text-decoration:none;font-size:14px}
+.btn:focus-visible,.pause:focus-visible,.back:focus-visible,.pref input:focus-visible{outline:3px solid #67e8f9;outline-offset:3px}
+.hint{margin:10px 0 0;color:#94a3b8;font-size:12px}
+@media (prefers-reduced-motion:reduce){.progress>span{transition:none}}
 </style>
 </head>
-<body><main class="box"><div class="icon">🎮</div><h1>Abrindo Pinball Neon…</h1><p>Acione as palhetas, acerte os alvos e bata seu recorde.</p><a class="btn" href="./classicos-arcade.html?game=pinball">▶ Abrir jogo</a><a class="back" href="../index.html">← Voltar ao catálogo</a></main></body>
+<body>
+<main class="box">
+  <div class="icon" aria-hidden="true">🎮</div>
+  <p class="version">v1.2</p>
+  <h1>Pinball Neon</h1>
+  <p>Acione as palhetas, acerte os alvos e bata seu recorde.</p>
+  <p class="status" id="status" role="status" aria-live="polite">Preparando o jogo…</p>
+  <div class="progress" id="progress" role="progressbar" aria-label="Tempo para abrir o jogo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressBar"></span></div>
+  <div class="actions">
+    <a class="btn" id="openNow" href="./classicos-arcade.html?game=pinball">▶ Abrir jogo agora</a>
+    <button class="pause" id="pauseBtn" type="button" aria-pressed="false">⏸ Pausar abertura</button>
+  </div>
+  <label class="pref" for="autoOpen">
+    <input id="autoOpen" type="checkbox" checked>
+    Abrir automaticamente da próxima vez
+  </label>
+  <p class="hint">Teclas: <strong>Enter</strong> abre agora · <strong>P</strong> pausa/continua · <strong>Esc</strong> cancela a abertura automática</p>
+  <a class="back" href="../index.html">← Voltar ao catálogo</a>
+</main>
+<script>
+(function () {
+  'use strict';
+  var TARGET = './classicos-arcade.html?game=pinball';
+  // Chave nova desta tela; o arquivo não tinha nenhuma chave de localStorage.
+  var PREF_KEY = 'pinball-neon:auto-open:v1';
+  var DELAY_MS = 1200;
+  var TICK_MS = 100;
+
+  function normalizePref(value) { return value !== '0'; }
+  function clampPercent(elapsedMs, delayMs) {
+    if (!(delayMs > 0)) return 100;
+    return Math.max(0, Math.min(100, Math.round((elapsedMs / delayMs) * 100)));
+  }
+  function formatSeconds(ms) {
+    return (Math.max(0, ms) / 1000).toFixed(1).replace('.', ',') + ' s';
+  }
+
+  // Permite testar a lógica pura em Node sem um DOM.
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { TARGET: TARGET, PREF_KEY: PREF_KEY, DELAY_MS: DELAY_MS,
+      normalizePref: normalizePref, clampPercent: clampPercent, formatSeconds: formatSeconds };
+  }
+  if (typeof document === 'undefined') return;
+
+  var statusEl = document.getElementById('status');
+  var progressEl = document.getElementById('progress');
+  var barEl = document.getElementById('progressBar');
+  var openEl = document.getElementById('openNow');
+  var pauseBtn = document.getElementById('pauseBtn');
+  var autoOpenEl = document.getElementById('autoOpen');
+
+  var remainingMs = DELAY_MS;
+  var deadline = 0;
+  var timer = null;
+  var manualPaused = false;
+  var hiddenPaused = false;
+  var cancelled = false;
+  var navigating = false;
+
+  function readPref() {
+    try { return normalizePref(window.localStorage.getItem(PREF_KEY)); }
+    catch (e) { return true; }
+  }
+  function savePref(enabled) {
+    try { window.localStorage.setItem(PREF_KEY, enabled ? '1' : '0'); }
+    catch (e) { /* armazenamento indisponível: a tela continua funcionando */ }
+  }
+  function isPaused() { return manualPaused || hiddenPaused; }
+
+  function render(message) {
+    var elapsed = DELAY_MS - remainingMs;
+    var pct = cancelled ? 0 : clampPercent(elapsed, DELAY_MS);
+    barEl.style.width = pct + '%';
+    progressEl.setAttribute('aria-valuenow', String(pct));
+    pauseBtn.disabled = cancelled || navigating;
+    pauseBtn.setAttribute('aria-pressed', String(manualPaused));
+    pauseBtn.textContent = manualPaused ? '▶ Continuar abertura' : '⏸ Pausar abertura';
+    if (message) statusEl.textContent = message;
+  }
+  function stopTimer() {
+    if (timer !== null) { window.clearInterval(timer); timer = null; }
+  }
+  function openNow() {
+    if (navigating) return; // evita navegação duplicada (clique + contagem)
+    navigating = true;
+    stopTimer();
+    remainingMs = 0;
+    render('Abrindo Pinball Neon…');
+    // replace(): voltar no navegador retorna ao catálogo, sem cair de novo
+    // nesta tela e ser redirecionado em loop (problema do refresh imediato).
+    window.location.replace(TARGET);
+  }
+  function tick() {
+    remainingMs = Math.max(0, deadline - Date.now());
+    if (remainingMs <= 0) { openNow(); return; }
+    render('Abrindo em ' + formatSeconds(remainingMs) + '…');
+  }
+  function startCountdown() {
+    if (cancelled || navigating || isPaused()) return;
+    stopTimer();
+    deadline = Date.now() + remainingMs;
+    timer = window.setInterval(tick, TICK_MS);
+    render('Abrindo em ' + formatSeconds(remainingMs) + '…');
+  }
+  function freezeCountdown() {
+    if (timer !== null) remainingMs = Math.max(0, deadline - Date.now());
+    stopTimer();
+  }
+  function cancelAutoOpen(message) {
+    cancelled = true;
+    manualPaused = false;
+    freezeCountdown();
+    remainingMs = DELAY_MS;
+    render(message);
+  }
+
+  pauseBtn.addEventListener('click', function () {
+    if (cancelled || navigating) return;
+    manualPaused = !manualPaused;
+    if (manualPaused) {
+      freezeCountdown();
+      render('Abertura pausada. Toque em “Continuar abertura” ou abra o jogo agora.');
+    } else {
+      render();
+      startCountdown();
+    }
+  });
+
+  autoOpenEl.addEventListener('change', function () {
+    savePref(autoOpenEl.checked);
+    if (!autoOpenEl.checked) {
+      cancelAutoOpen('Abertura automática desligada. Use “Abrir jogo agora” quando quiser.');
+    } else {
+      cancelled = false;
+      manualPaused = false;
+      remainingMs = DELAY_MS;
+      startCountdown();
+    }
+  });
+
+  openEl.addEventListener('click', function (event) {
+    // Preserva abrir em nova guia/janela com teclas modificadoras ou botão do meio.
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    openNow();
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    var target = event.target;
+    var interactive = target && (target.tagName === 'A' || target.tagName === 'BUTTON' || target.tagName === 'INPUT');
+    if (event.key === 'Enter' && !interactive) { event.preventDefault(); openNow(); }
+    else if (event.key === 'Escape' && !cancelled) {
+      autoOpenEl.checked = false;
+      savePref(false);
+      cancelAutoOpen('Abertura automática cancelada. Use “Abrir jogo agora” quando quiser.');
+    } else if ((event.key === 'p' || event.key === 'P') && !interactive) {
+      pauseBtn.click();
+    }
+  });
+
+  // Auto-pause: não abre o jogo enquanto a guia está oculta.
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      if (!cancelled && !navigating && timer !== null) {
+        hiddenPaused = true;
+        freezeCountdown();
+        render('Abertura pausada enquanto esta guia está oculta.');
+      }
+    } else if (hiddenPaused) {
+      hiddenPaused = false;
+      if (!manualPaused) startCountdown();
+      else render('Abertura pausada. Toque em “Continuar abertura” ou abra o jogo agora.');
+    }
+  });
+
+  window.addEventListener('pagehide', stopTimer);
+  // Ao voltar pelo histórico (bfcache), a tela não fica presa em “Abrindo…”.
+  window.addEventListener('pageshow', function (event) {
+    if (!event.persisted) return;
+    navigating = false;
+    if (!cancelled && autoOpenEl.checked && !isPaused()) {
+      remainingMs = DELAY_MS;
+      startCountdown();
+    } else {
+      render(cancelled ? 'Abertura automática desligada. Use “Abrir jogo agora” quando quiser.' : 'Abertura pausada.');
+    }
+  });
+
+  autoOpenEl.checked = readPref();
+  if (autoOpenEl.checked) {
+    startCountdown();
+  } else {
+    cancelled = true;
+    render('Abertura automática desligada. Use “Abrir jogo agora” quando quiser.');
+  }
+})();
+</script>
+</body>
 </html>
