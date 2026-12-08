@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07111b"><title>Ludo · Jogos do Jhon · v1.2</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07111b"><title>Ludo · Jogos do Jhon · v1.3</title>
 <style>
 :root{color-scheme:dark;--bg:#07111b;--panel:#101e2d;--line:#294158;--text:#edf6f8;--muted:#9bb1c2;--cyan:#45d9e8;--gold:#f6c96a}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;padding:20px 14px 30px;background:radial-gradient(900px 520px at 50% -10%,#173c50,#07111b 70%);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
@@ -37,10 +37,15 @@ button:focus-visible,select:focus-visible{outline:3px solid #67e8f9;outline-offs
 .ludo-start{width:100%;margin-top:13px}
 @media(max-width:600px){.ludo-tutorial-card{padding:14px}.tutorial-top h2{font-size:20px}.toolbar .stat{flex:1}.toolbar .btn{min-width:calc(50% - 6px)}}
 @media(prefers-reduced-motion:reduce){.token.selectable,#die.dice-roll{animation:none!important}}
-</style></head><body><main class="wrap"><header><h1>🎲 Ludo</h1><p>Tire seis, percorra o tabuleiro e leve suas quatro peças até a chegada.</p><span class="version">Jogos do Jhon · v1.2</span></header><section class="panel"><div class="toolbar"><span class="stat">Jogador <b id="ludoTurn">Vermelho</b></span><span class="stat">Dado <b id="die">–</b></span><button class="btn primary" id="roll">🎲 Lançar dado</button><button class="btn" id="howTo">📘 Regras e tutorial</button><button class="btn" id="soundToggle">🔊 Som</button><button class="btn" id="newLudo">Nova partida</button></div>
+.btn,select{min-height:44px;min-width:44px;touch-action:manipulation}
+body,.ludo-board svg{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+g[data-token]:focus{outline:none}g[data-token]:focus-visible .token{stroke:#fff;stroke-width:6}
+.end-banner{margin-top:12px;padding:14px;border-radius:14px;border:1px solid #f6c96a;background:#2a2110;color:#fef3c7;text-align:center;font-size:16px;line-height:1.5}
+.end-banner[hidden]{display:none!important}.end-banner .btn{margin-top:10px}
+</style></head><body><main class="wrap"><header><h1>🎲 Ludo</h1><p>Tire seis, percorra o tabuleiro e leve suas quatro peças até a chegada.</p><span class="version">Jogos do Jhon · v1.3</span></header><section class="panel"><div class="toolbar"><span class="stat">Jogador <b id="ludoTurn">Vermelho</b></span><span class="stat">Dado <b id="die">–</b></span><button class="btn primary" id="roll">🎲 Lançar dado</button><button class="btn" id="howTo">📘 Regras e tutorial</button><button class="btn" id="pauseBtn" aria-pressed="false">⏸ Pausar</button><span class="stat">Recorde <b id="ludoStats">0V · 0D</b></span><button class="btn" id="soundToggle" aria-pressed="true">🔊 Som</button><button class="btn" id="newLudo">Nova partida</button></div>
 <style>
 .ludo-board{width:min(650px,100%);margin:auto;display:block;background:#0a1723;border:1px solid #294158;border-radius:18px}.ludo-board svg{width:100%;height:auto;display:block}.token{cursor:pointer;stroke:#fff;stroke-width:3}.token:focus{stroke:#fff;stroke-width:7}.ludo-help{text-align:center;color:#9bb1c2;font-size:12px;margin:10px 0}
-</style><div class="ludo-board"><svg id="ludo" viewBox="0 0 600 600" role="img" aria-label="Tabuleiro de Ludo com quatro jogadores"></svg></div><p class="ludo-help">Você joga com as peças vermelhas. Lance o dado e toque em uma peça destacada para movê-la. Use “Regras e tutorial” para aprender a sair da base, capturar e chegar ao centro.</p><div class="message" id="message" role="status" aria-live="polite">Bom jogo!</div></section><div style="text-align:center"><a class="back" href="../index.html">← Voltar ao Jogos do Jhon</a></div><div class="ludo-tutorial" id="ludoTutorial" role="dialog" aria-modal="true" aria-labelledby="ludoTutorialTitle">
+</style><div class="ludo-board"><svg id="ludo" viewBox="0 0 600 600" role="img" aria-label="Tabuleiro de Ludo com quatro jogadores"></svg></div><p class="ludo-help">Você joga com as peças vermelhas. Lance o dado e toque em uma peça destacada para movê-la. Teclas: <b>R</b>/Espaço rola, <b>1–4</b> move a peça, <b>P</b> pausa, <b>M</b> som. Use “Regras e tutorial” para aprender a sair da base, capturar e chegar ao centro.</p><div class="message" id="message" role="status" aria-live="polite">Bom jogo!</div><div class="end-banner" id="endBanner" role="alert" hidden><div id="endText"></div><button class="btn primary" id="againBtn">🔄 Jogar novamente</button></div></section><div style="text-align:center"><a class="back" href="../index.html">← Voltar ao Jogos do Jhon</a></div><div class="ludo-tutorial" id="ludoTutorial" role="dialog" aria-modal="true" aria-labelledby="ludoTutorialTitle">
  <section class="ludo-tutorial-card">
   <div class="tutorial-top"><div><span>PRIMEIRA PARTIDA</span><h2 id="ludoTutorialTitle">Como jogar Ludo</h2></div><button class="btn" id="closeLudoTutorial">✕</button></div>
   <p class="tutorial-intro">Você controla as peças vermelhas. Os jogadores azul, verde e amarelo são controlados pelo computador.</p>
@@ -60,7 +65,13 @@ const svg=document.getElementById('ludo'),msg=document.getElementById('message')
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
 const names=['Vermelho','Azul','Verde','Amarelo'],cols=['#ef4444','#3b82f6','#22c55e','#eab308'],offset=[0,13,26,39],safe=new Set([0,8,13,21,26,34,39,47]);
 const angles=[-Math.PI/2,0,Math.PI/2,Math.PI];
-let players=[],turn=0,die=0,rolling=false,finished=false,soundOn=true,audioCtx=null,lastMotion=null,cpuTimer=null;
+let players=[],turn=0,die=0,rolling=false,finished=false,audioCtx=null,lastMotion=null,cpuTimer=null,rollTimer=null,rollState=null,lastMotionTimer=null,counted=false,keyboardMode=false,lastFocus=null,msgBeforePause='';
+const pauseSources=new Set();let paused=false;
+let soundOn=true;try{soundOn=localStorage.getItem('ludo_sound')!=='0'}catch(e){}
+let stats={wins:0,losses:0,games:0};try{const st=JSON.parse(localStorage.getItem('ludo_stats_v1')||'null');if(st&&[st.wins,st.losses,st.games].every(v=>Number.isInteger(v)&&v>=0))stats=st}catch(e){}
+function saveStats(){try{localStorage.setItem('ludo_stats_v1',JSON.stringify(stats))}catch(e){}}
+function saveGame(){if(players.length!==4)return;try{localStorage.setItem('ludo_save_v1',JSON.stringify({players:players.map(pl=>pl.tokens.map(t=>t.steps)),turn,die:rolling?0:die,finished,counted}))}catch(e){}}
+function updateSoundBtn(){const b=$('soundToggle');b.textContent=soundOn?'🔊 Som':'🔇 Som';b.setAttribute('aria-pressed',String(soundOn))}
 const polar=(i,r=205)=>{const a=-Math.PI/2+i*2*Math.PI/52;return{x:300+Math.cos(a)*r,y:300+Math.sin(a)*r}};
 const baseCenter=pi=>({x:300+Math.cos(angles[pi])*172,y:300+Math.sin(angles[pi])*172});
 function ensureAudio(){if(!audioCtx){try{audioCtx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){audioCtx=null}}if(audioCtx?.state==='suspended')audioCtx.resume()}
@@ -74,18 +85,45 @@ function tokenPosition(pi,t){
  if(t.steps>=52){const r=151-(t.steps-52)*22;return{x:300+Math.cos(angles[pi])*r,y:300+Math.sin(angles[pi])*r}}
  return polar((offset[pi]+t.steps)%52);
 }
-function scheduleCpu(delay=540){clearTimeout(cpuTimer);cpuTimer=setTimeout(()=>{cpuTimer=null;if(!finished&&turn!==0)cpuTurn()},delay)}
+function scheduleCpu(delay=540){clearTimeout(cpuTimer);cpuTimer=setTimeout(()=>{cpuTimer=null;if(!finished&&!paused&&turn!==0){if(die>0)cpuMove(turn);else cpuTurn()}},delay)}
+function setPaused(source,on){
+ if(on)pauseSources.add(source);else pauseSources.delete(source);
+ const now=pauseSources.size>0;if(now===paused){ui();return}paused=now;
+ if(paused){clearTimeout(cpuTimer);cpuTimer=null;clearInterval(rollTimer);rollTimer=null;msgBeforePause=msg.textContent;msg.textContent='⏸ Pausado. Toque em Retomar (ou tecla P) para continuar.'}
+ else{if(msg.textContent.startsWith('⏸ Pausado'))msg.textContent=msgBeforePause||msg.textContent;
+  if(rollState)resumeRoll();else if(!finished&&turn!==0)scheduleCpu(450)}
+ ui();
+}
 function create(){
- clearTimeout(cpuTimer);cpuTimer=null;
+ clearTimeout(cpuTimer);cpuTimer=null;clearInterval(rollTimer);rollTimer=null;rollState=null;clearTimeout(lastMotionTimer);lastMotionTimer=null;
+ pauseSources.clear();paused=false;counted=false;$('endBanner').hidden=true;
  players=cols.map(color=>({color,tokens:Array.from({length:4},(_,id)=>({steps:-1,id}))}));
  turn=0;die=0;rolling=false;finished=false;lastMotion=null;
  msg.textContent='Sua vez! Lance o dado. Você precisa tirar 6 para sair da base.';
- draw();ui();
+ draw();ui();saveGame();
 }
+function restore(){
+ let d;try{d=JSON.parse(localStorage.getItem('ludo_save_v1')||'null')}catch(e){return false}
+ if(!d||!Array.isArray(d.players)||d.players.length!==4||!d.players.every(r=>Array.isArray(r)&&r.length===4&&r.every(v=>Number.isInteger(v)&&v>=-1&&v<=57)))return false;
+ if(!Number.isInteger(d.turn)||d.turn<0||d.turn>3||!Number.isInteger(d.die)||d.die<0||d.die>6)return false;
+ players=cols.map((color,pi)=>({color,tokens:d.players[pi].map((steps,id)=>({steps,id}))}));
+ turn=d.turn;die=d.die;finished=!!d.finished;counted=!!d.counted;rolling=false;lastMotion=null;
+ const winner=players.findIndex(pl=>pl.tokens.every(t=>t.steps===57));
+ if(finished&&winner>=0){showEnd(winner);msg.textContent=winner===0?'🏆 Você venceu o Ludo!':names[winner]+' venceu o Ludo. Tente novamente!'}
+ else if(turn===0)msg.textContent=die>0?'Partida restaurada. Você tirou '+die+': escolha uma peça destacada.':'Partida restaurada. Sua vez! Lance o dado.';
+ else msg.textContent='Partida restaurada. Vez de '+names[turn]+' (IA).';
+ draw();ui();
+ if(!finished&&turn!==0)scheduleCpu(700);
+ return true;
+}
+function showEnd(winner){$('endText').textContent=(winner===0?'🏆 Você venceu o Ludo!':names[winner]+' venceu o Ludo.')+' Recorde: '+stats.wins+' vitória(s) · '+stats.losses+' derrota(s) em '+stats.games+' partida(s).';$('endBanner').hidden=false}
 function ui(){
  $('ludoTurn').textContent=names[turn]+(turn===0?' · Você':' · IA');
  $('die').textContent=die||'–';$('die').classList.toggle('dice-roll',rolling);
- $('roll').disabled=rolling||finished||die!==0||turn!==0;
+ $('roll').disabled=paused||rolling||finished||die!==0||turn!==0;
+ $('ludoStats').textContent=stats.wins+'V · '+stats.losses+'D';
+ const pb=$('pauseBtn');pb.textContent=paused?'▶ Retomar':'⏸ Pausar';pb.setAttribute('aria-pressed',String(paused));pb.disabled=finished;
+ updateSoundBtn();
 }
 function canMove(pi,t){if(t.steps>=57)return false;if(t.steps<0)return die===6;return t.steps+die<=57}
 function available(pi){return players[pi].tokens.map((t,i)=>({t,i})).filter(({t})=>canMove(pi,t))}
@@ -123,68 +161,102 @@ function draw(){
  el('path',{d:'M300 300 L260 340 L260 260 Z',fill:cols[3],stroke:'#fff8','stroke-width':1});
  el('circle',{cx:300,cy:300,r:15,fill:'#f8fafc',stroke:'#334155','stroke-width':2});
  const finish=el('text',{x:300,y:304,'text-anchor':'middle',fill:'#0f172a','font-size':11,'font-weight':1000});finish.textContent='🏁';
- players.forEach((p,pi)=>p.tokens.forEach((t,ti)=>{
-  const pos=tokenPosition(pi,t),movable=pi===turn&&die>0&&canMove(pi,t),g=el('g',{'data-player':pi,'data-token':ti,tabindex:pi===0&&movable?0:-1,role:'button','aria-label':names[pi]+' peça '+(ti+1)+(movable?', disponível para mover':'')});
+ const flat=[];players.forEach((p,pi)=>p.tokens.forEach((t,ti)=>flat.push({p,pi,t,ti,raw:tokenPosition(pi,t)})));
+ const groups={};flat.forEach(o=>{const k=Math.round(o.raw.x)+','+Math.round(o.raw.y);(groups[k]=groups[k]||[]).push(o)});
+ flat.forEach(o=>{const grp=groups[Math.round(o.raw.x)+','+Math.round(o.raw.y)],idx=grp.indexOf(o);
+  o.pos=grp.length>1?{x:o.raw.x+Math.cos(idx*2*Math.PI/grp.length)*8.5,y:o.raw.y+Math.sin(idx*2*Math.PI/grp.length)*8.5}:o.raw;
+  o.movable=o.pi===turn&&die>0&&canMove(o.pi,o.t)&&!paused&&!finished});
+ flat.sort((a,b)=>((a.pi===0&&a.movable)?1:0)-((b.pi===0&&b.movable)?1:0));
+ flat.forEach(({p,pi,t,ti,pos,movable})=>{
+  const where=t.steps<0?'na base':t.steps>=57?'na chegada':'na casa '+(t.steps+1);
+  const g=el('g',{'data-player':pi,'data-token':ti,tabindex:pi===0&&movable?0:-1,role:pi===0&&movable?'button':'img','aria-label':names[pi]+' peça '+(ti+1)+' '+where+(movable?', disponível para mover':'')});
+  if(pi===0&&movable){g.classList.add('movable-token');el('circle',{cx:pos.x,cy:pos.y,r:25,fill:'transparent','pointer-events':'all'},g)}
   if(movable)el('circle',{cx:pos.x,cy:pos.y,r:20,fill:'none',stroke:'#fff','stroke-width':2,class:'token selectable','pointer-events':'none'},g);
   const from=lastMotion&&lastMotion.pi===pi&&lastMotion.ti===ti?lastMotion.from:pos,body=el('circle',{cx:from.x,cy:from.y,r:13.5,fill:p.color,stroke:'#ffffff','stroke-width':2.5,class:'token',filter:'url(#tokenShadow)'},g);
   el('circle',{cx:from.x-4,cy:from.y-5,r:4,fill:'#ffffff99','pointer-events':'none'},g);
   if(lastMotion&&lastMotion.pi===pi&&lastMotion.ti===ti){el('animate',{attributeName:'cx',from:from.x,to:pos.x,dur:'420ms',fill:'freeze'},body);el('animate',{attributeName:'cy',from:from.y,to:pos.y,dur:'420ms',fill:'freeze'},body)}
- }));
+ });
 }
 function animateRoll(finalValue,callback){
- ensureAudio();rolling=true;ui();let ticks=0;
- const timer=setInterval(()=>{die=1+Math.floor(Math.random()*6);ui();tone(180+die*48,.035,'square',.018);ticks++;if(ticks>=9){clearInterval(timer);die=finalValue;rolling=false;ui();tone(520,.1,'triangle',.05);callback()}},58);
+ ensureAudio();rolling=true;rollState={finalValue,callback,ticks:0};ui();resumeRoll();
+}
+function resumeRoll(){
+ if(!rollState||paused)return;clearInterval(rollTimer);
+ rollTimer=setInterval(()=>{if(!rollState){clearInterval(rollTimer);return}
+  die=1+Math.floor(Math.random()*6);ui();tone(180+die*48,.035,'square',.018);rollState.ticks++;
+  if(rollState.ticks>=9){clearInterval(rollTimer);rollTimer=null;const cb=rollState.callback;die=rollState.finalValue;rollState=null;rolling=false;ui();saveGame();tone(520,.1,'triangle',.05);cb()}},58);
 }
 function noMove(pi,wasSix){
- die=0;
- if(wasSix){turn=pi;msg.textContent='Saiu 6, mas nenhuma peça pode avançar. Você ganhou outra jogada.';ui();draw();if(pi!==0){rolling=true;scheduleCpu(600)}return}
- msg.textContent=names[pi]+' não tem movimento válido. A vez passa.';advance();
+ die=0;rolling=false;
+ if(wasSix){turn=pi;msg.textContent=pi===0?'Saiu 6, mas nenhuma peça pode avançar. Você joga novamente.':names[pi]+' tirou 6, mas nenhuma peça pode avançar e joga novamente.';ui();draw();saveGame();if(pi!==0)scheduleCpu(600);return}
+ advance(names[pi]+' não tem movimento válido.');
 }
-function advance(){
- die=0;turn=(turn+1)%4;rolling=false;ui();draw();
- if(turn!==0){rolling=true;ui();scheduleCpu(540)}
- else{msg.textContent='Sua vez! Lance o dado.';ui()}
+function advance(action=''){
+ die=0;turn=(turn+1)%4;rolling=false;ui();draw();saveGame();
+ if(turn!==0){msg.textContent=(action?action+' ':'')+'Vez de '+names[turn]+' (IA)…';scheduleCpu(540)}
+ else msg.textContent=(action?action+' ':'')+'Sua vez! Lance o dado.';
+ ui();
 }
 function finishMove(pi,ti){
  const t=players[pi].tokens[ti],from=tokenPosition(pi,t);
- if(t.steps<0)t.steps=0;else t.steps+=die;
+ const leftBase=t.steps<0;if(leftBase)t.steps=0;else t.steps+=die;
  let captured=false;
  if(t.steps<52){const pos=(offset[pi]+t.steps)%52;if(!safe.has(pos)){players.forEach((p,op)=>{if(op===pi)return;p.tokens.forEach(enemy=>{if(enemy.steps>=0&&enemy.steps<52&&(offset[op]+enemy.steps)%52===pos){enemy.steps=-1;captured=true}})})}}
- const to=tokenPosition(pi,t);lastMotion={pi,ti,from,to};setTimeout(()=>{if(lastMotion?.pi===pi&&lastMotion?.ti===ti){lastMotion=null;draw()}},470);
+ const to=tokenPosition(pi,t);lastMotion={pi,ti,from,to};clearTimeout(lastMotionTimer);lastMotionTimer=setTimeout(()=>{if(lastMotion?.pi===pi&&lastMotion?.ti===ti){lastMotion=null;draw()}},470);
  if(captured)sfxCapture();else sfxMove();
- const six=die===6;die=0;
+ const six=die===6;die=0;rolling=false;
+ const who=pi===0?'Você':names[pi];
+ const action=captured?'💥 '+who+' capturou uma peça adversária!':t.steps===57?'🏁 '+who+' levou uma peça à chegada ('+players[pi].tokens.filter(x=>x.steps===57).length+'/4)!':leftBase?'🚀 '+who+' saiu da base!':'';
  const winner=players.findIndex(p=>p.tokens.every(t=>t.steps===57));ui();draw();
- if(winner>=0){finished=true;rolling=false;msg.textContent=winner===0?'🏆 Você venceu o Ludo!':names[winner]+' venceu o Ludo. Tente novamente!';ui();draw();return}
- if(six){turn=pi;msg.textContent=pi===0?'Você tirou 6! Lance o dado novamente.':names[pi]+' tirou 6 e joga novamente.';rolling=false;ui();draw();if(pi!==0){rolling=true;ui();scheduleCpu(620)}return}
- advance();
+ if(winner>=0){finished=true;if(!counted){counted=true;stats.games++;if(winner===0)stats.wins++;else stats.losses++;saveStats()}msg.textContent=winner===0?'🏆 Você venceu o Ludo!':names[winner]+' venceu o Ludo. Tente novamente!';showEnd(winner);ui();draw();saveGame();try{$('againBtn').focus({preventScroll:true})}catch(e){}return}
+ if(six){turn=pi;msg.textContent=(action?action+' ':'')+(pi===0?'Você tirou 6! Lance o dado novamente.':names[pi]+' tirou 6 e joga novamente.');ui();draw();saveGame();if(pi!==0)scheduleCpu(620);return}
+ advance(action);
 }
 function roll(){
- if(rolling||finished||die||turn!==0)return;
+ if(paused||rolling||finished||die||turn!==0)return;
  const result=1+Math.floor(Math.random()*6);
- animateRoll(result,()=>{msg.textContent='Você tirou '+die+'. Escolha uma peça destacada.';const opts=available(0);if(!opts.length){noMove(0,die===6);return}draw();ui()});
+ animateRoll(result,()=>{msg.textContent='Você tirou '+die+'. Escolha uma peça destacada.';const opts=available(0);if(!opts.length){noMove(0,die===6);return}draw();ui();if(keyboardMode){const f=svg.querySelector('.movable-token');if(f)try{f.focus({preventScroll:true})}catch(e){}}});
 }
 function cpuTurn(){
- if(finished||turn===0)return;
+ if(paused||finished||turn===0||rolling||die)return;
  const pi=turn,result=1+Math.floor(Math.random()*6);
- animateRoll(result,()=>{
+ animateRoll(result,()=>cpuMove(pi));
+}
+function cpuMove(pi){
+  if(paused||finished||turn!==pi)return;
   const opts=available(pi);if(!opts.length){noMove(pi,die===6);return}
   const ranked=opts.map(o=>{let value=o.t.steps<0?42:o.t.steps*1.2;const next=o.t.steps<0?0:o.t.steps+die;if(next<52){const pos=(offset[pi]+next)%52;if(!safe.has(pos)&&players.some((p,op)=>op!==pi&&p.tokens.some(en=>en.steps>=0&&en.steps<52&&(offset[op]+en.steps)%52===pos)))value+=65}if(next>=52)value+=35+(next-52)*5;return{...o,value}}).sort((a,b)=>b.value-a.value);
   finishMove(pi,ranked[0].i);
- });
 }
-function showTutorial(){$('ludoTutorial').classList.add('show');$('closeLudoTutorial').focus()}
-function closeTutorial(){$('ludoTutorial').classList.remove('show');try{localStorage.setItem('ludo_tutorial_seen','1')}catch(e){}}
+function showTutorial(){lastFocus=document.activeElement;setPaused('tutorial',true);$('ludoTutorial').classList.add('show');try{$('closeLudoTutorial').focus({preventScroll:true})}catch(e){}}
+function closeTutorial(){$('ludoTutorial').classList.remove('show');try{localStorage.setItem('ludo_tutorial_seen','1')}catch(e){}setPaused('tutorial',false);if(lastFocus&&document.contains(lastFocus))try{lastFocus.focus({preventScroll:true})}catch(e){}}
 function moveTokenFromEvent(e){
- const g=e.target.closest('[data-token]');if(!g||turn!==0||!die||finished||rolling)return;
+ const g=e.target.closest('[data-token]');if(!g||paused||turn!==0||!die||finished||rolling)return;
  const pi=Number(g.dataset.player),ti=Number(g.dataset.token);if(pi!==0||!canMove(0,players[0].tokens[ti]))return;
  finishMove(0,ti);
 }
 svg.addEventListener('click',moveTokenFromEvent);
 svg.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-token]')){e.preventDefault();moveTokenFromEvent(e)}});
-$('roll').addEventListener('click',roll);$('newLudo').addEventListener('click',create);
+$('roll').addEventListener('click',roll);$('newLudo').addEventListener('click',create);$('againBtn').addEventListener('click',create);$('pauseBtn').addEventListener('click',()=>setPaused('manual',!pauseSources.has('manual')));
 $('howTo').addEventListener('click',showTutorial);$('closeLudoTutorial').addEventListener('click',closeTutorial);$('startAfterTutorial').addEventListener('click',closeTutorial);
 $('ludoTutorial').addEventListener('click',e=>{if(e.target===$('ludoTutorial'))closeTutorial()});
-$('soundToggle').addEventListener('click',()=>{soundOn=!soundOn;$('soundToggle').textContent=soundOn?'🔊 Som':'🔇 Som';if(soundOn){ensureAudio();tone(650,.08,'triangle')}});
-window.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ludoTutorial').classList.contains('show'))closeTutorial()});
-create();try{if(localStorage.getItem('ludo_tutorial_seen')!=='1')setTimeout(showTutorial,280)}catch(e){setTimeout(showTutorial,280)}
+function toggleSound(){soundOn=!soundOn;try{localStorage.setItem('ludo_sound',soundOn?'1':'0')}catch(e){}updateSoundBtn();if(soundOn){ensureAudio();tone(650,.08,'triangle')}}
+$('soundToggle').addEventListener('click',toggleSound);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){saveGame();setPaused('hidden',true)}else setPaused('hidden',false)});
+window.addEventListener('pagehide',saveGame);
+window.addEventListener('pointerdown',()=>{keyboardMode=false},true);
+window.addEventListener('keydown',e=>{
+ keyboardMode=true;
+ if(e.key==='Escape'&&$('ludoTutorial').classList.contains('show')){closeTutorial();return}
+ if($('ludoTutorial').classList.contains('show'))return;
+ const tag=(e.target&&e.target.tagName)||'';
+ if(e.key===' '&&e.target&&e.target.closest&&e.target.closest('[data-token]'))return; // espaço na peça move; não rola em seguida
+ if(/INPUT|SELECT|TEXTAREA/.test(tag)||e.metaKey||e.ctrlKey||e.altKey)return;
+ const k=e.key.toLowerCase();
+ if(k==='p'){e.preventDefault();setPaused('manual',!pauseSources.has('manual'))}
+ else if(k==='m'){e.preventDefault();toggleSound()}
+ else if(k==='r'||(e.key===' '&&tag!=='BUTTON')){e.preventDefault();roll()}
+ else if(/^[1-4]$/.test(k)&&!paused&&turn===0&&die>0&&!rolling&&!finished){const ti=Number(k)-1;if(canMove(0,players[0].tokens[ti])){e.preventDefault();finishMove(0,ti)}}
+});
+if(!restore())create();updateSoundBtn();try{if(localStorage.getItem('ludo_tutorial_seen')!=='1')setTimeout(showTutorial,280)}catch(e){setTimeout(showTutorial,280)}
 })();</script><script src="../arcade-common.js"></script></body></html>
