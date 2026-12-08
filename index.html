@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Jogos do Jhon">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Jogos do Jhon · v4.97</title>
+<title>Jogos do Jhon · v4.98</title>
 <meta property="og:title" content="Jogos do Jhon · Arcade">
 <meta property="og:description" content="Arcade de jogos web do Jhon com jogos para jogar no celular ou PC.">
 <meta property="og:type" content="website">
@@ -578,6 +578,12 @@ body{padding:14px 12px calc(104px + env(safe-area-inset-bottom))}.wrap{width:100
 @media(hover:none){.card:hover,.card:focus-within,.category-chip:hover,.favorite-tile:hover,.continue-tile:hover,.popular-tile:hover{transform:none}.card-link:after{opacity:0}.card:active{transform:scale(.985);border-color:var(--accent,#22d3ee)}}
 @media(prefers-reduced-motion:reduce){.achievement:not(.locked):before{animation:none}}
 
+/* v4.98 — catálogo: toque e foco */
+.toolbtn,.filter{min-height:44px}
+.smart-filters select{min-height:44px}
+.search-clear{width:44px;height:44px}
+.favbtn{min-width:44px;min-height:44px}
+.hidebtn{min-height:44px}
 </style>
 </head>
 <body>
@@ -587,7 +593,7 @@ body{padding:14px 12px calc(104px + env(safe-area-inset-bottom))}.wrap{width:100
     <span class="hero-kicker">ARCADE PESSOAL</span>
     <h1>Jogos do Jhon</h1>
     <p class="sub">🎮 Seu cantinho de diversão: escolha um jogo e comece a jogar no celular ou no PC.</p>
-    <div class="version"><span class="dot"></span> Versão <b>v4.97</b> · atualizado em <b>05/12/2026</b></div>
+    <div class="version"><span class="dot"></span> Versão <b>v4.98</b> · atualizado em <b>08/12/2026</b></div>
     <div class="home-hero-actions">
       <a class="primary-cta" href="#catalogStart">🎮 Explorar jogos <span aria-hidden="true">↓</span></a>
       <span class="hero-count" id="heroGameCount">jogos no catálogo</span>
@@ -608,7 +614,7 @@ body{padding:14px 12px calc(104px + env(safe-area-inset-bottom))}.wrap{width:100
         <span class="special-game-copy"><b>Mioquinha</b><small>Seu jogo da cobrinha</small></span>
         <span class="special-game-arrow" aria-hidden="true">↗</span>
       </a>
-      <a class="special-game-card" href="./games/tamagotchi-do-jhon.html?v=6.19" aria-label="Jogar Meu Bichinho Virtual">
+      <a class="special-game-card" href="./games/tamagotchi-do-jhon.html?v=6.20" aria-label="Jogar Meu Bichinho Virtual">
         <span class="special-game-icon" aria-hidden="true">🐾</span>
         <span class="special-game-copy"><b>Meu Bichinho Virtual</b><small>Cuide, brinque e acompanhe seu pet</small></span>
         <span class="special-game-arrow" aria-hidden="true">→</span>
@@ -626,7 +632,7 @@ body{padding:14px 12px calc(104px + env(safe-area-inset-bottom))}.wrap{width:100
   <section class="category-section" id="categorySection" data-home-section="categories" aria-label="Navegação por categoria">
     <div class="section-head"><div><h2>Explore por categoria</h2><p>Escolha um estilo e encontre seu próximo jogo — incluindo uma seleção de clássicos e jogos tranquilos.</p></div></div>
     <div class="category-nav" id="categoryNav" role="group" aria-label="Filtrar por categoria">
-<button type="button" class="category-chip active" data-filter="all" aria-pressed="true"><span class="cat-icon">🎮</span><span><b>Todos</b><small>47 jogos</small></span></button>
+<button type="button" class="category-chip active" data-filter="all" aria-pressed="true"><span class="cat-icon">🎮</span><span><b>Todos</b><small>57 jogos</small></span></button>
 <button type="button" class="category-chip" data-filter="senior" aria-pressed="false"><span class="cat-icon">🧓</span><span><b>Melhor Idade</b><small>Jogos tranquilos</small></span></button>
 <button type="button" class="category-chip" data-filter="board" aria-pressed="false"><span class="cat-icon">🎲</span><span><b>Tabuleiro</b><small>Jogos de mesa</small></span></button>
 <button type="button" class="category-chip" data-filter="cards" aria-pressed="false"><span class="cat-icon">🃏</span><span><b>Cartas</b><small>Paciência</small></span></button>
@@ -645,19 +651,19 @@ body{padding:14px 12px calc(104px + env(safe-area-inset-bottom))}.wrap{width:100
   <section class="menu-tools" id="toolsSection" data-home-section="tools" aria-label="Ferramentas do catálogo">
     <div class="search-shell">
       <input id="gameSearch" class="searchbox" type="search" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="searchSuggestions" aria-autocomplete="list" placeholder="🔎 Buscar jogo, estilo ou palavra..." autocomplete="off" inputmode="search" enterkeyhint="search" spellcheck="false" aria-label="Buscar jogos">
-      <button class="search-clear" id="searchClear" type="button" aria-label="Limpar busca">×</button>
+      <button class="search-clear" id="searchClear" type="button" aria-label="Limpar busca" title="Limpar busca">×</button>
       <div class="search-suggestions" id="searchSuggestions" role="listbox"></div>
     </div>
     <div class="toolbar" id="filters">
-      <button class="toolbtn" id="randomGame">🎲 Jogo aleatório</button>
-      <button class="toolbtn" id="viewToggle">▦ Grade</button>
-      <label class="sort-label" for="sortGames">Ordenar <select class="sort-control" id="sortGames"><option value="catalog">Recomendados</option><option value="popular">Mais jogados</option><option value="recent">Acessados recentemente</option><option value="az">Nome: A–Z</option><option value="least">Menos jogados</option></select></label>
-      <button class="toolbtn" id="installApp">📲 Instalar app</button>
-      <span class="catalog-count" id="resultsLabel" role="status" aria-live="polite" aria-atomic="true">51 de 51 jogos</span>
+      <button class="toolbtn" id="randomGame" type="button" aria-label="Abrir um jogo aleatório entre os jogos visíveis" title="Sorteia entre os jogos visíveis nos filtros atuais">🎲 Jogo aleatório</button>
+      <button class="toolbtn" id="viewToggle" type="button" aria-label="Alternar visualização do catálogo">▦ Grade</button>
+      <label class="sort-label" for="sortGames">Ordenar <select class="sort-control" id="sortGames" aria-label="Ordenar jogos"><option value="catalog">Recomendados</option><option value="popular">Mais jogados</option><option value="recent">Acessados recentemente</option><option value="az">Nome: A–Z</option><option value="least">Menos jogados</option></select></label>
+      <button class="toolbtn" id="installApp" type="button" aria-label="Instalar o catálogo como aplicativo">📲 Instalar app</button>
+      <span class="catalog-count" id="resultsLabel" role="status" aria-live="polite" aria-atomic="true">57 de 57 jogos</span>
     </div>
     <div class="smart-filters" id="smartFilters" aria-label="Filtros inteligentes">
       <label>⏱️ Tempo estimado
-        <select id="durationFilter">
+        <select id="durationFilter" aria-label="Filtrar por tempo estimado">
           <option value="">Qualquer duração</option>
           <option value="short">Até 5 min</option>
           <option value="medium">5 a 15 min</option>
@@ -665,7 +671,7 @@ body{padding:14px 12px calc(104px + env(safe-area-inset-bottom))}.wrap{width:100
         </select>
       </label>
       <label>🎯 Dificuldade
-        <select id="difficultyFilter">
+        <select id="difficultyFilter" aria-label="Filtrar por dificuldade">
           <option value="">Todas</option>
           <option value="easy">Fácil</option>
           <option value="medium">Média</option>
@@ -673,7 +679,7 @@ body{padding:14px 12px calc(104px + env(safe-area-inset-bottom))}.wrap{width:100
         </select>
       </label>
       <label>👥 Jogadores
-        <select id="playersFilter">
+        <select id="playersFilter" aria-label="Filtrar por número de jogadores">
           <option value="">Todos</option>
           <option value="solo">Solo / contra IA</option>
           <option value="multi">2 ou mais jogadores</option>
@@ -701,7 +707,7 @@ body{padding:14px 12px calc(104px + env(safe-area-inset-bottom))}.wrap{width:100
     </div>
 
     <div class="card" data-category="strategy" data-href="games/banco-imobiliario.html" style="--accent:#34d399;--glow:rgba(52,211,153,.20)">
-      <span class="tag new">v4.4</span>
+      <span class="tag new">v4.9</span>
       <span class="ico">🏠</span>
       <p class="name">Banco Imobiliário <em class="new">EDIÇÃO ESPECIAL</em></p>
       <p class="desc">Lance os dados, compre propriedades, cobre aluguel e construa casas e hotéis para vencer a IA.</p>
@@ -742,21 +748,21 @@ body{padding:14px 12px calc(104px + env(safe-area-inset-bottom))}.wrap{width:100
     </div>
 
     <div class="card" data-category="strategy" data-href="games/velha.html" style="--accent:#22d3ee;--glow:rgba(34,211,238,.20)">
-      <span class="tag">v1.2</span>
+      <span class="tag">v1.3</span>
       <span class="ico">⭕</span>
       <p class="name">Jogo da Velha</p>
       <p class="desc">Contra amigo ou contra a IA em três níveis.</p>
     </div>
 
     <div class="card" data-category="puzzle" data-href="games/campo-minado.html" style="--accent:#fbbf24;--glow:rgba(251,191,36,.20)">
-      <span class="tag">v1.2</span>
+      <span class="tag">v1.3</span>
       <span class="ico">💣</span>
       <p class="name">Campo Minado</p>
       <p class="desc">Abra as casas sem pisar nas minas. Primeiro clique é seguro.</p>
     </div>
 
     <div class="card" data-category="puzzle" data-href="games/forca.html" style="--accent:#fb7185;--glow:rgba(251,113,133,.20)">
-      <span class="tag">v2.4</span>
+      <span class="tag">v2.5</span>
       <span class="ico">🔤</span>
       <p class="name">Forca</p>
       <p class="desc">Escolha Português ou English antes de começar; palavras e dicas no idioma selecionado.</p>
@@ -777,42 +783,42 @@ body{padding:14px 12px calc(104px + env(safe-area-inset-bottom))}.wrap{width:100
     </div>
 
     <div class="card" data-category="arcade" data-href="games/voo-desafiador.html" style="--accent:#38bdf8;--glow:rgba(56,189,248,.20)">
-      <span class="tag new">v1.2</span>
+      <span class="tag new">v1.3</span>
       <span class="ico">🐦</span>
       <p class="name">Voo Desafiador</p>
       <p class="desc">Desvie dos obstáculos, pause o voo, controle o som e bata seu recorde.</p>
     </div>
 
     <div class="card" data-category="arcade" data-href="games/labirinto.html" style="--accent:#a78bfa;--glow:rgba(167,139,250,.20)">
-      <span class="tag new">v1.2</span>
+      <span class="tag new">v1.3</span>
       <span class="ico">👻</span>
       <p class="name">Labirinto Fantasma</p>
       <p class="desc">Explore mapas aleatórios, use poderes, pause a partida e escape dos fantasmas.</p>
     </div>
 
     <div class="card" data-category="puzzle" data-href="games/sudoku.html" style="--accent:#34d399;--glow:rgba(52,211,153,.20)">
-      <span class="tag new">v1.1</span>
+      <span class="tag new">v1.2</span>
       <span class="ico">🔢</span>
       <p class="name">Sudoku </p>
       <p class="desc">Complete a grade de 9×9. Escolha entre três níveis de dificuldade.</p>
     </div>
 
     <div class="card" data-category="strategy" data-href="games/xadrez.html" style="--accent:#fbbf24;--glow:rgba(251,191,36,.20)">
-      <span class="tag new">v1.1</span>
+      <span class="tag new">v1.2</span>
       <span class="ico">♟️</span>
       <p class="name">Xadrez </p>
       <p class="desc">Enfrente um amigo no mesmo dispositivo. Regras completas e histórico de jogadas.</p>
     </div>
 
     <div class="card" data-category="puzzle" data-href="games/palavras-cruzadas.html" style="--accent:#38bdf8;--glow:rgba(56,189,248,.20)">
-      <span class="tag new">v2.3</span>
+      <span class="tag new">v2.7</span>
       <span class="ico">🧩</span>
       <p class="name">Palavras Cruzadas</p>
       <p class="desc">16 palavras, níveis de dificuldade, pontuação, combos, conquistas e desafio diário.</p>
     </div>
 
     <div class="card" data-category="arcade" data-href="games/stop.html" style="--accent:#facc15;--glow:rgba(250,204,21,.20)">
-      <span class="tag new">v1.1</span>
+      <span class="tag new">v1.2</span>
       <span class="ico">🛑</span>
       <p class="name">STOP! </p>
       <p class="desc">Toque em Começar a Jogar ou Partida Rápida. Complete as categorias com a letra sorteada.</p>
@@ -826,21 +832,21 @@ body{padding:14px 12px calc(104px + env(safe-area-inset-bottom))}.wrap{width:100
     </div>
 
     <div class="card" data-category="strategy" data-href="games/domino.html" style="--accent:#f59e0b;--glow:rgba(245,158,11,.20)"><span class="tag new">v1.1</span><span class="ico">🁣</span><p class="name">Dominó </p><p class="desc">Encaixe suas peças, bloqueie a IA e tente ser o primeiro a ficar sem pedras.</p></div>
-    <div class="card" data-category="puzzle" data-href="games/paciencia.html" style="--accent:#fb7185;--glow:rgba(251,113,133,.20)"><span class="tag new">v1.1</span><span class="ico">🃏</span><p class="name">Paciência </p><p class="desc">Organize as cartas em sequência, alterne as cores e complete os quatro naipes.</p></div>
+    <div class="card" data-category="cards" data-href="games/paciencia.html" style="--accent:#fb7185;--glow:rgba(251,113,133,.20)"><span class="tag new">v1.1</span><span class="ico">🃏</span><p class="name">Paciência </p><p class="desc">Organize as cartas em sequência, alterne as cores e complete os quatro naipes.</p></div>
     <div class="card" data-category="arcade" data-href="games/pinball.html" style="--accent:#fbbf24;--glow:rgba(251,191,36,.20)"><span class="tag new">v1.1</span><span class="ico">🎱</span><p class="name">Pinball Neon </p><p class="desc">Acione as palhetas, acerte os alvos e tente bater seu recorde.</p></div>
-    <div class="card" data-category="arcade" data-href="games/sinuca.html" style="--accent:#2dd4bf;--glow:rgba(45,212,191,.20)"><span class="tag new">v1.0</span><span class="ico">🎱</span><p class="name">Sinuca 8-Ball </p><p class="desc">Mire com o taco, controle a força e encaçape suas bolas antes da preta.</p></div>
+    <div class="card" data-category="arcade" data-href="games/sinuca.html" style="--accent:#2dd4bf;--glow:rgba(45,212,191,.20)"><span class="tag new">v1.4</span><span class="ico">🎱</span><p class="name">Sinuca 8-Ball </p><p class="desc">Mire com o taco, controle a força e encaçape suas bolas antes da preta.</p></div>
     <div class="card" data-category="arcade" data-href="games/bubble-shooter.html" style="--accent:#a78bfa;--glow:rgba(167,139,250,.20)"><span class="tag new">v1.11</span><span class="ico">🫧</span><p class="name">Bubble Shooter </p><p class="desc">Mire, combine três bolhas da mesma cor e limpe o campo.</p></div>
     <div class="card" data-category="puzzle" data-href="games/mastermind.html" style="--accent:#22d3ee;--glow:rgba(34,211,238,.20)"><span class="tag new">v1.2</span><span class="ico">🧠</span><p class="name">Mastermind </p><p class="desc">Descubra o código secreto usando lógica, dedução e pistas de cores.</p></div>
     <div class="card" data-category="puzzle" data-href="games/quebra-cabeca.html" style="--accent:#a78bfa;--glow:rgba(167,139,250,.20)"><span class="tag new">v1.0</span><span class="ico">🧩</span><p class="name">Quebra-Cabeça </p><p class="desc">Monte imagens em três dificuldades, com cronômetro e recordes.</p></div>
     <div class="card" data-category="arcade" data-href="games/acerte-toupeira.html" style="--accent:#84cc16;--glow:rgba(132,204,22,.20)"><span class="tag new">v1.1</span><span class="ico">🔨</span><p class="name">Acerte a Toupeira </p><p class="desc">Teste seus reflexos e acerte as toupeiras antes que desapareçam.</p></div>
     <div class="card" data-category="arcade" data-href="games/quebra-blocos.html" style="--accent:#38bdf8;--glow:rgba(56,189,248,.20)"><span class="tag new">v1.2</span><span class="ico">🧱</span><p class="name">Quebra-Blocos </p><p class="desc">Rebata a bolinha, destrua blocos e avance por fases cada vez mais desafiadoras.</p></div>
     <div class="card" data-category="memoria" data-href="games/sequencia-cores.html" style="--accent:#a78bfa;--glow:rgba(167,139,250,.20)"><span class="tag new">v1.0</span><span class="ico">🌈</span><p class="name">Sequência de Cores </p><p class="desc">Treine a memória observando e repetindo sequências de cores cada vez maiores.</p></div>
-<div class="card" data-category="simulacao" data-href="games/tamagotchi-do-jhon.html?v=6.19" style="--accent:#f9a8d4;--glow:rgba(249,168,212,.20)"><span class="tag new">v6.19</span><span class="ico">🐾</span><p class="name">Meu Bichinho Virtual </p><p class="desc">Adote um cachorro ou gato, alimente, dê banho, carinho e acompanhe seu crescimento.</p></div>
-        <div class="card" data-category="simulacao" data-href="games/fazenda-do-jhon.html" style="--accent:#86efac;--glow:rgba(134,239,172,.20)"><span class="tag new">v1.1</span><span class="ico">🌾</span><p class="name">Fazenda do Jhon </p><p class="desc">Plante sementes, espere crescer, colha, venda e expanda sua fazenda.</p></div>
+<div class="card" data-category="simulacao" data-href="games/tamagotchi-do-jhon.html?v=6.19" style="--accent:#f9a8d4;--glow:rgba(249,168,212,.20)"><span class="tag new">v6.20</span><span class="ico">🐾</span><p class="name">Meu Bichinho Virtual </p><p class="desc">Adote um cachorro ou gato, alimente, dê banho, carinho e acompanhe seu crescimento.</p></div>
+        <div class="card" data-category="simulacao" data-href="games/fazenda-do-jhon.html" style="--accent:#86efac;--glow:rgba(134,239,172,.20)"><span class="tag new">v2.4</span><span class="ico">🌾</span><p class="name">Fazenda do Jhon </p><p class="desc">Plante sementes, espere crescer, colha, venda e expanda sua fazenda.</p></div>
     <div class="card" data-category="esportes" data-href="games/pingue-pongue.html" style="--accent:#67e8f9;--glow:rgba(103,232,249,.20)"><span class="tag new">v1.0</span><span class="ico">🏓</span><p class="name">Pingue-Pongue </p><p class="desc">Enfrente o computador em partidas de tênis de mesa com três dificuldades.</p></div>
 <div class="card" data-category="action" data-href="games/arena-de-lutadores.html?v=1.1" style="--accent:#e879f9;--glow:rgba(232,121,249,.20)"><span class="tag new">v1.1</span><span class="ico">🥊</span><p class="name">Arena de Lutadores </p><p class="desc">Enfrente a CPU em combates de rounds, use socos, chutes, saltos e defesa.</p></div>
 <div class="card" data-category="simulacao" data-href="games/casa-dos-gatinhos.html?v=1.10" style="--accent:#f9a8d4;--glow:rgba(249,168,212,.20)"><span class="tag new">v1.10</span><span class="ico">🏡</span><p class="name">Casa dos Gatinhos </p><p class="desc">Personalize seu gatinho, passeie pela vizinhança, receba presentinhos, cuide de arranhões e ouça música e miados.</p></div>
-<div class="card" data-category="memoria" data-href="games/memoria-felina.html?v=1.2" style="--accent:#a5f3fc;--glow:rgba(165,243,252,.20)"><span class="tag new">v1.0</span><span class="ico">🧠</span><p class="name">Memória Felina </p><p class="desc">Encontre pares de gatinhos em três dificuldades e bata seu recorde de movimentos.</p></div>
+<div class="card" data-category="memoria" data-href="games/memoria-felina.html?v=1.2" style="--accent:#a5f3fc;--glow:rgba(165,243,252,.20)"><span class="tag new">v1.2</span><span class="ico">🧠</span><p class="name">Memória Felina </p><p class="desc">Encontre pares de gatinhos em três dificuldades e bata seu recorde de movimentos.</p></div>
 <div class="card" data-category="puzzle" data-href="games/labirinto-do-gatinho.html?v=1.2" style="--accent:#86efac;--glow:rgba(134,239,172,.20)"><span class="tag new">v1.2</span><span class="ico">🐾</span><p class="name">Labirinto do Gatinho </p><p class="desc">Guie o gatinho até o pote de comida em labirintos cada vez mais desafiadores.</p></div>
     <div class="card" data-category="arcade" data-href="games/travessia-maluca.html" style="--accent:#34d399;--glow:rgba(52,211,153,.20)"><span class="tag new">v1.2</span><span class="ico">🐸</span><p class="name">Travessia Maluca </p><p class="desc">Atravesse pistas e rios sem ser atingido. Leve o sapinho até as chegadas.</p></div>
     <div class="card" data-category="puzzle" data-href="games/resta-um.html" style="--accent:#38bdf8;--glow:rgba(56,189,248,.20)"><span class="tag new">v1.1</span><span class="ico">🔵</span><p class="name">Resta Um </p><p class="desc">Salte sobre as peças vizinhas até deixar apenas uma no tabuleiro.</p></div>
@@ -861,7 +867,7 @@ body{padding:14px 12px calc(104px + env(safe-area-inset-bottom))}.wrap{width:100
     <div class="card" data-category="arcade" data-href="games/arkanoid.html" style="--accent:#fbbf24;--glow:rgba(251,191,36,.20)"><span class="tag new">v1.4</span><span class="ico">🧱</span><p class="name">Arkanoid </p><p class="desc">Rebata a bolinha, destrua os blocos e avance por fases cada vez mais rápidas.</p></div>
     <div class="card" data-category="action" data-href="games/corte-frutas.html" style="--accent:#fb7185;--glow:rgba(251,113,133,.20)"><span class="tag new">v1.2</span><span class="ico">🍉</span><p class="name">Corte de Frutas </p><p class="desc">Corte frutas em sequência, acumule pontos e desvie das bombas.</p></div>
     <div class="card" data-category="arcade" data-href="games/salto-infinito.html" style="--accent:#a78bfa;--glow:rgba(167,139,250,.20)"><span class="tag new">v1.3</span><span class="ico">🦘</span><p class="name">Salto Infinito </p><p class="desc">Pule automaticamente entre plataformas e tente alcançar uma altura recorde.</p></div>
-    <div class="card" data-category="action" data-href="games/arena-bombas.html" style="--accent:#f97316;--glow:rgba(249,115,22,.20)"><span class="tag new">v1.1</span><span class="ico">💣</span><p class="name">Arena de Bombas </p><p class="desc">Plante bombas, abra caminho nas caixas e elimine os robôs inimigos.</p></div>
+    <div class="card" data-category="action" data-href="games/arena-bombas.html" style="--accent:#f97316;--glow:rgba(249,115,22,.20)"><span class="tag new">v1.2</span><span class="ico">💣</span><p class="name">Arena de Bombas </p><p class="desc">Plante bombas, abra caminho nas caixas e elimine os robôs inimigos.</p></div>
     <div class="card" data-category="arcade" data-href="games/ritmo-neon.html" style="--accent:#e879f9;--glow:rgba(232,121,249,.20)"><span class="tag new">v1.3</span><span class="ico">🎵</span><p class="name">Ritmo Neon </p><p class="desc">Use D, F, J e K — ou toque nas colunas — para acertar as notas na linha de marcação e aumentar seu combo.</p></div>
     <div class="card" data-category="action" data-href="games/arena-tanques.html" style="--accent:#22d3ee;--glow:rgba(34,211,238,.20)"><span class="tag new">v3.4</span><span class="ico">🛡️</span><p class="name">Arena de Tanques </p><p class="desc">Enfrente grupos maiores de inimigos, sobreviva às ondas e derrote chefes.</p></div>
   </div>
@@ -1041,7 +1047,7 @@ const save=()=>{
  }
 };
 const names=cards.map(c=>({href:c.dataset.href,name:c.querySelector('.name').textContent.replace('NOVO','').trim(),icon:c.querySelector('.ico').textContent,cat:c.dataset.category||'arcade'}));
-const categories={puzzle:'🧠 Puzzle',action:'⚡ Ação',arcade:'🕹️ Arcade',strategy:'♟️ Estratégia',racing:'🏎️ Corrida',classics:'🧓 Melhor Idade',senior:'🧓 Melhor Idade',board:'🎲 Tabuleiro',cards:'🃏 Cartas',favorites:'⭐ Favoritos'};
+const categories={puzzle:'🧠 Puzzle',action:'⚡ Ação',arcade:'🕹️ Arcade',strategy:'♟️ Estratégia',racing:'🏎️ Corrida',classics:'🧓 Melhor Idade',senior:'🧓 Melhor Idade',board:'🎲 Tabuleiro',cards:'🃏 Cartas',favorites:'⭐ Favoritos',simulacao:'🐾 Simulação',memoria:'🧠 Memória',esportes:'🏓 Esportes'};
 const classics=new Set(['games/2048.html','games/memoria.html','games/velha.html','games/campo-minado.html','games/forca.html','games/sudoku.html','games/xadrez.html','games/palavras-cruzadas.html','games/stop.html','games/domino.html','games/paciencia.html','games/resta-um.html','games/conecte-pontos.html','games/acerte-numero.html','games/detetive.html','games/banco-imobiliario.html','games/caca-palavras.html','games/torre-hanoi.html','games/damas.html','games/ludo.html','games/reversi.html','games/mancala.html']);
 const boardGames=new Set(['games/batalha-naval.html','games/banco-imobiliario.html','games/detetive.html','games/xadrez.html','games/domino.html','games/conecte-pontos.html','games/resta-um.html','games/damas.html','games/ludo.html']);
 const cardGames=new Set(['games/paciencia.html']);
@@ -1128,7 +1134,7 @@ function refreshCardMeta(){
  cards.forEach(card=>{
   const href=card.dataset.href,g=names.find(x=>x.href===href),isFav=p.favs.includes(href);
   const fav=card.querySelector('.favbtn'),meta=card.querySelector('.card-meta');
-  if(fav){fav.textContent=isFav?'⭐':'☆';fav.classList.toggle('on',isFav);fav.title=isFav?'Remover dos favoritos':'Adicionar aos favoritos';fav.setAttribute('aria-label',fav.title)}
+  if(fav){fav.textContent=isFav?'⭐':'☆';fav.classList.toggle('on',isFav);fav.title=isFav?'Remover dos favoritos':'Adicionar aos favoritos';fav.setAttribute('aria-label',fav.title+(g?': '+g.name:''));fav.setAttribute('aria-pressed',String(isFav))}
   const details=getGameMeta(g);
   if(meta)meta.innerHTML='<span class="meta-pill">⏱ '+META_LABELS.duration[details.duration]+'</span><span class="meta-pill">'+META_LABELS.difficulty[details.difficulty]+'</span><span class="meta-pill">'+(details.players==='multi'?'👥 2+ jogadores':'👤 1 jogador')+'</span>'+(isFav?'<span class="meta-pill">⭐ Favorito</span>':'');
  });
@@ -1179,10 +1185,11 @@ function renderFavorites(){
  });
 }
 function normalizeText(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function matchesQuery(hay,q){return !q||q.split(/\s+/).filter(Boolean).every(t=>hay.includes(t))}
 function getMatches(query){
  const q=normalizeText(query);if(!q)return [];
  return cards.map(c=>({card:c,game:names.find(g=>g.href===c.dataset.href),hay:normalizeText(c.innerText+' '+(categories[c.dataset.category]||''))}))
-  .filter(x=>x.game&&x.hay.includes(q)).slice(0,6);
+  .filter(x=>x.game&&matchesQuery(x.hay,q)).slice(0,6);
 }
 let activeSuggestionIndex=-1;
 function closeSuggestions(){
@@ -1289,7 +1296,7 @@ function renderCards(){
   const matches=!isHidden&&(filter==='all'||(filter==='favorites'&&p.favs.includes(href))||((filter==='senior'||filter==='classics')&&classics.has(href))||(filter==='board'&&boardGames.has(href))||(filter==='cards'&&cardGames.has(href))||(['puzzle','strategy','arcade','action','racing'].includes(filter)&&cat===filter));
   const smart=getSmartFilterValues(),game=names.find(g=>g.href===href),meta=getGameMeta(game);
   const smartMatches=(!smart.duration||meta.duration===smart.duration)&&(!smart.difficulty||meta.difficulty===smart.difficulty)&&(!smart.players||meta.players===smart.players);
-  const ok=matches&&smartMatches&&(!q||hay.includes(q));c.style.display=ok?'':'none';if(ok)shown++;
+  const ok=matches&&smartMatches&&matchesQuery(hay,q);c.style.display=ok?'':'none';if(ok)shown++;
  });
  const ordered=cards.slice().sort((a,b)=>{
   const ah=a.dataset.href,bh=b.dataset.href;
@@ -1455,7 +1462,7 @@ cards.forEach(card=>{
  const href=card.dataset.href,g=names.find(x=>x.href===href);
  const cover=document.createElement('div');cover.className='game-cover cover-'+g.cat;cover.setAttribute('aria-hidden','true');
  const iconNode=card.querySelector('.ico');if(iconNode)cover.appendChild(iconNode);
-  const catLabel=document.createElement('span');catLabel.className='cover-category';catLabel.textContent=({puzzle:'Puzzle',strategy:'Estratégia',arcade:'Arcade',action:'Ação',racing:'Corrida',senior:'Clássico',board:'Tabuleiro',cards:'Cartas'})[g.cat]||'Arcade';cover.appendChild(catLabel);
+  const catLabel=document.createElement('span');catLabel.className='cover-category';catLabel.textContent=({puzzle:'Puzzle',strategy:'Estratégia',arcade:'Arcade',action:'Ação',racing:'Corrida',senior:'Clássico',board:'Tabuleiro',cards:'Cartas',simulacao:'Simulação',memoria:'Memória',esportes:'Esportes'})[g.cat]||'Arcade';cover.appendChild(catLabel);
  const tagNode=card.querySelector('.tag');card.insertBefore(cover,tagNode||card.firstChild);
  const link=document.createElement('a');link.className='card-link';link.href=href;link.setAttribute('aria-label','Abrir '+g.name);
  [...card.children].filter(node=>!node.classList.contains('favbtn')&&!node.classList.contains('card-meta')).forEach(node=>link.appendChild(node));
@@ -1481,11 +1488,11 @@ document.getElementById('searchClear').addEventListener('click',()=>{searchInput
 ['durationFilter','difficultyFilter','playersFilter'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{renderCards();playUi()}));
 document.getElementById('clearSmartFilters').addEventListener('click',()=>{['durationFilter','difficultyFilter','playersFilter'].forEach(id=>document.getElementById(id).value='');renderCards();playUi()});
 searchInput.addEventListener('keydown',e=>{if(e.key==='Escape'){searchInput.value='';renderCards();renderSuggestions();searchInput.focus()}});
-document.getElementById('emptyReset').addEventListener('click',()=>{filter='all';searchInput.value='';renderCategoryNav();renderCards();renderSuggestions();searchInput.focus()});
+document.getElementById('emptyReset').addEventListener('click',()=>{filter='all';searchInput.value='';['durationFilter','difficultyFilter','playersFilter'].forEach(id=>document.getElementById(id).value='');renderCategoryNav();renderCards();renderSuggestions();searchInput.focus()});
 document.addEventListener('click',e=>{if(!e.target.closest('.search-shell'))closeSuggestions()});
 document.getElementById('seeAllFavorites').addEventListener('click',()=>{filter='favorites';renderCards();document.getElementById('playerPanel').open=true;document.getElementById('favoriteSection').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;renderCards();playUi()}));
-document.getElementById('randomGame').addEventListener('click',()=>{const visible=cards.filter(c=>c.style.display!=='none'),pool=visible.length?visible:cards;launch(pool[Math.floor(Math.random()*pool.length)].dataset.href)});
+document.getElementById('randomGame').addEventListener('click',()=>{const visible=cards.filter(c=>c.style.display!=='none');if(!visible.length){document.getElementById('emptyReset').focus();return}launch(visible[Math.floor(Math.random()*visible.length)].dataset.href)});
 document.getElementById('showPopular').addEventListener('click',()=>{
  sortMode='popular';try{localStorage.setItem(SORT_KEY,sortMode)}catch(error){}
  filter='all';searchInput.value='';renderCategoryNav();renderCards();document.getElementById('catalogStart').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});playUi();
