@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#080d1a">
-<title>Arena de Tanques · Jogos do Jhon · v3.4</title>
+<title>Arena de Tanques · Jogos do Jhon · v3.5</title>
 <style>
 :root{color-scheme:dark;--bg:#080d1a;--panel:#132139;--line:#30445f;--txt:#edf5ff;--muted:#9fb0c8;--cyan:#22d3ee;--green:#34d399;--red:#fb7185}
 *{box-sizing:border-box}body{margin:0;padding:14px;background:radial-gradient(900px 450px at 10% 0,#12334a,transparent 65%),radial-gradient(750px 430px at 100% 0,#291a4b,transparent 65%),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,sans-serif;display:flex;justify-content:center}
@@ -15,15 +15,16 @@ button,select{font:inherit}.btn,select{border:1px solid #35506d;background:#1729
 .hudline{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin:8px}.message{text-align:center;color:#a5f3fc;font-weight:800;min-height:24px;margin:7px}
 .boss-wrap{display:none;max-width:560px;margin:8px auto 3px}.boss-wrap.show{display:block}.boss-title{display:flex;justify-content:space-between;color:#fecaca;font-size:10px;font-weight:800;margin-bottom:4px}.bar{height:8px;border-radius:20px;background:#341b2b;overflow:hidden;border:1px solid #74344b}.bar span{display:block;height:100%;width:100%;background:linear-gradient(90deg,#fb7185,#f59e0b);transition:width .12s}
 .wave-progress{max-width:560px;height:4px;margin:8px auto;background:#071321;border-radius:8px;overflow:hidden}.wave-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#22d3ee,#a78bfa);transition:width .2s}
-.mobile{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px;margin:12px auto}.pad{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,43px);gap:4px;justify-content:center;align-content:center}.pad button{min-height:42px;font-size:17px;padding:4px}.pad [data-dir=up]{grid-column:2;grid-row:1}.pad [data-dir=left]{grid-column:1;grid-row:2}.pad [data-dir=down]{grid-column:2;grid-row:2}.pad [data-dir=right]{grid-column:3;grid-row:2}.firepad{display:flex;align-items:center;justify-content:center}.firepad button{width:100%;max-width:165px;min-height:98px;background:linear-gradient(145deg,#78334a,#3f1c32);border-color:#d06b8d;font-size:14px;box-shadow:inset 0 1px #ffffff26,0 5px 15px #0005}.firepad button.held{filter:brightness(1.35);transform:scale(.97)}
+.mobile{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px;margin:12px auto}.pad{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,48px);gap:4px;justify-content:center;align-content:center}.pad button{min-height:44px;font-size:17px;padding:4px}.pad [data-dir=up]{grid-column:2;grid-row:1}.pad [data-dir=left]{grid-column:1;grid-row:2}.pad [data-dir=down]{grid-column:2;grid-row:2}.pad [data-dir=right]{grid-column:3;grid-row:2}.firepad{display:flex;align-items:center;justify-content:center}.firepad button{width:100%;max-width:165px;min-height:98px;background:linear-gradient(145deg,#78334a,#3f1c32);border-color:#d06b8d;font-size:14px;box-shadow:inset 0 1px #ffffff26,0 5px 15px #0005}.firepad button.held{filter:brightness(1.35);transform:scale(.97)}
 .note{text-align:center;color:var(--muted);font-size:11px;line-height:1.5}.legend{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;font-size:11px;color:var(--muted)}
-@media(max-width:560px){body{padding:8px}.panel{padding:8px}.mobile{gap:4px}.pad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,42px)}.stat{min-width:60px;padding:6px}.stat b{font-size:16px}.btn{padding:8px 9px}.settings{gap:6px}.settings label{width:100%;justify-content:center}}
+body{overscroll-behavior-y:none}.back{display:inline-flex;align-items:center;min-height:44px}.btn,select{min-height:44px}.pad button,.firepad button{touch-action:none;-webkit-touch-callout:none}button:focus-visible,select:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+@media(max-width:560px){body{padding:8px}.panel{padding:8px}.mobile{gap:4px}.pad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px)}.stat{min-width:60px;padding:6px}.stat b{font-size:16px}.btn{padding:8px 9px}.settings{gap:6px}.settings label{width:100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main class="wrap">
-<header><div class="brand"><span class="emoji">🛡️</span><div><h1>Arena de Tanques</h1><p>Combate tático: mire, dispare, desvie e sobreviva às ondas.</p><span class="ver">Jogos do Jhon · v3.4</span></div></div><a class="back" href="../index.html">← Catálogo</a></header>
+<header><div class="brand"><span class="emoji">🛡️</span><div><h1>Arena de Tanques</h1><p>Combate tático: mire, dispare, desvie e sobreviva às ondas.</p><span class="ver">Jogos do Jhon · v3.5</span></div></div><a class="back" href="../index.html">← Catálogo</a></header>
 <section class="panel">
 <div class="toolbar">
 <div class="stat"><b id="score">0</b><small>PONTOS</small></div><div class="stat"><b id="lives">3</b><small>VIDAS</small></div><div class="stat"><b id="wave">1</b><small>ONDA</small></div><div class="stat"><b id="kills">0</b><small>ELIMINADOS</small></div><div class="stat"><b id="spawnLeft">0</b><small>INIMIGOS RESTANTES</small></div><div class="stat"><b id="record">0</b><small>RECORDE</small></div><div class="stat"><b id="time">00:00</b><small>TEMPO</small></div>
@@ -31,29 +32,33 @@ button,select{font:inherit}.btn,select{border:1px solid #35506d;background:#1729
 <div class="settings">
 <label>Modo <select id="mode"><option value="survival">Sobrevivência</option><option value="timed">Contra o relógio · 3 min</option><option value="boss">Desafio de chefes</option></select></label>
 <label>Dificuldade <select id="difficulty"><option value="easy">Fácil</option><option value="normal" selected>Normal</option><option value="hard">Difícil</option></select></label>
-<button class="btn primary" id="start">▶ Iniciar partida</button><button class="btn" id="pause">Ⅱ Pausar</button><button class="btn" id="restart">↻ Reiniciar</button><button class="btn" id="sound">🔊 Som ligado</button>
+<button class="btn primary" id="start">▶ Iniciar partida</button><button class="btn" id="pause" aria-pressed="false" disabled>Ⅱ Pausar</button><button class="btn" id="restart">↻ Reiniciar</button><button class="btn" id="sound" aria-pressed="true">🔊 Som ligado</button>
 </div>
-<div class="game"><canvas id="c" width="560" height="430" aria-label="Arena de batalha de tanques"></canvas>
-<div class="overlay show" id="overlay"><div class="overlay-card"><h2 id="overlayTitle">Pronto para a batalha?</h2><p id="overlayText">PC: WASD/setas para dirigir, mouse para mirar e clique ou espaço para atirar. Celular: use as setas, toque na arena para mirar e segure o botão de tiro.</p><button class="btn primary" id="overlayStart">Começar</button></div></div>
+<div class="game"><canvas id="c" width="560" height="430" tabindex="0" role="img" aria-label="Arena de batalha de tanques. Use WASD ou setas para mover, mouse para mirar e espaço ou clique para atirar. P pausa, M alterna o som."></canvas>
+<div class="overlay show" id="overlay" role="dialog" aria-modal="true" aria-labelledby="overlayTitle" aria-describedby="overlayText"><div class="overlay-card"><h2 id="overlayTitle">Pronto para a batalha?</h2><p id="overlayText">PC: WASD/setas para dirigir, mouse para mirar e clique ou espaço para atirar. Celular: use as setas, toque na arena para mirar e segure o botão de tiro.</p><button class="btn primary" id="overlayStart">Começar</button></div></div>
 </div>
-<div class="boss-wrap" id="bossWrap"><div class="boss-title"><span>👑 VIDA DO CHEFE</span><span id="bossHpText">100%</span></div><div class="bar"><span id="bossHp"></span></div></div>
-<div class="wave-progress"><span id="waveProgress"></span></div>
+<div class="boss-wrap" id="bossWrap"><div class="boss-title"><span>👑 VIDA DO CHEFE</span><span id="bossHpText">100%</span></div><div class="bar" id="bossBar" role="progressbar" aria-label="Vida do chefe" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span id="bossHp"></span></div></div>
+<div class="wave-progress" id="waveProgressWrap" role="progressbar" aria-label="Progresso da onda" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="waveProgress"></span></div>
 <div class="hudline"><span>🟦 Seu tanque</span><span>🟥 Inimigo comum</span><span>🟨 Tanque rápido</span><span>👑 Chefe</span><span>🧱 Obstáculo bloqueia tiros</span></div>
 <div class="mobile">
-<div class="pad"><button class="btn" data-dir="up" aria-label="Mover para cima">▲</button><button class="btn" data-dir="left" aria-label="Mover para esquerda">◀</button><button class="btn" data-dir="down" aria-label="Mover para baixo">▼</button><button class="btn" data-dir="right" aria-label="Mover para direita">▶</button></div>
-<div class="firepad"><button class="btn" id="mobileFire">🔥<br>SEGURE PARA ATIRAR</button></div>
+<div class="pad" role="group" aria-label="Controles de movimento"><button class="btn" data-dir="up" aria-label="Mover para cima">▲</button><button class="btn" data-dir="left" aria-label="Mover para esquerda">◀</button><button class="btn" data-dir="down" aria-label="Mover para baixo">▼</button><button class="btn" data-dir="right" aria-label="Mover para direita">▶</button></div>
+<div class="firepad"><button class="btn" id="mobileFire" aria-label="Segurar para atirar" aria-pressed="false">🔥<br>SEGURE PARA ATIRAR</button></div>
 </div>
-<p class="message" id="msg">Clique em Iniciar para jogar. Clique e segure na arena para mirar e disparar.</p>
+<p class="message" id="msg" aria-live="polite" aria-atomic="true">Clique em Iniciar para jogar. Clique e segure na arena para mirar e disparar.</p>
 <p class="note">A cada 5 ondas aparece um chefe. Colete ❤️ vida, 🛡️ escudo, ⚡ velocidade e 💥 tiro triplo. Seus recordes ficam salvos neste navegador.</p>
 </section>
 </main>
 <script>
 (()=>{'use strict';
 const canvas=document.getElementById('c'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id),W=560,H=430,CELL=28,COLS=20,ROWS=15;
-let player=null,enemies=[],bullets=[],enemyBullets=[],blocks=[],pickups=[],particles=[],rings=[],keys={},score=0,lives=3,wave=1,kills=0,playing=false,paused=false,raf=0,last=0,spawnClock=0,shotClock=0,elapsed=0,mode='survival',difficulty='normal',aim={x:280,y:100},aimActive=false,pointerFire=false,pointerId=null,keyFire=false,firePointers=new Set(),shield=0,speedBoost=0,triple=0,normalSpawnRemaining=0,bossSpawned=false,bossDefeated=false,remaining=180,shake=0,soundEnabled=true,audioCtx=null,waveQuota=0;
+let player=null,enemies=[],bullets=[],enemyBullets=[],blocks=[],pickups=[],particles=[],rings=[],keys={},score=0,lives=3,wave=1,kills=0,playing=false,paused=false,raf=0,last=0,spawnClock=0,shotClock=0,elapsed=0,mode='survival',difficulty='normal',aim={x:280,y:100},aimActive=false,pointerFire=false,pointerId=null,keyFire=false,firePointers=new Set(),shield=0,speedBoost=0,triple=0,normalSpawnRemaining=0,bossSpawned=false,bossDefeated=false,remaining=180,shake=0,soundEnabled=true,audioCtx=null,waveQuota=0,recordAtStart=0;
+const touchDirs=new Set(),padPointers=new Map(),reducedMotion=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 const recordsKey='tankArenaRecordsV3';
-let records={};try{records=JSON.parse(localStorage.getItem(recordsKey)||'{}')}catch(e){}
+let records={};try{const parsed=JSON.parse(localStorage.getItem(recordsKey)||'{}');if(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))records=parsed}catch(e){}
 try{soundEnabled=localStorage.getItem('tankArenaSound')!=='off'}catch(e){}
+const prefsKey='tankArenaPrefsV1';
+try{const prefs=JSON.parse(localStorage.getItem(prefsKey)||'{}');if(['survival','timed','boss'].includes(prefs.mode))mode=prefs.mode;if(['easy','normal','hard'].includes(prefs.difficulty))difficulty=prefs.difficulty}catch(e){}
+function savePrefs(){try{localStorage.setItem(prefsKey,JSON.stringify({mode:$('mode').value,difficulty:$('difficulty').value}))}catch(e){}}
 const diff={easy:{enemySpeed:.76,enemyFire:2.35,limit:5,spawn:.52},normal:{enemySpeed:.96,enemyFire:1.85,limit:7,spawn:.39},hard:{enemySpeed:1.18,enemyFire:1.4,limit:9,spawn:.29}};
 const maps=[
 [{x:92,y:112,w:94,h:28},{x:374,y:112,w:94,h:28},{x:236,y:207,w:88,h:28},{x:92,y:293,w:58,h:28},{x:410,y:293,w:58,h:28}],
@@ -61,22 +66,26 @@ const maps=[
 [{x:130,y:100,w:110,h:28},{x:320,y:100,w:110,h:28},{x:130,y:300,w:110,h:28},{x:320,y:300,w:110,h:28},{x:264,y:185,w:32,h:60}]
 ];
 function beep(freq=440,duration=.07,type='sine',volume=.025){if(!soundEnabled)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioCtx=audioCtx||new AC();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(freq,audioCtx.currentTime);g.gain.setValueAtTime(volume,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration)}catch(e){}}
-function soundButton(){ $('sound').textContent=soundEnabled?'🔊 Som ligado':'🔇 Som desligado'}
+function soundButton(){ $('sound').textContent=soundEnabled?'🔊 Som ligado':'🔇 Som desligado';$('sound').setAttribute('aria-pressed',String(soundEnabled))}
+function syncPauseButton(){const b=$('pause');b.textContent=paused?'▶ Continuar':'Ⅱ Pausar';b.setAttribute('aria-pressed',String(paused));b.disabled=!playing}
+function clearInputs(){keys={};touchDirs.clear();padPointers.clear();pointerFire=false;pointerId=null;keyFire=false;firePointers.clear();fireButtonDown=false;const f=$('mobileFire');f.classList.remove('held');f.setAttribute('aria-pressed','false')}
+function toggleSound(){soundEnabled=!soundEnabled;try{localStorage.setItem('tankArenaSound',soundEnabled?'on':'off')}catch(e){}soundButton();if(soundEnabled)beep(600,.08,'sine')}
 function keyRecord(){return mode+'_'+difficulty}
 function format(t){const n=Math.max(0,Math.floor(t));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
 function say(t){$('msg').textContent=t}
 function updateHud(){
  $('score').textContent=score;$('lives').textContent=lives;$('wave').textContent=wave;$('kills').textContent=kills;$('time').textContent=mode==='timed'?format(remaining):format(elapsed);$('spawnLeft').textContent=normalSpawnRemaining+enemies.length;
+ if(playing&&score>((records[keyRecord()]||{}).score||0)){const old=records[keyRecord()]||{};records[keyRecord()]={score:score,wave:Math.max(wave,old.wave||0),kills:Math.max(kills,old.kills||0)};try{localStorage.setItem(recordsKey,JSON.stringify(records))}catch(e){}}
  const rec=records[keyRecord()]||{score:0};$('record').textContent=rec.score||0;
  const boss=enemies.find(e=>e.boss);$('bossWrap').classList.toggle('show',!!boss);
- if(boss){$('bossHp').style.width=(100*Math.max(0,boss.hp/boss.maxHp))+'%';$('bossHpText').textContent=Math.ceil(100*boss.hp/boss.maxHp)+'%'}
- $('waveProgress').style.width=waveQuota?Math.min(100,100*(waveQuota-normalSpawnRemaining)/waveQuota)+'%':'100%';
+ if(boss){$('bossHp').style.width=(100*Math.max(0,boss.hp/boss.maxHp))+'%';$('bossHpText').textContent=Math.ceil(100*boss.hp/boss.maxHp)+'%';$('bossBar').setAttribute('aria-valuenow',String(Math.max(0,Math.ceil(100*boss.hp/boss.maxHp))))}
+ const wavePct=waveQuota?Math.min(100,100*(waveQuota-normalSpawnRemaining)/waveQuota):100;$('waveProgress').style.width=wavePct+'%';$('waveProgressWrap').setAttribute('aria-valuenow',String(Math.round(wavePct)));
 }
 function circleRect(x,y,r,b){const px=Math.max(b.x,Math.min(x,b.x+b.w)),py=Math.max(b.y,Math.min(y,b.y+b.h));return (x-px)**2+(y-py)**2<r*r}
 function blocked(x,y,r=14){return x<r+8||x>W-r-8||y<r+8||y>H-r-8||blocks.some(b=>circleRect(x,y,r,b))}
 function overlapTanks(x,y,r,list,except){return list.some(e=>e!==except&&Math.hypot(x-e.x,y-e.y)<r+e.r-2)}
 function burst(x,y,color,n=9,power=3){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=.55+Math.random()*power;if(particles.length>300)particles.shift();particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.3+Math.random()*.55,max:.85,color,size:1.5+Math.random()*3.5})}}
-function explosion(x,y,boss=false){rings.push({x,y,r:4,life:.42,max:.42,boss});if(rings.length>30)rings.shift();burst(x,y,boss?'#fbbf24':'#ffb347',boss?34:18,boss?5:3.6);shake=Math.min(12,shake+(boss?8:3));beep(boss?85:120,.2,'sawtooth',boss?.05:.03)}
+function explosion(x,y,boss=false){rings.push({x,y,r:4,life:.42,max:.42,boss});if(rings.length>30)rings.shift();burst(x,y,boss?'#fbbf24':'#ffb347',boss?34:18,boss?5:3.6);if(!reducedMotion)shake=Math.min(12,shake+(boss?8:3));beep(boss?85:120,.2,'sawtooth',boss?.05:.03)}
 function randomSpawn(type='normal'){
  const edges=[[Math.random()*W,24],[Math.random()*W,H-24],[24,Math.random()*H],[W-24,Math.random()*H]];
  for(let i=0;i<48;i++){const p=edges[Math.floor(Math.random()*4)];if(!blocked(p[0],p[1],24)&&Math.hypot(p[0]-player.x,p[1]-player.y)>145&&!overlapTanks(p[0],p[1],22,enemies,null))return makeEnemy(p[0],p[1],type)}
@@ -89,18 +98,19 @@ function makeEnemy(x,y,type){
 }
 function beginWave(){const bossStage=mode==='boss'||(mode!=='boss'&&wave%5===0);waveQuota=bossStage?0:8+Math.min(18,wave*2);normalSpawnRemaining=waveQuota;bossSpawned=false;bossDefeated=false;spawnClock=0;if(!bossStage&&player){const openings=[[W/2,58],[62,58],[W-62,58]];for(let i=0;i<Math.min(3,normalSpawnRemaining);i++){const p=openings[i];if(!blocked(p[0],p[1],18))enemies.push(makeEnemy(p[0],p[1],i===1?'fast':'normal'));else enemies.push(makeEnemy(W/2+(i-1)*58,48,'normal'));normalSpawnRemaining--}}updateHud()}
 function reset(){
- player={x:W/2,y:H-48,a:-Math.PI/2,r:16,invuln:0};enemies=[];bullets=[];enemyBullets=[];particles=[];rings=[];pickups=[];keys={};firePointers.clear();pointerFire=false;pointerId=null;keyFire=false;fireButtonDown=false;
- blocks=maps[Math.floor(Math.random()*maps.length)].map(b=>({...b}));score=0;lives=3;wave=1;kills=0;elapsed=0;remaining=180;spawnClock=0;shotClock=0;shield=0;speedBoost=0;triple=0;shake=0;playing=false;paused=false;beginWave();updateHud();draw();$('pause').textContent='Ⅱ Pausar';$('bossWrap').classList.remove('show');
+ player={x:W/2,y:H-48,a:-Math.PI/2,r:16,invuln:0};enemies=[];bullets=[];enemyBullets=[];particles=[];rings=[];pickups=[];clearInputs();
+ blocks=maps[Math.floor(Math.random()*maps.length)].map(b=>({...b}));score=0;lives=3;wave=1;kills=0;elapsed=0;remaining=180;spawnClock=0;shotClock=0;shield=0;speedBoost=0;triple=0;shake=0;playing=false;paused=false;beginWave();updateHud();draw();syncPauseButton();$('mode').disabled=false;$('difficulty').disabled=false;$('bossWrap').classList.remove('show');
 }
 let fireButtonDown=false;
-function start(){cancelAnimationFrame(raf);mode=$('mode').value;difficulty=$('difficulty').value;reset();playing=true;last=performance.now();$('overlay').classList.remove('show');say('Arena liberada! Mire nos inimigos e sobreviva.');beep(520,.1,'triangle');raf=requestAnimationFrame(loop)}
+function start(){cancelAnimationFrame(raf);mode=$('mode').value;difficulty=$('difficulty').value;savePrefs();recordAtStart=(records[keyRecord()]||{}).score||0;reset();playing=true;$('mode').disabled=true;$('difficulty').disabled=true;syncPauseButton();last=performance.now();$('overlay').classList.remove('show');canvas.focus({preventScroll:true});say('Arena liberada! Mire nos inimigos e sobreviva.');beep(520,.1,'triangle');raf=requestAnimationFrame(loop)}
 function finish(win){
- playing=false;paused=false;cancelAnimationFrame(raf);const k=keyRecord(),old=records[k]||{score:0,wave:0,kills:0};
+ playing=false;paused=false;clearInputs();cancelAnimationFrame(raf);const k=keyRecord(),old=records[k]||{score:0,wave:0,kills:0};
  records[k]={score:Math.max(score,old.score||0),wave:Math.max(wave,old.wave||0),kills:Math.max(kills,old.kills||0)};
  try{localStorage.setItem(recordsKey,JSON.stringify(records))}catch(e){}
- updateHud();$('overlayTitle').textContent=win?'🏆 Vitória!':'💥 Fim de jogo';$('overlayText').textContent='Pontuação: '+score+' · Onda: '+wave+' · Tanques destruídos: '+kills+' · Recorde: '+records[k].score;$('overlayStart').textContent='Jogar novamente';$('overlay').classList.add('show');$('pause').textContent='Ⅱ Pausar';say(win?'Desafio concluído!':'Seu tanque foi destruído.');beep(win?660:110,.3,'triangle',.04);
+ updateHud();const isNewRecord=score>recordAtStart&&score>0,modeLabel={survival:'Sobrevivência',timed:'Contra o relógio',boss:'Desafio de chefes'}[mode],diffLabel={easy:'Fácil',normal:'Normal',hard:'Difícil'}[difficulty];$('overlayTitle').textContent=win?'🏆 Vitória!':'💥 Fim de jogo';$('overlayText').textContent=(isNewRecord?'🎉 Novo recorde! ':'')+'Pontuação: '+score+' · Onda: '+wave+' · Tanques destruídos: '+kills+' · Tempo: '+format(elapsed)+' · '+modeLabel+' ('+diffLabel+') · Recorde: '+records[k].score;$('overlayStart').textContent='Jogar novamente';$('overlay').classList.add('show');syncPauseButton();$('mode').disabled=false;$('difficulty').disabled=false;$('overlayStart').focus({preventScroll:true});say(win?'Desafio concluído!':'Seu tanque foi destruído.');beep(win?660:110,.3,'triangle',.04);
 }
-function pause(){if(!playing)return;paused=!paused;$('pause').textContent=paused?'▶ Continuar':'Ⅱ Pausar';if(paused){cancelAnimationFrame(raf);$('overlayTitle').textContent='Partida pausada';$('overlayText').textContent='A partida está pausada. Seu progresso atual será mantido enquanto a página estiver aberta.';$('overlayStart').textContent='Continuar';$('overlay').classList.add('show')}else{$('overlay').classList.remove('show');last=performance.now();raf=requestAnimationFrame(loop)}}
+function resumeGame(){if(!playing||!paused)return;paused=false;$('overlay').classList.remove('show');syncPauseButton();last=performance.now();canvas.focus({preventScroll:true});raf=requestAnimationFrame(loop)}
+function pause(){if(!playing)return;if(paused){resumeGame();return}paused=true;clearInputs();cancelAnimationFrame(raf);syncPauseButton();$('overlayTitle').textContent='Partida pausada';$('overlayText').textContent='A partida está pausada. Seu progresso atual será mantido enquanto a página estiver aberta.';$('overlayStart').textContent='Continuar';$('overlay').classList.add('show');$('overlayStart').focus({preventScroll:true})}
 function setAim(clientX,clientY){const r=canvas.getBoundingClientRect();aim={x:(clientX-r.left)*W/r.width,y:(clientY-r.top)*H/r.height};aimActive=true;if(player)player.a=Math.atan2(aim.y-player.y,aim.x-player.x)}
 function isFiring(){return pointerFire||keyFire||fireButtonDown||firePointers.size>0}
 function shoot(now){
@@ -151,7 +161,7 @@ function update(dt,now){
  elapsed+=dt;if(mode==='timed'){remaining-=dt;if(remaining<=0){remaining=0;finish(true);return}}
  const bossWave=mode==='boss'||wave%5===0;
  if(mode!=='boss'&&wave%5!==0&&normalSpawnRemaining>0){spawnClock+=dt;const interval=Math.max(.22,diff[difficulty].spawn-wave*.025);const enemyCap=Math.min(16,diff[difficulty].limit+3+Math.floor(wave/2));if(spawnClock>=interval&&enemies.length<enemyCap){spawnClock=0;spawnOne()}}
- let mx=(keys.right?1:0)-(keys.left?1:0),my=(keys.down?1:0)-(keys.up?1:0),mag=Math.hypot(mx,my)||1,speed=(speedBoost>0?3.9:2.8)*dt*60;
+ let mx=((keys.right||touchDirs.has('right'))?1:0)-((keys.left||touchDirs.has('left'))?1:0),my=((keys.down||touchDirs.has('down'))?1:0)-((keys.up||touchDirs.has('up'))?1:0),mag=Math.hypot(mx,my)||1,speed=(speedBoost>0?3.9:2.8)*dt*60;
  if(mx||my){let nx=player.x+mx/mag*speed,ny=player.y+my/mag*speed;if(!blocked(nx,player.y,player.r)&&!overlapTanks(nx,player.y,player.r,enemies,null))player.x=nx;if(!blocked(player.x,ny,player.r)&&!overlapTanks(player.x,ny,player.r,enemies,null))player.y=ny}
  if(aimActive)player.a=Math.atan2(aim.y-player.y,aim.x-player.x);if(isFiring())shoot(now);
  shield=Math.max(0,shield-dt);speedBoost=Math.max(0,speedBoost-dt);triple=Math.max(0,triple-dt);
@@ -199,20 +209,22 @@ function draw(){
  ctx.restore();
 }
 function loop(now){if(!playing||paused)return;const dt=Math.min(.04,(now-last)/1000||.016);last=now;update(dt,now);draw();if(playing)raf=requestAnimationFrame(loop)}
-canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;setAim(e.clientX,e.clientY);pointerFire=true;pointerId=e.pointerId;shoot(performance.now());try{canvas.setPointerCapture(e.pointerId)}catch(err){}});
+canvas.addEventListener('pointerdown',e=>{e.preventDefault();if(e.pointerType==='mouse'&&e.button!==0)return;setAim(e.clientX,e.clientY);pointerFire=true;pointerId=e.pointerId;shoot(performance.now());try{canvas.setPointerCapture(e.pointerId)}catch(err){}});
 canvas.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.pointerId===pointerId)setAim(e.clientX,e.clientY)});
 function releaseCanvasPointer(e){if(pointerId===e.pointerId){pointerFire=false;pointerId=null}}
-canvas.addEventListener('pointerup',releaseCanvasPointer);canvas.addEventListener('pointercancel',releaseCanvasPointer);window.addEventListener('blur',()=>{keys={};pointerFire=false;pointerId=null;keyFire=false;firePointers.clear();fireButtonDown=false});
+canvas.addEventListener('pointerup',releaseCanvasPointer);canvas.addEventListener('pointercancel',releaseCanvasPointer);canvas.addEventListener('contextmenu',e=>e.preventDefault());window.addEventListener('blur',clearInputs);
 const keyMap={arrowup:'up',w:'up',arrowdown:'down',s:'down',arrowleft:'left',a:'left',arrowright:'right',d:'right'};
-window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(keyMap[k]){keys[keyMap[k]]=true;e.preventDefault()}if(k===' '){keyFire=true;shoot(performance.now());e.preventDefault()}if(k==='escape')pause()});
+window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(keyMap[k]){keys[keyMap[k]]=true;e.preventDefault()}if(k===' '){keyFire=true;shoot(performance.now());e.preventDefault()}if(!e.repeat&&(k==='p'||k==='escape'))pause();if(!e.repeat&&k==='m')toggleSound()});
 window.addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(keyMap[k])keys[keyMap[k]]=false;if(k===' ')keyFire=false});
-document.querySelectorAll('[data-dir]').forEach(btn=>{const dir=btn.dataset.dir;btn.addEventListener('pointerdown',e=>{e.preventDefault();keys[dir]=true;try{btn.setPointerCapture(e.pointerId)}catch(err){}});const off=()=>{keys[dir]=false};['pointerup','pointercancel','lostpointercapture','pointerleave'].forEach(name=>btn.addEventListener(name,off))});
-const fireBtn=$('mobileFire');fireBtn.addEventListener('pointerdown',e=>{e.preventDefault();fireButtonDown=true;fireBtn.classList.add('held');shoot(performance.now());try{fireBtn.setPointerCapture(e.pointerId)}catch(err){}});
-const releaseFire=()=>{fireButtonDown=false;fireBtn.classList.remove('held')};['pointerup','pointercancel','lostpointercapture','pointerleave'].forEach(name=>fireBtn.addEventListener(name,releaseFire));
-$('start').onclick=start;$('overlayStart').onclick=()=>{if(paused){paused=false;$('overlay').classList.remove('show');$('pause').textContent='Ⅱ Pausar';last=performance.now();raf=requestAnimationFrame(loop)}else start()};$('pause').onclick=pause;$('restart').onclick=start;
-$('sound').onclick=()=>{soundEnabled=!soundEnabled;try{localStorage.setItem('tankArenaSound',soundEnabled?'on':'off')}catch(e){}soundButton();if(soundEnabled)beep(600,.08,'sine')};
+document.querySelectorAll('[data-dir]').forEach(btn=>{const dir=btn.dataset.dir;btn.addEventListener('contextmenu',e=>e.preventDefault());btn.addEventListener('pointerdown',e=>{e.preventDefault();padPointers.set(e.pointerId,dir);touchDirs.add(dir);try{btn.setPointerCapture(e.pointerId)}catch(err){}});const off=e=>{padPointers.delete(e.pointerId);touchDirs.clear();padPointers.forEach(d=>touchDirs.add(d))};['pointerup','pointercancel','lostpointercapture','pointerleave'].forEach(name=>btn.addEventListener(name,off))});
+const fireBtn=$('mobileFire');function syncFire(){fireButtonDown=firePointers.size>0;fireBtn.classList.toggle('held',fireButtonDown);fireBtn.setAttribute('aria-pressed',String(fireButtonDown))}
+fireBtn.addEventListener('contextmenu',e=>e.preventDefault());fireBtn.addEventListener('pointerdown',e=>{e.preventDefault();firePointers.add(e.pointerId);syncFire();shoot(performance.now());try{fireBtn.setPointerCapture(e.pointerId)}catch(err){}});
+const releaseFire=e=>{firePointers.delete(e.pointerId);syncFire()};['pointerup','pointercancel','lostpointercapture','pointerleave'].forEach(name=>fireBtn.addEventListener(name,releaseFire));
+$('start').onclick=start;$('overlayStart').onclick=()=>{if(paused)resumeGame();else start()};$('pause').onclick=pause;$('restart').onclick=start;
+$('sound').onclick=toggleSound;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing&&!paused)pause()});
-soundButton();reset();
+['mode','difficulty'].forEach(id=>$(id).addEventListener('change',()=>{savePrefs();if(!playing){mode=$('mode').value;difficulty=$('difficulty').value;updateHud()}}));
+$('mode').value=mode;$('difficulty').value=difficulty;soundButton();reset();
 })();
 </script>
 <script src="../arcade-common.js"></script>

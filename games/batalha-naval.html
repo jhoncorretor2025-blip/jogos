@@ -1,10 +1,10 @@
 <!doctype html>
-<html aria-live="polite" lang="pt-BR">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070b14">
-<title>Batalha Naval — Jogos do Jhon v2.5</title>
+<title>Batalha Naval — Jogos do Jhon v2.6</title>
 <style>
   :root{--bg:#070b14;--card:#0f172a;--line:#1e293b;--txt:#e2e8f0;--muted:#94a3b8}
   *{box-sizing:border-box}
@@ -17,12 +17,12 @@
     -webkit-tap-highlight-color:transparent;user-select:none;
   }
   .top{width:100%;max-width:520px;display:flex;align-items:center;gap:10px;margin-bottom:8px}
-  .back{color:var(--muted);text-decoration:none;font-size:22px;padding:6px 8px;border-radius:10px}
+  .back{color:var(--muted);text-decoration:none;font-size:22px;padding:6px 8px;border-radius:10px;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
   .back:hover{background:#111c31;color:var(--txt)}
   h1{font-size:17px;margin:0;font-weight:700;flex:1}
   .bar{width:100%;max-width:520px;display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
   .btn{
-    flex:1;min-width:96px;font:inherit;font-size:13.5px;font-weight:700;border-radius:11px;padding:10px;
+    flex:1;min-width:96px;min-height:44px;touch-action:manipulation;font:inherit;font-size:13.5px;font-weight:700;border-radius:11px;padding:10px;
     border:0;cursor:pointer;background:linear-gradient(90deg,#60a5fa,#22d3ee);color:#062028;
   }
   .btn.ghost{background:#101a2e;border:1px solid var(--line);color:var(--txt);font-weight:600}
@@ -31,10 +31,10 @@
   .msg{width:100%;max-width:520px;min-height:22px;font-size:14px;text-align:center;color:var(--muted);margin-bottom:8px}
   .msg b{color:var(--txt)}
   .boards{width:100%;max-width:520px;display:flex;flex-direction:column;gap:14px}
-  .board-wrap{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+  .board-wrap{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;overflow-x:auto}
   .board-wrap h2{margin:0 0 8px;font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.4px;text-transform:uppercase;display:flex;justify-content:space-between}
   .board-wrap h2 span{color:#475569;text-transform:none;letter-spacing:0}
-  .grid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+  .grid{display:grid;grid-template-columns:repeat(10,minmax(44px,1fr));gap:3px;min-width:467px}
   .cell{
     aspect-ratio:1;border-radius:4px;background:#0b1a2e;border:1px solid #16283f;
     display:flex;align-items:center;justify-content:center;font-size:11px;cursor:pointer;
@@ -44,6 +44,9 @@
   .cell.hit{background:#7f1d1d;border-color:#dc2626}
   .cell.sunk{background:#450a0a;border-color:#b91c1c;color:#fca5a5}
   .cell:active{transform:scale(.94)}
+  .cell.last{outline:3px solid #facc15;outline-offset:-3px}
+  input,select{min-height:44px}
+  @media (prefers-reduced-motion:reduce){.cell:active,.btn:active{transform:none}.level-fill{transition:none}}
   .cell:focus-visible{outline:2px solid #67e8f9;outline-offset:2px;z-index:1}
   #radar .cell:hover{background:#16283f}
   .online-panel{width:100%;max-width:520px;margin:0 0 12px;padding:12px;border:1px solid #164e63;border-radius:14px;background:linear-gradient(135deg,rgba(8,47,73,.55),rgba(15,23,42,.9))}
@@ -60,13 +63,14 @@
 </head>
 <body>
   <div class="top">
-    <a class="back" href="../index.html" title="Voltar">←</a>
+    <a class="back" href="../index.html" title="Voltar" aria-label="Voltar para a lista de jogos">←</a>
     <h1>🚢 Batalha Naval</h1>
   </div>
 
   <div class="bar">
     <button class="btn ghost" id="rotate">↻ Girar</button>
-    <button class="btn ghost" id="random">🎲 Posicionar frota</button>\n    <button class="btn ghost" id="sound">🔇 Som desligado</button>
+    <button class="btn ghost" id="random">🎲 Posicionar frota</button>
+    <button class="btn ghost" id="sound" type="button" aria-pressed="false">🔇 Som desligado</button>
     <button class="btn" id="start" disabled>Começar</button>
   </div>
 
@@ -78,24 +82,24 @@
     <p class="online-help" id="onlineHelp">Crie uma sala e compartilhe o código com outra pessoa. Os dois precisam manter o jogo aberto e conectados à internet.</p>
     <button class="btn ghost disconnect-btn" id="disconnectRoom" hidden>Encerrar conexão</button>
   </section>
-  <div class="msg" id="msg">1) Toque em <b>Posicionar frota</b> para colocar os 5 navios automaticamente. 2) Toque em <b>Começar</b>. 3) No Radar inimigo, toque nas casas para disparar. Acerte todos os navios da IA para vencer.</div>
+  <div class="msg" id="msg" role="status" aria-live="polite">1) Toque em <b>Posicionar frota</b> para colocar os 5 navios automaticamente. 2) Toque em <b>Começar</b>. 3) No Radar inimigo, toque nas casas para disparar. Acerte todos os navios da IA para vencer.</div>
 
   <div class="boards">
     <div class="board-wrap">
       <h2>Seu tabuleiro <span id="mineInfo">—</span></h2>
-      <div class="grid" id="mine"></div>
+      <div class="grid" id="mine" role="grid" aria-label="Seu tabuleiro, 10 por 10"></div>
     </div>
     <div class="board-wrap">
       <h2>Radar inimigo <span id="foeInfo">0 acertos</span></h2>
-      <div class="grid" id="radar"></div>
+      <div class="grid" id="radar" role="grid" aria-label="Radar inimigo, 10 por 10"></div>
     </div>
   </div>
 
-  <section class="stats-panel" aria-label="Estatísticas de partidas"><div class="friends-card"><div class="cup-head"><span class="cup-icon">🤝</span><div><b>Amigos e adversários</b><div class="cup-note">Guarde apelidos e acompanhe seus confrontos neste dispositivo.</div></div></div><div class="friends-form"><input id="friendNameInput" maxlength="20" placeholder="Apelido do amigo" aria-label="Apelido do amigo"><button class="btn ghost" id="addFriendBtn" type="button">Adicionar</button></div><ul class="friend-list" id="friendList"><li class="friends-empty">Sua lista de amigos aparecerá aqui.</li></ul><p class="cup-note" id="friendFeedback">Os amigos são salvos somente neste navegador.</p></div><h2>📊 Suas estatísticas neste dispositivo</h2><div class="player-profile" id="playerProfile" aria-label="Cartão do jogador"><div class="profile-head"><div class="profile-avatar" id="profileAvatarView">⚓</div><div class="profile-main"><strong id="profileName">Jogador</strong><small id="profileRank">⚓ Recruta · 0 XP</small></div></div><div class="profile-stats"><div class="profile-stat"><b id="profileGames">0</b><small>Partidas</small></div><div class="profile-stat"><b id="profileWins">0</b><small>Vitórias</small></div><div class="profile-stat"><b id="profileAccuracy">0%</b><small>Precisão</small></div></div><div class="profile-controls"><select id="profileAvatarSelect" aria-label="Escolher avatar"><option>⚓</option><option>🚢</option><option>🦈</option><option>🐙</option><option>🐬</option><option>🧭</option><option>⭐</option><option>👑</option><option>🏴‍☠️</option></select><button class="btn ghost" id="shareProfile" type="button">📤 Compartilhar perfil</button></div><div class="profile-note" id="profileNote">Seu cartão é salvo neste dispositivo. O compartilhamento envia um resumo do seu perfil.</div></div><div class="stats-grid"><div class="stat"><strong id="statPlayed">0</strong><small>Partidas</small></div><div class="stat"><strong id="statWins">0</strong><small>Vitórias</small></div><div class="stat"><strong id="statRate">0%</strong><small>Precisão geral</small></div></div><div class="level-card"><div class="level-top"><strong id="levelName">⚓ Recruta</strong><span class="level-xp" id="levelXp">0 XP</span></div><div class="level-track"><div class="level-fill" id="levelFill"></div></div><div class="level-next" id="levelNext">Próximo nível: Marinheiro</div><div class="badges" id="achievementBadges"></div></div><div class="streak-card"><div class="streak-head"><div><div class="streak-days" id="streakCount">🔥 0 dias seguidos</div><div class="streak-info" id="streakNext">Entre diariamente para manter sua sequência.</div></div><span class="streak-fire">🏆</span></div><div class="streak-dots" id="streakMilestones"></div></div><div class="cup-card"><div class="cup-head"><span class="cup-icon">🏆</span><div><b>Copa Naval — Torneio Online</b><div class="cup-note">Vença três confrontos online seguidos para conquistar a taça.</div></div></div><div class="cup-progress" id="cupProgress"><div class="cup-round current">Quartas</div><div class="cup-round">Semifinal</div><div class="cup-round">Final</div></div><div class="cup-note" id="cupStatus">Entre na copa para iniciar sua jornada.</div><div class="cup-actions"><button class="btn ghost" id="cupEnter" type="button">🏁 Entrar na Copa</button><button class="btn ghost" id="cupLeave" type="button" hidden>Abandonar torneio</button></div></div><h2 style="margin-top:12px">🎯 Missões diárias</h2><p class="rank-note">Complete as três missões para ganhar XP extra. Elas renovam diariamente.</p><div class="missions" id="dailyMissions"><div class="mission">Carregando missões…</div></div><h2 style="margin-top:12px">🏅 Ranking local</h2><div class="rank-tools"><input id="rankPlayerName" maxlength="18" placeholder="Seu nome no ranking" value="Jogador" aria-label="Nome no ranking"><button class="btn ghost" id="saveRankName" type="button">Salvar nome</button></div><ol class="rank-list" id="localRanking"><li>Ranking vazio. Termine uma partida para pontuar.</li></ol><p class="rank-note">Pontuação salva somente neste navegador e dispositivo.</p><h2 style="margin-top:12px">🕘 Últimas partidas</h2><ol class="history" id="matchHistory"><li>Nenhuma partida concluída ainda.</li></ol></section>
+  <section class="stats-panel" aria-label="Estatísticas de partidas"><div class="friends-card"><div class="cup-head"><span class="cup-icon">🤝</span><div><b>Amigos e adversários</b><div class="cup-note">Guarde apelidos e acompanhe seus confrontos neste dispositivo.</div></div></div><div class="friends-form"><input id="friendNameInput" maxlength="20" placeholder="Apelido do amigo" aria-label="Apelido do amigo"><button class="btn ghost" id="addFriendBtn" type="button">Adicionar</button></div><ul class="friend-list" id="friendList"><li class="friends-empty">Sua lista de amigos aparecerá aqui.</li></ul><p class="cup-note" id="friendFeedback">Os amigos são salvos somente neste navegador.</p></div><h2>📊 Suas estatísticas neste dispositivo</h2><div class="player-profile" id="playerProfile" aria-label="Cartão do jogador"><div class="profile-head"><div class="profile-avatar" id="profileAvatarView">⚓</div><div class="profile-main"><strong id="profileName">Jogador</strong><small id="profileRank">⚓ Recruta · 0 XP</small></div></div><div class="profile-stats"><div class="profile-stat"><b id="profileGames">0</b><small>Partidas</small></div><div class="profile-stat"><b id="profileWins">0</b><small>Vitórias</small></div><div class="profile-stat"><b id="profileAccuracy">0%</b><small>Precisão</small></div></div><div class="profile-controls"><select id="profileAvatarSelect" aria-label="Escolher avatar"><option>⚓</option><option>🚢</option><option>🦈</option><option>🐙</option><option>🐬</option><option>🧭</option><option>⭐</option><option>👑</option><option>🏴‍☠️</option></select><button class="btn ghost" id="shareProfile" type="button">📤 Compartilhar perfil</button></div><div class="profile-note" id="profileNote">Seu cartão é salvo neste dispositivo. O compartilhamento envia um resumo do seu perfil.</div></div><div class="stats-grid"><div class="stat"><strong id="statPlayed">0</strong><small>Partidas</small></div><div class="stat"><strong id="statWins">0</strong><small>Vitórias</small></div><div class="stat"><strong id="statRate">0%</strong><small>Precisão geral</small></div></div><p class="rank-note" id="bestLine" style="margin:8px 0 0"></p><div class="level-card"><div class="level-top"><strong id="levelName">⚓ Recruta</strong><span class="level-xp" id="levelXp">0 XP</span></div><div class="level-track"><div class="level-fill" id="levelFill"></div></div><div class="level-next" id="levelNext">Próximo nível: Marinheiro</div><div class="badges" id="achievementBadges"></div></div><div class="streak-card"><div class="streak-head"><div><div class="streak-days" id="streakCount">🔥 0 dias seguidos</div><div class="streak-info" id="streakNext">Entre diariamente para manter sua sequência.</div></div><span class="streak-fire">🏆</span></div><div class="streak-dots" id="streakMilestones"></div></div><div class="cup-card"><div class="cup-head"><span class="cup-icon">🏆</span><div><b>Copa Naval — Torneio Online</b><div class="cup-note">Vença três confrontos online seguidos para conquistar a taça.</div></div></div><div class="cup-progress" id="cupProgress"><div class="cup-round current">Quartas</div><div class="cup-round">Semifinal</div><div class="cup-round">Final</div></div><div class="cup-note" id="cupStatus">Entre na copa para iniciar sua jornada.</div><div class="cup-actions"><button class="btn ghost" id="cupEnter" type="button">🏁 Entrar na Copa</button><button class="btn ghost" id="cupLeave" type="button" hidden>Abandonar torneio</button></div></div><h2 style="margin-top:12px">🎯 Missões diárias</h2><p class="rank-note">Complete as três missões para ganhar XP extra. Elas renovam diariamente.</p><div class="missions" id="dailyMissions"><div class="mission">Carregando missões…</div></div><h2 style="margin-top:12px">🏅 Ranking local</h2><div class="rank-tools"><input id="rankPlayerName" maxlength="18" placeholder="Seu nome no ranking" value="Jogador" aria-label="Nome no ranking"><button class="btn ghost" id="saveRankName" type="button">Salvar nome</button></div><ol class="rank-list" id="localRanking"><li>Ranking vazio. Termine uma partida para pontuar.</li></ol><p class="rank-note">Pontuação salva somente neste navegador e dispositivo.</p><h2 style="margin-top:12px">🕘 Últimas partidas</h2><ol class="history" id="matchHistory"><li>Nenhuma partida concluída ainda.</li></ol></section>
 
-  <div class="ver">v2.5 · 27/11/2026</div>
+  <div class="ver">v2.6 · 08/12/2026</div>
 
-  <div id="ov">
+  <div id="ov" role="dialog" aria-modal="true" aria-labelledby="ovTitle" aria-describedby="ovText">
     <div class="panel">
       <h2 id="ovTitle"></h2>
       <p id="ovText"></p>
@@ -120,6 +124,7 @@
   const ovText = document.getElementById('ovText');
 
   let mine, foe, phase, placing, horiz, playerTurn, hitsOnFoe, aiTargets, aiHits, over, aiTimer=0, soundOn=false, shots=0, wins=0, bestShots=0;
+  let lastMine=-1,lastFoe=-1,savedGame=null;
   let peer=null, roomConn=null, onlineMode=false, isHost=false, roomCode="", localReady=false, opponentReady=false, opponentName="Adversário";
   const onlineStatus=document.getElementById('onlineStatus'),onlineHelp=document.getElementById('onlineHelp'),roomShare=document.getElementById('roomShare'),roomEntry=document.getElementById('roomEntry'),roomCodeInput=document.getElementById('roomCodeInput'),disconnectBtn=document.getElementById('disconnectRoom');
   const createRoomBtn=document.getElementById('createRoom'),joinRoomBtn=document.getElementById('joinRoom'),copyRoomBtn=document.getElementById('copyRoom');
@@ -196,13 +201,13 @@
 let audioCtx=null;function ensureAudio(){if(!audioCtx){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}}function tone(f,d,t='square',v=.05){if(!soundOn||!audioCtx)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+d);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+d)}const soundBtn=document.getElementById('sound');
   const STATS_KEY='jhon-batalha-naval-stats';
   let matchHistory=[],played=0,totalShots=0,totalHits=0,localRanking=[],rankPlayer='Jogador',profileAvatar='⚓',xp=0,dailyMissions={day:'',completed:0,wins:0,hits:0,claimed:[]},streak={lastVisit:'',days:0,bonusToday:0},cup={active:false,round:0,wins:0,champion:false},friends=[];
-  try{const saved=JSON.parse(localStorage.getItem(STATS_KEY)||'{}');wins=Math.max(0,Number(saved.wins)||0);bestShots=Math.max(0,Number(saved.bestShots)||0);matchHistory=Array.isArray(saved.history)?saved.history.slice(0,10).filter(x=>x&&typeof x==='object'):[];played=Math.max(0,Number(saved.played)||matchHistory.length);totalShots=Math.max(0,Number(saved.totalShots)||0);totalHits=Math.max(0,Number(saved.totalHits)||0);localRanking=Array.isArray(saved.ranking)?saved.ranking.filter(x=>x&&typeof x==='object'&&Number.isFinite(Number(x.score))).slice(0,10):[];rankPlayer=String(saved.playerName||'Jogador').slice(0,18);profileAvatar=['⚓','🚢','🦈','🐙','🐬','🧭','⭐','👑','🏴‍☠️'].includes(saved.profileAvatar)?saved.profileAvatar:'⚓';xp=Math.max(0,Number(saved.xp)||0);dailyMissions=saved.dailyMissions&&typeof saved.dailyMissions==='object'?saved.dailyMissions:dailyMissions;streak=saved.streak&&typeof saved.streak==='object'?saved.streak:streak;cup=saved.cup&&typeof saved.cup==='object'?saved.cup:cup;friends=Array.isArray(saved.friends)?saved.friends.filter(x=>x&&typeof x.name==='string').slice(0,30):[]}catch(e){}
+  try{const saved=JSON.parse(localStorage.getItem(STATS_KEY)||'{}');wins=Math.max(0,Number(saved.wins)||0);bestShots=Math.max(0,Number(saved.bestShots)||0);matchHistory=Array.isArray(saved.history)?saved.history.slice(0,10).filter(x=>x&&typeof x==='object'):[];played=Math.max(0,Number(saved.played)||matchHistory.length);totalShots=Math.max(0,Number(saved.totalShots)||0);totalHits=Math.max(0,Number(saved.totalHits)||0);localRanking=Array.isArray(saved.ranking)?saved.ranking.filter(x=>x&&typeof x==='object'&&Number.isFinite(Number(x.score))).slice(0,10):[];rankPlayer=String(saved.playerName||'Jogador').slice(0,18);profileAvatar=['⚓','🚢','🦈','🐙','🐬','🧭','⭐','👑','🏴‍☠️'].includes(saved.profileAvatar)?saved.profileAvatar:'⚓';xp=Math.max(0,Number(saved.xp)||0);dailyMissions=saved.dailyMissions&&typeof saved.dailyMissions==='object'?saved.dailyMissions:dailyMissions;streak=saved.streak&&typeof saved.streak==='object'?saved.streak:streak;cup=saved.cup&&typeof saved.cup==='object'?saved.cup:cup;friends=Array.isArray(saved.friends)?saved.friends.filter(x=>x&&typeof x.name==='string').slice(0,30):[];soundOn=saved.soundOn===true;savedGame=saved.savedGame&&typeof saved.savedGame==='object'?saved.savedGame:null}catch(e){}
   function localDay(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
   if(dailyMissions.day!==localDay())dailyMissions={day:localDay(),completed:0,wins:0,hits:0,claimed:[]};if(!Array.isArray(dailyMissions.claimed))dailyMissions.claimed=[];
   function previousDay(day){const d=new Date(day+'T12:00:00');d.setDate(d.getDate()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
   function updateStreak(){const today=localDay();streak.days=Math.max(0,Number(streak.days)||0);streak.bonusToday=0;if(streak.lastVisit!==today){streak.days=streak.lastVisit===previousDay(today)?streak.days+1:1;streak.lastVisit=today;const rewards={3:30,7:100,14:200,30:500};streak.bonusToday=rewards[streak.days]||0;xp+=streak.bonusToday;saveStats()}}
   updateStreak();
-  function renderStats(){document.getElementById('rankPlayerName').value=rankPlayer;renderPlayerProfile();renderFriends();renderCup();renderStreak();renderMissions();renderLevel();renderRanking();document.getElementById('statPlayed').textContent=played;document.getElementById('statWins').textContent=wins;document.getElementById('statRate').textContent=(totalShots?Math.round(100*totalHits/totalShots):0)+'%';const el=document.getElementById('matchHistory');el.replaceChildren();if(!matchHistory.length){const li=document.createElement('li');li.textContent='Nenhuma partida concluída ainda.';el.appendChild(li)}else matchHistory.forEach(m=>{const li=document.createElement('li');li.textContent=(m.win?'🏆 Vitória':'💥 Derrota')+' · '+(m.online?'Online':'IA')+' · '+m.shots+' tiros · '+m.hits+' acertos · '+(m.score||0)+' pts · '+(m.date||'');el.appendChild(li)})}
+  function renderStats(){document.getElementById('rankPlayerName').value=rankPlayer;renderPlayerProfile();renderFriends();renderCup();renderStreak();renderMissions();renderLevel();renderRanking();document.getElementById('statPlayed').textContent=played;document.getElementById('statWins').textContent=wins;document.getElementById('statRate').textContent=(totalShots?Math.round(100*totalHits/totalShots):0)+'%';document.getElementById('bestLine').textContent=bestShots?'🏆 Recorde: vencer em '+bestShots+' tiros':'🏆 Recorde: vença uma partida para registrar seu melhor número de tiros.';const el=document.getElementById('matchHistory');el.replaceChildren();if(!matchHistory.length){const li=document.createElement('li');li.textContent='Nenhuma partida concluída ainda.';el.appendChild(li)}else matchHistory.forEach(m=>{const li=document.createElement('li');li.textContent=(m.win?'🏆 Vitória':'💥 Derrota')+' · '+(m.online?'Online':'IA')+' · '+m.shots+' tiros · '+m.hits+' acertos · '+(m.score||0)+' pts · '+(m.date||'');el.appendChild(li)})}
   const LEVELS=[{name:'Recruta',min:0,icon:'⚓'},{name:'Marinheiro',min:100,icon:'🚣'},{name:'Capitão',min:300,icon:'🧭'},{name:'Almirante',min:700,icon:'⭐'},{name:'Lenda dos Mares',min:1400,icon:'👑'}];
   function currentLevel(){let idx=0;for(let i=0;i<LEVELS.length;i++)if(xp>=LEVELS[i].min)idx=i;return idx}
   function renderPlayerProfile(){const idx=currentLevel(),level=LEVELS[idx];document.getElementById('profileAvatarView').textContent=profileAvatar;document.getElementById('profileAvatarSelect').value=profileAvatar;document.getElementById('profileName').textContent=rankPlayer;document.getElementById('profileRank').textContent=level.icon+' '+level.name+' · '+xp+' XP';document.getElementById('profileGames').textContent=played;document.getElementById('profileWins').textContent=wins;document.getElementById('profileAccuracy').textContent=(totalShots?Math.round(100*totalHits/totalShots):0)+'%'}
@@ -216,7 +221,65 @@ let audioCtx=null;function ensureAudio(){if(!audioCtx){try{audioCtx=new (window.
   function renderRanking(){const el=document.getElementById('localRanking');el.replaceChildren();if(!localRanking.length){const li=document.createElement('li');li.textContent='Ranking vazio. Termine uma partida para pontuar.';el.appendChild(li);return}localRanking.slice(0,10).forEach((r,i)=>{const li=document.createElement('li');const name=document.createElement('span');name.textContent=(i===0?'🥇 ':i===1?'🥈 ':i===2?'🥉 ':'')+(i+1)+'. '+r.name;const score=document.createElement('b');score.textContent=Number(r.score).toLocaleString('pt-BR')+' pts';li.append(name,score);el.appendChild(li)})}
   function recordMatch(win){if(onlineMode)rememberFriend(opponentName,!!win);played++;totalShots+=shots;totalHits+=hitsOnFoe;dailyMissions.completed++;if(win){dailyMissions.wins++;wins++;if(!bestShots||shots<bestShots)bestShots=shots}const oldLevel=currentLevel();dailyMissions.hits+=hitsOnFoe;let missionXp=0;[{id:'play',value:dailyMissions.completed,target:1,reward:20},{id:'win',value:dailyMissions.wins,target:1,reward:35},{id:'hits',value:dailyMissions.hits,target:5,reward:25}].forEach(m=>{if(m.value>=m.target&&!dailyMissions.claimed.includes(m.id)){dailyMissions.claimed.push(m.id);missionXp+=m.reward}});const gainedXp=(win?50:15)+hitsOnFoe*2+missionXp;xp+=gainedXp;const accuracy=shots?hitsOnFoe/shots:0;const score=(win?500:100)+hitsOnFoe*20+Math.round(accuracy*300)+Math.max(0,100-shots)*2;localRanking.push({name:rankPlayer,score,win:!!win,mode:onlineMode?'Online':'IA',date:new Date().toLocaleDateString('pt-BR')});localRanking.sort((a,b)=>b.score-a.score);localRanking=localRanking.slice(0,10);matchHistory.unshift({win:!!win,online:!!onlineMode,shots,hits:hitsOnFoe,score,xp:gainedXp,date:new Date().toLocaleDateString('pt-BR')});matchHistory=matchHistory.slice(0,10);saveStats();renderStats();if(currentLevel()>oldLevel)msgEl.textContent='🎉 PROMOÇÃO! Você alcançou '+LEVELS[currentLevel()].name+'! +' +gainedXp+' XP';else msgEl.textContent='✨ Você ganhou '+gainedXp+' XP'+(missionXp?' (inclui '+missionXp+' XP das missões)':'')+' nesta partida!'}
   function playTone(freq,duration=.12){if(!soundOn)return;try{ensureAudio();if(!audioCtx)return;if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.045,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration)}catch(e){}}
-  function saveStats(){try{localStorage.setItem(STATS_KEY,JSON.stringify({profileAvatar,wins,bestShots,played,totalShots,totalHits,history:matchHistory,ranking:localRanking,playerName:rankPlayer,xp,dailyMissions,streak,cup,friends}))}catch(e){}}
+  function saveStats(){try{localStorage.setItem(STATS_KEY,JSON.stringify({soundOn,savedGame,profileAvatar,wins,bestShots,played,totalShots,totalHits,history:matchHistory,ranking:localRanking,playerName:rankPlayer,xp,dailyMissions,streak,cup,friends}))}catch(e){}}
+
+  function nextCell(i,key){
+    const r=Math.floor(i/SIZE),c=i%SIZE;
+    if(key==='ArrowLeft')return c>0?i-1:i;
+    if(key==='ArrowRight')return c<SIZE-1?i+1:i;
+    if(key==='ArrowUp')return r>0?i-SIZE:i;
+    if(key==='ArrowDown')return r<SIZE-1?i+SIZE:i;
+    if(key==='Home')return r*SIZE;
+    if(key==='End')return r*SIZE+SIZE-1;
+    return i;
+  }
+  function validBoard(b,allowPartial){
+    if(!Array.isArray(b)||b.length!==N)return false;
+    const counts=SHIPS.map(()=>0);
+    for(const cell of b){
+      if(!cell||!Number.isInteger(cell.ship)||cell.ship<-1||cell.ship>=SHIPS.length||typeof cell.shot!=='boolean')return false;
+      if(cell.ship>=0)counts[cell.ship]++;
+    }
+    return counts.every((n,id)=>n===SHIPS[id]||(allowPartial&&n===0));
+  }
+  function validSavedGame(g){
+    if(!g||(g.phase!=='place'&&g.phase!=='battle'))return false;
+    if(!Number.isInteger(g.placing)||g.placing<0||g.placing>SHIPS.length)return false;
+    if(!validBoard(g.mine,true)||!validBoard(g.foe,true))return false;
+    if(g.phase==='battle'&&(g.placing!==SHIPS.length||!validBoard(g.mine,false)||!validBoard(g.foe,false)))return false;
+    if(g.phase==='place'){const counts=SHIPS.map((_,id)=>g.mine.filter(c=>c.ship===id).length);
+      if(!counts.every((n,id)=>id<g.placing?n===SHIPS[id]:n===0))return false;
+      if(g.foe.some(c=>c.ship>=0||c.shot)||g.mine.some(c=>c.shot))return false;}
+    const foeShots=g.foe.filter(c=>c.shot),hits=foeShots.filter(c=>c.ship>=0).length;
+    if(g.shots!==foeShots.length||g.hitsOnFoe!==hits||typeof g.playerTurn!=='boolean'||typeof g.horiz!=='boolean')return false;
+    const idx=a=>Array.isArray(a)&&a.every(i=>Number.isInteger(i)&&i>=0&&i<N);
+    return idx(g.aiTargets)&&idx(g.aiHits);
+  }
+  function persistGame(){
+    if(onlineMode){if(savedGame){savedGame=null;saveStats()}return}
+    if(!mine||!foe||(phase!=='place'&&phase!=='battle'))return;
+    savedGame={phase,placing,horiz,playerTurn,hitsOnFoe,shots,lastMine,lastFoe,
+      aiTargets:aiTargets.slice(),aiHits:aiHits.slice(),
+      mine:mine.map(c=>({ship:c.ship,shot:c.shot})),foe:foe.map(c=>({ship:c.ship,shot:c.shot}))};
+    saveStats();
+  }
+  function buzz(pattern){try{if(navigator.vibrate)navigator.vibrate(pattern)}catch(e){}}
+  function restoreGame(){
+    if(!validSavedGame(savedGame)){savedGame=null;return false}
+    const g=savedGame;
+    mine=g.mine.map(c=>({ship:c.ship,shot:c.shot}));foe=g.foe.map(c=>({ship:c.ship,shot:c.shot}));
+    phase=g.phase;placing=g.placing;horiz=g.horiz;playerTurn=g.playerTurn;
+    hitsOnFoe=g.hitsOnFoe;shots=g.shots;aiTargets=g.aiTargets.slice();aiHits=g.aiHits.slice();
+    lastMine=Number.isInteger(g.lastMine)?g.lastMine:-1;lastFoe=Number.isInteger(g.lastFoe)?g.lastFoe:-1;
+    over=false;ov.classList.remove('show');
+    if(phase==='battle'){startBtn.disabled=false;startBtn.textContent='Reiniciar';
+      msgEl.innerHTML='💾 <b>Partida restaurada.</b> '+(playerTurn?'Sua vez: toque no <b>radar inimigo</b>.':'A IA joga em seguida…');
+    }else{startBtn.disabled=placing<SHIPS.length;startBtn.textContent='Começar';
+      msgEl.innerHTML='💾 <b>Posicionamento restaurado.</b> '+(placing>=SHIPS.length?'Toque em <b>Começar</b>.':'Continue colocando os navios ou toque em <b>Posicionar frota</b>.');}
+    paint();
+    if(phase==='battle'&&!playerTurn)aiTimer=setTimeout(function(){aiTimer=0;aiTurn()},650);
+    return true;
+  }
   function blank(){
     return Array.from({length: N}, function(){ return {ship: -1, shot: false}; });
   }
@@ -288,8 +351,8 @@ let audioCtx=null;function ensureAudio(){if(!audioCtx){try{audioCtx=new (window.
       const c = mine[i];
       const d = document.createElement('div');
       d.className = 'cell';
-      d.setAttribute('role','button');d.tabIndex=0;d.setAttribute('aria-label','Seu tabuleiro, posição '+coord(i)+(c.ship>=0?', navio':'')+(c.shot?', atingida':''));
-      d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tryPlace(i)}});
+      d.setAttribute('role','button');d.tabIndex=0;if(i===lastMine)d.classList.add('last');d.setAttribute('aria-label','Seu tabuleiro, posição '+coord(i)+(c.shot?(c.ship>=0?', navio atingido':', água'):(c.ship>=0?', navio':', vazia')));
+      d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tryPlace(i)}else if(e.key.startsWith('Arrow')||e.key==='Home'||e.key==='End'){e.preventDefault();mineEl.children[nextCell(i,e.key)].focus()}});
       if (c.ship >= 0 && phase !== 'battle') d.classList.add('ship');
       else if (c.ship >= 0 && phase === 'battle') d.classList.add('ship');
       if (c.shot) {
@@ -306,14 +369,14 @@ let audioCtx=null;function ensureAudio(){if(!audioCtx){try{audioCtx=new (window.
       const c = foe[i];
       const d = document.createElement('div');
       d.className = 'cell';
-      d.setAttribute('role','button');d.tabIndex=0;d.setAttribute('aria-label','Radar inimigo, posição '+coord(i)+(c.shot?', já atingida':', não explorada'));
+      d.setAttribute('role','button');d.tabIndex=0;if(i===lastFoe)d.classList.add('last');d.setAttribute('aria-label','Radar inimigo, posição '+coord(i)+(c.shot?(c.ship>=0?', acerto':', água'):', não explorada'));if(c.shot)d.setAttribute('aria-disabled','true');
       if (c.shot) {
         const sunk = c.ship >= 0 && isSunk(foe, c.ship);
         d.classList.add(sunk ? 'sunk' : (c.ship >= 0 ? 'hit' : 'miss'));
         d.textContent = c.ship >= 0 ? '✕' : '•';
       }
       d.addEventListener('click', function(){ shoot(i); });
-      d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();shoot(i)}});
+      d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();shoot(i)}else if(e.key.startsWith('Arrow')||e.key==='Home'||e.key==='End'){e.preventDefault();radarEl.children[nextCell(i,e.key)].focus()}});
       radarEl.appendChild(d);
     }
 
@@ -322,6 +385,8 @@ let audioCtx=null;function ensureAudio(){if(!audioCtx){try{audioCtx=new (window.
     const turnLabel=phase==='battle'?(onlineMode?(playerTurn?' · SUA VEZ':' · AGUARDE'):(playerTurn?' · SUA VEZ':' · IA JOGANDO')):'';
     foeInfo.textContent = hitsOnFoe + ' acertos · ' + remaining + ' navios restantes · ' + shots + ' tiros' + turnLabel;
     mineInfo.textContent = phase === 'battle' ? alive + ' navios seus' : 'posicionando';
+    rotateBtn.disabled=phase!=='place';randomBtn.disabled=phase!=='place';
+    persistGame();
   }
 
   function reset(skipOnlineNotify){
@@ -330,7 +395,7 @@ let audioCtx=null;function ensureAudio(){if(!audioCtx){try{audioCtx=new (window.
     if(aiTimer){clearTimeout(aiTimer);aiTimer=0}
     mine = blank(); foe = blank();
     phase = 'place'; placing = 0; horiz = true;
-    playerTurn = true; hitsOnFoe = 0; over = false; shots=0;
+    playerTurn = true; hitsOnFoe = 0; over = false; shots=0; lastMine=-1; lastFoe=-1;
     aiTargets = []; aiHits = [];
     startBtn.disabled = true;
     startBtn.textContent = 'Começar';
@@ -344,7 +409,7 @@ let audioCtx=null;function ensureAudio(){if(!audioCtx){try{audioCtx=new (window.
     if (placing >= SHIPS.length) return;
     const size = SHIPS[placing];
     if (!canPlace(mine, i, size, horiz)) {
-      msgEl.innerHTML = '❌ Não cabe aqui. Tente outra casa ou <b>gire</b>.';
+      msgEl.innerHTML = '❌ Não cabe aqui. Tente outra casa ou <b>gire</b>.';buzz(60);playTone(160,.08);
       return;
     }
     place(mine, i, size, horiz, placing);
@@ -367,18 +432,20 @@ let audioCtx=null;function ensureAudio(){if(!audioCtx){try{audioCtx=new (window.
       msgEl.textContent=opponentReady?'Os dois prontos! Preparando partida…':'✅ Frota pronta! Aguardando o adversário posicionar os navios…';
       if(opponentReady)beginOnlineBattle();return;
     }
-    phase = 'battle';playerTurn = true;msgEl.innerHTML = '🎯 Sua vez: toque no <b>radar inimigo</b>.';
+    autoPlace(foe);phase = 'battle';playerTurn = true;msgEl.innerHTML = '🎯 Sua vez: toque no <b>radar inimigo</b>.';
     startBtn.textContent = 'Reiniciar';startBtn.disabled = false;paint();
   }
 
   function shoot(i){
-    if (phase !== 'battle' || !playerTurn || over) return;
-    if (foe[i].shot) return;
+    if (phase !== 'battle' || over) return;
+    if (!playerTurn){msgEl.textContent='⏳ Aguarde sua vez para disparar.';buzz(40);return}
+    if (foe[i].shot){msgEl.textContent='⚠️ Você já disparou em '+coord(i)+'. Escolha outra casa.';buzz(40);playTone(160,.08);return}
+    lastFoe=i;
     if(onlineMode){
       playerTurn=false;connSend({type:'shot',index:i});msgEl.textContent='🎯 Disparo em '+coord(i)+' enviado. Aguardando o adversário…';paint();playTone(330);return;
     }
     foe[i].shot = true; shots++;
-    playTone(foe[i].ship>=0?660:220);
+    playTone(foe[i].ship>=0?660:220);buzz(foe[i].ship>=0?[40,40,80]:30);
     if (foe[i].ship >= 0) {
       hitsOnFoe++;
       msgEl.innerHTML = isSunk(foe,foe[i].ship) ? '🚢 Você afundou um navio inimigo em '+coord(i)+'!' : '💥 Acertou em '+coord(i)+'!';
@@ -415,7 +482,7 @@ let audioCtx=null;function ensureAudio(){if(!audioCtx){try{audioCtx=new (window.
     }
     if (target === undefined || target < 0) return;
 
-    mine[target].shot = true;
+    mine[target].shot = true;lastMine=target;buzz(mine[target].ship>=0?[60,40,60]:25);
     if (mine[target].ship >= 0) {
       aiHits.push(target);
       const r = Math.floor(target / SIZE), c = target % SIZE;
@@ -434,7 +501,7 @@ let audioCtx=null;function ensureAudio(){if(!audioCtx){try{audioCtx=new (window.
     paint();
 
     if (SHIPS.every(function(_, id){ return isSunk(mine, id); })) return finish(false);
-    playerTurn = true;
+    playerTurn = true;persistGame();
   }
 
   function finish(win){
@@ -445,13 +512,13 @@ let audioCtx=null;function ensureAudio(){if(!audioCtx){try{audioCtx=new (window.
       else{cup.active=false}
       saveStats();renderCup();
     }
-    over=true;phase='done';
+    over=true;phase='done';savedGame=null;const prevBest=bestShots;
     ovTitle.textContent=cupMatch?(cup.champion?'🏆 CAMPEÃO DA COPA NAVAL!':win?'🏅 Vitória na Copa Naval!':'💥 Eliminado da Copa Naval'):(win?'🏆 Você venceu!':onlineMode?'💥 Você perdeu!':'💀 A IA venceu');
     recordMatch(win);
     ovText.innerHTML=onlineMode?(win?'Você afundou toda a frota adversária em <b>'+shots+'</b> disparos. Boa estratégia!':'Sua frota foi totalmente afundada após <b>'+shots+'</b> disparos. Tente uma revanche!'):(win?'Afundou a frota inimiga com <b>'+hitsOnFoe+'</b> acertos em <b>'+shots+'</b> tiros. Vitórias: <b>'+wins+'</b>. Melhor partida: <b>'+(bestShots||'—')+'</b> tiros.':'A IA afundou seus navios após <b>'+shots+'</b> tiros. Vitórias registradas: <b>'+wins+'</b>. Tente de novo.');
     if(cupMatch){ovText.textContent=cup.champion?'Você venceu os três confrontos online e conquistou a taça! +300 XP de prêmio.':win?'Vitória no torneio! Você avançou para '+(cup.round===1?'a semifinal':'a grande final')+'. Crie ou entre em outra sala para continuar.':'Você foi eliminado após '+cup.wins+' vitória(s). A Copa Naval terminou para você desta vez.';if(cup.champion)ovTitle.textContent='🏆 CAMPEÃO DA COPA NAVAL!'}
     document.getElementById('ovBtn').textContent=onlineMode?'Jogar revanche':'Jogar de novo';
-    ov.classList.add('show');startBtn.textContent='Reiniciar';
+    if(win&&(!prevBest||shots<prevBest))ovText.innerHTML+=' <b>🏆 Novo recorde de tiros!</b>';ovText.innerHTML+=' Precisão: <b>'+(shots?Math.round(100*hitsOnFoe/shots):0)+'%</b>.';ov.classList.add('show');startBtn.textContent='Reiniciar';buzz(win?[80,50,80,50,160]:[120,60,120]);document.getElementById('ovBtn').focus();
   }
 
   document.getElementById('addFriendBtn').addEventListener('click',()=>{const input=document.getElementById('friendNameInput'),name=input.value.trim().slice(0,20);if(!name){document.getElementById('friendFeedback').textContent='Digite um apelido antes de adicionar.';return}if(name.toLowerCase()===rankPlayer.toLowerCase()){document.getElementById('friendFeedback').textContent='Esse é seu próprio apelido.';return}if(friends.some(f=>f.name.toLowerCase()===name.toLowerCase())){document.getElementById('friendFeedback').textContent='Esse amigo já está na lista.';return}if(friends.length>=30)friends.shift();friends.push({name,games:0,wins:0,lastPlayed:''});input.value='';saveStats();renderFriends();document.getElementById('friendFeedback').textContent='✅ '+name+' adicionado à sua lista.'});
@@ -472,12 +539,15 @@ let audioCtx=null;function ensureAudio(){if(!audioCtx){try{audioCtx=new (window.
     else startBattle();
   });
   document.getElementById('ovBtn').addEventListener('click',function(){if(phase==='done')reset()});
-  soundBtn.addEventListener('click',function(){soundOn=!soundOn;soundBtn.textContent=soundOn?'🔊 Som ligado':'🔇 Som desligado';if(soundOn)playTone(440,.08)});
+  function syncSoundBtn(){soundBtn.textContent=soundOn?'🔊 Som ligado':'🔇 Som desligado';soundBtn.setAttribute('aria-pressed',String(soundOn))}
+  soundBtn.addEventListener('click',function(){soundOn=!soundOn;syncSoundBtn();saveStats();if(soundOn)playTone(440,.08)});
   rotateBtn.addEventListener('click', function(){
-    horiz = !horiz;
+    if(phase!=='place')return;
+    horiz = !horiz;persistGame();
     msgEl.innerHTML = horiz ? '↔ Navios na horizontal.' : '↕ Navios na vertical.';
   });
   randomBtn.addEventListener('click', function(){
+    if(phase!=='place')return;
     autoPlace(mine);
     placing = SHIPS.length;
     startBtn.disabled = false;
@@ -493,14 +563,14 @@ let audioCtx=null;function ensureAudio(){if(!audioCtx){try{audioCtx=new (window.
   });
 
   window.addEventListener('keydown', function(e){
-    if (e.key.toLowerCase() === 'r' && phase === 'place') rotateBtn.click();
+    if (e.key.toLowerCase() === 'r' && phase === 'place' && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName||'')) rotateBtn.click();
   });
 
   document.getElementById('saveRankName').addEventListener('click',function(){rankPlayer=(document.getElementById('rankPlayerName').value.trim()||'Jogador').slice(0,18);saveStats();renderRanking();msgEl.textContent='✅ Nome do ranking salvo: '+rankPlayer});
   document.getElementById('profileAvatarSelect').addEventListener('change',function(){profileAvatar=this.value;saveStats();renderPlayerProfile();msgEl.textContent='✅ Avatar do perfil atualizado.'});
   document.getElementById('shareProfile').addEventListener('click',async function(){const text=profileShareText();try{if(navigator.share){await navigator.share({title:'Meu perfil — Batalha Naval',text});document.getElementById('profileNote').textContent='Perfil compartilhado!';}else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);document.getElementById('profileNote').textContent='Resumo copiado! Cole onde quiser compartilhar.';}else{document.getElementById('profileNote').textContent='Seu navegador não liberou o compartilhamento. Copie os dados exibidos: '+text;}}catch(error){if(error&&error.name==='AbortError')return;document.getElementById('profileNote').textContent='Não foi possível compartilhar agora. Tente novamente.';}});
 
-  reset();renderStats();
+  syncSoundBtn();if(!restoreGame())reset();renderStats();
   const inviteCode=new URLSearchParams(location.search).get('room');if(inviteCode&&/^[A-Z0-9]{6}$/i.test(inviteCode)){roomCodeInput.value=inviteCode.toUpperCase();roomEntry.hidden=false;onlineHelp.textContent='Convite recebido! Toque em Entrar com código para aceitar o desafio.';}
 })();
 </script>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070b14">
-<title>Banco Imobiliário — Jogos do Jhon v4.9</title>
+<title>Banco Imobiliário — Jogos do Jhon v4.10</title>
 <style>
 :root{--bg:#081b17;--card:#10271f;--line:#315747;--txt:#f4f3e8;--muted:#a8b9a8;--you:#4de1d0;--ia:#fb8d9c}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%}
@@ -391,7 +391,15 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 .pcard.active .avatar{box-shadow:0 0 0 3px color-mix(in srgb,var(--player-color) 40%,transparent),0 0 16px color-mix(in srgb,var(--player-color) 55%,transparent)}
 @keyframes turnGlow{0%,100%{box-shadow:0 0 0 2px color-mix(in srgb,var(--player-color) 18%,transparent),0 9px 22px #0004}50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--player-color) 42%,transparent),0 0 24px color-mix(in srgb,var(--player-color) 28%,transparent)}}
 @media(prefers-reduced-motion:reduce){.pcard.active{animation:none}}
-
+/* v4.10 · pausa, toque e acessibilidade */
+.btn,.form-field select,#historyBox summary{min-height:44px}
+.back{width:44px;height:44px;flex:0 0 44px}
+.center .btn{min-height:44px;padding:10px 18px}
+.property-actions .btn{min-height:44px}
+button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ffe27a;outline-offset:2px}
+#pauseBtn[aria-pressed="true"]{background:linear-gradient(135deg,#f8dfa0,#d9a952);color:#382510;border-color:#ffe7a8}
+body.paused .board-frame{filter:saturate(.55) brightness(.82)}
+@media(max-width:480px){.back{width:44px;height:44px}.toolbar .btn{min-height:44px}}
 </style>
 <style>.quick-guide{max-width:1120px;margin:0 auto 10px;background:#101e2d;border:1px solid #2a435c;border-radius:13px;padding:10px 14px;color:#eaf2f7}.quick-guide summary{cursor:pointer;font-weight:800;color:#8de3dc}.quick-guide ol{margin:9px 0 2px;padding-left:22px;color:#c5d4df;font-size:13px;line-height:1.65}.quick-guide li{margin:3px 0}</style></head>
 <body>
@@ -399,20 +407,20 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
     <a class="back" href="../index.html" title="Voltar ao Arcade" aria-label="Voltar ao Arcade">←</a>
     <div class="brandmark">🏘️</div>
     <div class="brandcopy"><h1>Banco Imobiliário</h1><p class="kicker">NEGÓCIOS · PROPRIEDADES · ESTRATÉGIA</p></div>
-    <span class="version-pill">JOGO v4.9</span>
+    <span class="version-pill">JOGO v4.10</span>
   </header>
-  <details class="quick-guide"><summary>❔ Como jogar — guia rápido</summary><ol><li>Escolha se vai jogar contra a máquina ou em dupla, além de dados virtuais ou reais.</li><li>Toque em <b>Começar partida</b>.</li><li>Com dados virtuais, o jogo faz o lançamento. Com dados reais, informe os valores físicos de 1 a 6 quando solicitado.</li><li>No modo de dois jogadores, passe o aparelho para a outra pessoa quando aparecer a vez dela.</li><li>Ao cair num imóvel livre, o participante da vez escolhe comprar ou passar. Use <b>Imóveis</b> para construir, vender melhorias ou hipotecar.</li></ol></details>
+  <details class="quick-guide"><summary>❔ Como jogar — guia rápido</summary><ol><li>Escolha se vai jogar contra a máquina ou em dupla, além de dados virtuais ou reais.</li><li>Toque em <b>Começar partida</b>.</li><li>Com dados virtuais, o jogo faz o lançamento. Com dados reais, informe os valores físicos de 1 a 6 quando solicitado.</li><li>No modo de dois jogadores, passe o aparelho para a outra pessoa quando aparecer a vez dela.</li><li><b>P</b> pausa/retoma, <b>Espaço</b> lança os dados, <b>S</b> salva e <b>M</b> liga/desliga o som. A partida é salva automaticamente a cada troca de turno.</li><li>Ao cair num imóvel livre, o participante da vez escolhe comprar ou passar. Use <b>Imóveis</b> para construir, vender melhorias ou hipotecar.</li></ol></details>
   <section class="hud" aria-label="Patrimônio dos jogadores">
     <div class="pcard you active" id="player0"><div class="avatar">🚙</div><div class="player-info"><div class="player-name">VOCÊ <span class="turn-tag" id="turnTag0">SUA VEZ</span></div><b id="cash0">R$ 1.000</b><small id="assets0">Caixa inicial · sem imóveis</small></div></div>
     <div class="pcard ia" id="player1"><div class="avatar">🤖</div><div class="player-info"><div class="player-name">IA · ESTRATÉGICA <span class="turn-tag" id="turnTag1">AGUARDANDO</span></div><b id="cash1">R$ 1.000</b><small id="assets1">Caixa inicial · sem imóveis</small></div></div>
   </section>
   <section class="board-frame" aria-label="Tabuleiro do Banco Imobiliário"><div id="board"></div></section>
-  <div class="activity-bar"><span class="activity-icon">📣</span><div class="msg" id="msg">Configure sua partida para começar.</div></div>
-  <div class="toolbar"><button class="btn secondary" id="manageBtn">🏘️ Imóveis</button><button class="btn secondary" id="portfolioBtn">📈 Patrimônio</button><button class="btn secondary" id="saveBtn">💾 Salvar</button><button class="btn secondary" id="loadBtn">↩️ Carregar</button><button class="btn secondary" id="restartBtn">⚙️ Partida</button><button class="btn secondary" id="historyBtn">📜 Histórico</button></div>
+  <div class="activity-bar"><span class="activity-icon">📣</span><div class="msg" id="msg" role="status" aria-live="polite" aria-atomic="true">Configure sua partida para começar.</div></div>
+  <div class="toolbar"><button class="btn secondary" id="manageBtn">🏘️ Imóveis</button><button class="btn secondary" id="portfolioBtn">📈 Patrimônio</button><button class="btn secondary" id="saveBtn">💾 Salvar</button><button class="btn secondary" id="loadBtn">↩️ Carregar</button><button class="btn secondary" id="restartBtn">⚙️ Partida</button><button class="btn secondary" id="historyBtn">📜 Histórico</button><button type="button" class="btn secondary" id="pauseBtn" aria-pressed="false" disabled>⏸️ Pausar</button><button type="button" class="btn secondary" id="soundBtn" aria-pressed="true">🔊 Som ligado</button></div>
   <details id="historyBox"><summary>📜 ÚLTIMAS JOGADAS · <span id="historyCount">0</span></summary><ol id="historyList"><li>A partida ainda não começou.</li></ol></details>
   <div class="legend"><span class="legend-item"><i class="legend-dot" style="--dot:var(--you)"></i> SEUS IMÓVEIS</span><span class="legend-item"><i class="legend-dot" style="--dot:var(--ia)"></i> IMÓVEIS DA IA</span><span class="legend-item">🏠 CASAS CONSTRUÍDAS</span></div>
-  <div class="ver">BANCO IMOBILIÁRIO · VERSÃO 4.9</div>
-  <div id="deedOv" class="modal-cover">
+  <div class="ver">BANCO IMOBILIÁRIO · VERSÃO 4.10</div>
+  <div id="deedOv" role="dialog" aria-modal="true" aria-label="Escritura do imóvel" class="modal-cover">
     <div class="modal-card deed-card">
       <div class="deed-top"><span class="deed-kicker">ESCRITURA IMOBILIÁRIA</span><span class="deed-group" id="deedGroup">BAIRRO</span></div>
       <div class="deed-hero" id="deedHero"><span id="deedIcon">🏡</span><div class="deed-art"><i></i><i></i><i></i></div></div>
@@ -423,7 +431,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
       <div class="modal-actions"><button class="btn secondary" id="deedClose">Fechar escritura</button><button class="btn" id="deedManage">Gerenciar imóveis</button></div>
     </div>
   </div>
-  <div id="portfolioOv" class="modal-cover">
+  <div id="portfolioOv" role="dialog" aria-modal="true" aria-label="Evolução do patrimônio" class="modal-cover">
     <div class="modal-card">
       <h2>📈 Evolução do patrimônio</h2>
       <p class="intro">Compare caixa, imóveis e investimentos ao longo da partida.</p>
@@ -433,7 +441,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
       <div class="modal-actions"><button class="btn secondary" id="portfolioClose">Fechar</button></div>
     </div>
   </div>
-  <div id="auctionOv" class="modal-cover">
+  <div id="auctionOv" role="dialog" aria-modal="true" aria-label="Leilão imobiliário" class="modal-cover">
     <div class="modal-card auction-card">
       <div class="auction-gavel">🔨</div><span class="deed-kicker">LEILÃO IMOBILIÁRIO</span>
       <h2 id="auctionName">Imóvel em leilão</h2>
@@ -446,13 +454,13 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
   <div id="eventCard" class="event-card" aria-live="polite">
     <div class="event-art" id="eventArt">🎴</div><div class="event-copy"><small id="eventKicker">CARTA DE SORTE</small><b id="eventTitle">Oportunidade</b><span id="eventDescription"></span></div>
   </div>
-  <div id="sheet">
+  <div id="sheet" role="dialog" aria-label="Decisão sobre imóvel">
     <div class="sheet-head"><span id="sheetLabel">OPORTUNIDADE IMOBILIÁRIA</span><span class="sheet-badge">DECISÃO</span></div>
     <div class="sheet-property"><div class="sheet-icon" id="sheetIcon">🏡</div><p id="sheetText"></p></div>
     <div class="row"><button class="btn no" id="sheetNo">Passar</button><button class="btn" id="sheetYes">Comprar</button></div>
   </div>
 
-  <div id="setupOv" class="modal-cover show">
+  <div id="setupOv" role="dialog" aria-modal="true" aria-label="Preparar partida" class="modal-cover show">
     <div class="modal-card">
       <h2>🏦 Prepare sua partida</h2>
       <p class="intro">Escolha se vai jogar contra a máquina ou em dupla no mesmo aparelho, além de usar dados virtuais ou físicos. Uma rodada completa tem a vez de cada participante. A partida termina por falência ou pelo limite escolhido; nesse caso, vence quem tiver o maior patrimônio total.</p>
@@ -469,7 +477,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
       <div class="modal-actions"><button class="btn" id="startGameBtn">🎲 Começar partida</button></div>
     </div>
   </div>
-  <div id="realDiceOv" class="modal-cover">
+  <div id="realDiceOv" role="dialog" aria-modal="true" aria-label="Informar dados reais" class="modal-cover">
     <div class="modal-card">
       <h2>🎲 Informe os dados</h2>
       <p class="intro" id="realDiceIntro">Digite os valores que saíram nos dois dados físicos.</p>
@@ -480,7 +488,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
       <div class="modal-actions"><button class="btn secondary" id="realDiceCancel">Cancelar</button><button class="btn" id="realDiceConfirm">Confirmar resultado</button></div>
     </div>
   </div>
-  <div id="managerOv" class="modal-cover">
+  <div id="managerOv" role="dialog" aria-modal="true" aria-label="Gestão imobiliária" class="modal-cover">
     <div class="modal-card">
       <h2 id="managerTitle">🏘️ Gestão imobiliária</h2>
       <p class="intro" id="managerIntro">Invista, negocie ou use seus imóveis para conseguir liquidez.</p>
@@ -489,7 +497,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
       <div class="modal-actions"><button class="btn secondary" id="managerCloseBtn">Fechar</button></div>
     </div>
   </div>
-  <div id="ov" class="modal-cover">
+  <div id="ov" role="dialog" aria-modal="true" aria-label="Resultado da partida" class="modal-cover">
     <div class="modal-card panel">
       <h2 id="ovTitle"></h2>
       <p id="ovText"></p>
@@ -503,7 +511,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 (function(){
 
 // Web Audio API - Som Retrô
-let audioCtx=null;function ensureAudio(){if(!audioCtx){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}}function tone(f,d,t='square',v=.05){if(!soundOn||!audioCtx)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+d);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+d)}function sfxMove(){tone(220,.04,'square',.03)}function sfxClick(){tone(440,.08,'triangle',.05)}
+let audioCtx=null,soundOn=true;function ensureAudio(){if(!audioCtx){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume().catch(()=>{})}function tone(f,d,t='square',v=.05){if(!soundOn||!audioCtx)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+d);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+d)}function sfxMove(){tone(220,.04,'square',.03)}function sfxClick(){tone(440,.08,'triangle',.05)}
 
 'use strict';
 const START_SPACES=[
@@ -533,7 +541,7 @@ const setupOv=$('setupOv'),managerOv=$('managerOv'),ov=$('ov'),toast=$('toast');
 const cashEls=[$('cash0'),$('cash1')],playerEls=[$('player0'),$('player1')],assetEls=[$('assets0'),$('assets1')],turnTags=[$('turnTag0'),$('turnTag1')];
 let spaces=[],players=[],turn=0,busy=true,over=false,started=false,dice='',diceFaces=[],diceRolling=false,pendingAction=null,pendingDebt=null;
 let startingCash=1000,roundLimit=30,rounds=0,history=[],tradeOffer=null,toastTimer=null,managerFinishTurn=false,gameMode='ai',diceMode='virtual',aiDifficulty='normal';
-let wealthHistory=[],auction=null,auctionTimer=null,auctionBidTimer=null,eventCardTimer=null,nightMode=false,moveSequenceId=0;
+let wealthHistory=[],paused=false,aiTurnPending=false,auction=null,auctionTimer=null,auctionBidTimer=null,eventCardTimer=null,nightMode=false,moveSequenceId=0;
 const DICE=['','⚀','⚁','⚂','⚃','⚄','⚅'];
 function money(v){return 'R$ '+Math.round(v).toLocaleString('pt-BR')}
 function playerName(idx){return idx===0?'Você':gameMode==='two'?'Jogador 2':'IA'}
@@ -552,6 +560,12 @@ function showToast(text,loss,playerIndex){
  try{if(navigator.vibrate)navigator.vibrate(loss?[70,35,70]:35)}catch(e){}
 }
 function setMessage(text){msgEl.innerHTML=text}
+const PREFS_KEY='jhonBancoImobiliarioPrefsV1';
+function savePrefs(){try{localStorage.setItem(PREFS_KEY,JSON.stringify({gameMode:$('gameMode').value,diceMode:$('diceMode').value,aiDifficulty:$('aiDifficulty').value,startingCash:$('startingCash').value,roundLimit:$('roundLimit').value,soundOn}))}catch(e){}}
+function loadPrefs(){try{const p=JSON.parse(localStorage.getItem(PREFS_KEY)||'null');if(!p)return;const set=(id,vals,v)=>{if(vals.includes(String(v)))$(id).value=String(v)};set('gameMode',['ai','two'],p.gameMode);set('diceMode',['virtual','real'],p.diceMode);set('aiDifficulty',['easy','normal','hard','expert'],p.aiDifficulty);set('startingCash',['800','1000','1500','2000'],p.startingCash);set('roundLimit',['20','30','50','0'],p.roundLimit);if(typeof p.soundOn==='boolean')soundOn=p.soundOn}catch(e){}}
+function updateControlButtons(){const b=$('soundBtn');if(b){b.textContent=soundOn?'🔊 Som ligado':'🔇 Som desligado';b.setAttribute('aria-pressed',String(soundOn))}const pb=$('pauseBtn');if(pb){pb.textContent=paused?'▶️ Retomar':'⏸️ Pausar';pb.setAttribute('aria-pressed',String(paused));pb.disabled=!started||over}const lb=$('loadBtn');if(lb){let has=false;try{has=!!localStorage.getItem('jhonBancoImobiliarioSave')}catch(e){}lb.disabled=!has;lb.title=has?'Carregar partida salva':'Nenhuma partida salva'}}
+function setPaused(v){if(!started||over)return;paused=!!v;document.body.classList.toggle('paused',paused);updateControlButtons();if(paused){setMessage('⏸️ <b>Partida pausada.</b> Lançamentos e contagem do leilão estão suspensos. Toque em Retomar ou pressione P.')}else{setMessage('▶️ <b>Partida retomada.</b> Vez de '+playerName(turn)+'.');if(aiTurnPending)setTimeout(()=>{if(started&&!over&&!paused)roll(true)},450);if(auction)scheduleAIAuctionBid()}}
+function autoSave(){if(started&&!over&&!pendingDebt&&!pendingAction&&!auction)saveGame(true)}
 const PROPERTY_GROUPS=[
  {id:'nobre',name:'Nobre',color:'#e8bc58',members:['Centro','Avenida']},
  {id:'litoral',name:'Litoral',color:'#43b8d4',members:['Praia','Alameda']},
@@ -611,7 +625,7 @@ function render(){
   const p=cellPos(i),at0=players[0].pos===i,at1=players[1].pos===i,group=groupFor(s),complete=group&&ownsGroup(s.owner,group),d=document.createElement('div');
   d.className='space space-'+sideFor(i)+(s.owner===0?' own0':s.owner===1?' own1':'')+(at0||at1?' here':'')+(s.mortgaged?' mortgaged':'')+(complete?' group-complete':'');
   d.dataset.type=s.type;d.dataset.index=i;d.style.setProperty('--accent',group?group.color:accentFor(s));d.style.gridRow=p.r;d.style.gridColumn=p.c;
-  d.setAttribute('role','button');d.setAttribute('tabindex','0');d.setAttribute('aria-label',s.name+(s.type==='prop'?', aluguel '+money(rentFor(s)):''));
+  d.setAttribute('role','button');d.setAttribute('tabindex','0');d.setAttribute('aria-label',s.name+', '+kindFor(s).toLowerCase()+(s.type==='prop'?', preço '+money(s.price)+', aluguel '+money(rentFor(s))+', '+(s.owner===-1?'livre':'de '+playerName(s.owner))+(s.buildings?', '+(s.buildings===4?'hotel':s.buildings+' casa(s)'):'')+(s.mortgaged?', hipotecado':''):'')+(at0?', você está aqui':'')+(at1?', '+playerName(1)+' está aqui':''));
   const owners=s.owner===0?'SEU':s.owner===1?(gameMode==='two'?'JOGADOR 2':'IA'):'';
   const pawns=(at0?'<span class="pawn pawn-you" title="Você">🚙</span>':'')+(at1?'<span class="pawn pawn-ia" title="'+playerName(1)+'">'+playerEmoji(1)+'</span>':'');
   const value=s.type==='prop'?'<span>COMPRA</span> <strong>'+money(s.price)+'</strong>':'';
@@ -685,6 +699,7 @@ function updateAuctionUI(){
 function scheduleAIAuctionBid(){
  if(auctionBidTimer)clearTimeout(auctionBidTimer);
  auctionBidTimer=setTimeout(()=>{
+  if(paused){scheduleAIAuctionBid();return}
   if(!auction||auction.leader===1||auction.aiBids>=3)return;
   const s=spaces[auction.index],favorites=['Centro','Avenida','Jardim','Colina'];
   const score=s.rent/s.price+(favorites.includes(s.name) ? 0.05 : 0),next=auction.price+50;
@@ -704,7 +719,7 @@ function startAuction(index){
  logEvent('Leilão aberto para '+spaces[index].name+'. Lance mínimo: R$ 50.');
  if(auctionTimer)clearInterval(auctionTimer);
  auctionTimer=setInterval(()=>{
-  if(!auction)return;
+  if(!auction||paused)return;
   auction.seconds--;updateAuctionUI();
   if(auction.seconds<=0)finishAuction();
  },1000);
@@ -733,9 +748,10 @@ function animateDayNight(){
  const center=boardEl.querySelector('.center');
  if(center){center.dataset.time=nightMode?'night':'day';const label=center.querySelector('.center-kicker');if(label)label.textContent='CLUBE DOS INVESTIDORES · '+(nightMode?'CIDADE À NOITE':'CIDADE DE DIA')}
 }
-function showSetup(){started=false;busy=true;pendingDebt=null;pendingAction=null;managerFinishTurn=false;$('realDiceOv').classList.remove('show');moveSequenceId++;if(auctionTimer)clearInterval(auctionTimer);if(auctionBidTimer)clearTimeout(auctionBidTimer);if(eventCardTimer)clearTimeout(eventCardTimer);$('eventCard').classList.remove('show');auction=null;$('auctionOv').classList.remove('show');$('deedOv').classList.remove('show');$('portfolioOv').classList.remove('show');sheet.classList.remove('show');setupOv.classList.add('show');managerOv.classList.remove('show');ov.classList.remove('show')}
+function showSetup(){paused=false;aiTurnPending=false;document.body.classList.remove('paused');started=false;busy=true;pendingDebt=null;pendingAction=null;managerFinishTurn=false;$('realDiceOv').classList.remove('show');moveSequenceId++;if(auctionTimer)clearInterval(auctionTimer);if(auctionBidTimer)clearTimeout(auctionBidTimer);if(eventCardTimer)clearTimeout(eventCardTimer);$('eventCard').classList.remove('show');auction=null;$('auctionOv').classList.remove('show');$('deedOv').classList.remove('show');$('portfolioOv').classList.remove('show');sheet.classList.remove('show');setupOv.classList.add('show');managerOv.classList.remove('show');ov.classList.remove('show');updateControlButtons()}
 function startGame(){
  gameMode=$('gameMode').value==='two'?'two':'ai';diceMode=$('diceMode').value==='real'?'real':'virtual';aiDifficulty=$('aiDifficulty').value||'normal';
+ savePrefs();paused=false;aiTurnPending=false;document.body.classList.remove('paused');
  startingCash=Number($('startingCash').value)||1000;roundLimit=Number($('roundLimit').value)||0;rounds=0;history=[];wealthHistory=[];pendingDebt=null;pendingAction=null;managerFinishTurn=false;auction=null;
  spaces=START_SPACES.map(s=>Object.assign({},s,{owner:-1,buildings:0,mortgaged:false}));
  players=[{cash:startingCash,pos:0},{cash:startingCash,pos:0}];turn=0;busy=false;over=false;started=true;dice='';diceFaces=[];diceRolling=false;
@@ -746,7 +762,7 @@ function startGame(){
  $('player1').querySelector('.player-name').firstChild.textContent=(gameMode==='two'?'JOGADOR 2':'IA · ESTRATÉGICA')+' ';
  $('player1').querySelector('.avatar').textContent=playerEmoji(1);
  logEvent('Partida iniciada com '+money(startingCash)+' por jogador e '+(roundLimit?roundLimit+' rodadas':'sem limite de rodadas')+'.');
- recordWealth();render();
+ recordWealth();render();updateControlButtons();autoSave();
 }
 function animatePlayerMove(idx,steps,done){
  const seq=++moveSequenceId,dir=steps>=0?1:-1,total=Math.abs(steps),start=players[idx].pos;
@@ -770,6 +786,8 @@ function animatePlayerMove(idx,steps,done){
  tick();
 }
 function roll(isAI){
+ if(paused){if(!isAI)setMessage('⏸️ Partida pausada. Toque em Retomar ou pressione P.');return}
+ if(isAI)aiTurnPending=false;
  if(!started||busy||over||(turn===1&&gameMode==='ai'&&!isAI)||(isAI&&gameMode==='two'))return;
  if(diceMode==='real'&&!isAI){busy=true;$('realDiceIntro').textContent=playerName(turn)+': informe o resultado dos dois dados físicos.';$('realDiceOv').classList.add('show');return}
  runDice(1+Math.floor(Math.random()*6),1+Math.floor(Math.random()*6),turn);
@@ -780,7 +798,7 @@ function confirmRealDice(){
  $('realDiceOv').classList.remove('show');runDice(d1,d2,turn);
 }
 function runDice(d1,d2,idx){
- busy=true;diceFaces=[d1,d2];dice=d1+d2;diceRolling=true;
+ busy=true;diceFaces=[d1,d2];dice=d1+d2;diceRolling=true;ensureAudio();sfxClick();
  const who=playerName(idx);setMessage('🎲 '+who+' lançou '+d1+' + '+d2+' = <b>'+dice+'</b>. Os dados estão rolando…');
  logEvent(who+' rolou '+d1+' e '+d2+' (total '+dice+').');render();
  setTimeout(()=>{
@@ -798,13 +816,14 @@ function nextTurn(){
  if(over)return;
  if(turn===0){
   turn=1;
-  if(gameMode==='ai'){busy=true;render();setTimeout(()=>{if(started&&!over)roll(true)},720)}
+  if(gameMode==='ai'){busy=true;aiTurnPending=true;render();setTimeout(()=>{if(started&&!over&&!paused)roll(true)},720)}
   else{busy=false;render();setMessage('👥 Vez do Jogador 2. Passe o aparelho para a outra pessoa e faça o lançamento.')}
  }else{
   rounds++;recordWealth();
   if(roundLimit&&rounds>=roundLimit){endGame('rounds');return}
   turn=0;busy=false;render();setMessage('Sua vez! Escolha sua próxima jogada.');
  }
+ autoSave();
 }
 function resolve(i,fromCard){
  const s=spaces[i],idx=turn,who=playerName(idx);
@@ -983,15 +1002,15 @@ function handleManagerClick(e){
 }
 function finishBankruptcy(){if(!pendingDebt)return;const loser=pendingDebt.idx,winner=1-loser;pendingDebt=null;endGame('bankruptcy',winner)}
 function endGame(reason,winner){
- over=true;busy=true;started=false;recordWealth();sheet.classList.remove('show');managerOv.classList.remove('show');$('deedOv').classList.remove('show');$('portfolioOv').classList.remove('show');$('auctionOv').classList.remove('show');$('eventCard').classList.remove('show');if(eventCardTimer)clearTimeout(eventCardTimer);if(auctionTimer)clearInterval(auctionTimer);if(auctionBidTimer)clearTimeout(auctionBidTimer);auction=null;
+ over=true;busy=true;started=false;paused=false;aiTurnPending=false;document.body.classList.remove('paused');try{localStorage.removeItem('jhonBancoImobiliarioSave')}catch(e){}recordWealth();sheet.classList.remove('show');managerOv.classList.remove('show');$('deedOv').classList.remove('show');$('portfolioOv').classList.remove('show');$('auctionOv').classList.remove('show');$('eventCard').classList.remove('show');if(eventCardTimer)clearTimeout(eventCardTimer);if(auctionTimer)clearInterval(auctionTimer);if(auctionBidTimer)clearTimeout(auctionBidTimer);auction=null;
  const values=[assetValue(0),assetValue(1)];
- if(winner===undefined)winner=values[0]>=values[1]?0:1;
- const title=winner===0?'🏆 Você venceu!':gameMode==='two'?'🏆 Jogador 2 venceu!':'🤖 A IA venceu!';
+ if(winner===undefined)winner=values[0]===values[1]?-1:values[0]>values[1]?0:1;
+ const title=winner===-1?'🤝 Empate!':winner===0?'🏆 Você venceu!':gameMode==='two'?'🏆 Jogador 2 venceu!':'🤖 A IA venceu!';ensureAudio();tone(winner===0?660:330,.25,'triangle',.06);
  $('ovTitle').textContent=title;
- $('ovText').innerHTML=reason==='rounds'?'As '+roundLimit+' rodadas terminaram. O vencedor foi definido pelo patrimônio total.':'A partida terminou por falência. O patrimônio foi usado para desempate.';
- $('resultStats').innerHTML='<div class="result-grid"><div class="result-stat"><small>VOCÊ</small><b>'+money(values[0])+'</b></div><div class="result-stat"><small>'+(gameMode==='two'?'JOGADOR 2':'IA')+'</small><b>'+money(values[1])+'</b></div></div>';
- logEvent('Fim de jogo: '+playerName(winner)+' venceu. Patrimônio '+money(values[0])+' x '+money(values[1])+'.');
- ov.classList.add('show');render();
+ $('ovText').innerHTML=reason==='rounds'?('As '+roundLimit+' rodadas terminaram.'+(winner===-1?' Patrimônios iguais: ninguém venceu.':' Venceu quem tinha o maior patrimônio total.')):('A partida terminou por falência de '+playerName(1-winner)+'.');
+ $('resultStats').innerHTML='<div class="result-grid"><div class="result-stat"><small>VOCÊ</small><b>'+money(values[0])+'</b></div><div class="result-stat"><small>'+(gameMode==='two'?'JOGADOR 2':'IA')+'</small><b>'+money(values[1])+'</b></div><div class="result-stat"><small>RODADAS JOGADAS</small><b>'+rounds+'</b></div><div class="result-stat"><small>IMÓVEIS (VOCÊ × '+(gameMode==='two'?'J2':'IA')+')</small><b>'+spaces.filter(s=>s.owner===0).length+' × '+spaces.filter(s=>s.owner===1).length+'</b></div></div>';
+ logEvent('Fim de jogo: '+(winner===-1?'empate':playerName(winner)+' venceu')+'. Patrimônio '+money(values[0])+' x '+money(values[1])+'.');
+ ov.classList.add('show');render();updateControlButtons();
 }
 function performPending(){
  if(!pendingAction)return;
@@ -1003,14 +1022,14 @@ function performPending(){
   const cost=upgradeCost(s);if(players[actor].cash<cost||s.mortgaged||s.buildings>=4){sheet.classList.remove('show');pendingAction=null;return}
   players[actor].cash-=cost;s.buildings++;logEvent(who+' construiu '+(s.buildings===4?'um hotel':'uma casa')+' em '+s.name+' por '+money(cost)+'.','gain');showToast(s.buildings===4?'🏨 Hotel construído':'🏠 Casa construída',false,actor);
  }
- pendingAction=null;sheet.classList.remove('show');render();nextTurn();
+ pendingAction=null;sheet.classList.remove('show');ensureAudio();sfxClick();render();nextTurn();
 }
-function saveGame(){
- if(!started||over){setMessage('Inicie uma partida antes de salvar.');return false}
- if(pendingDebt||pendingAction||auction){setMessage('Conclua a decisão ou o leilão antes de salvar.');return false}
+function saveGame(quiet){
+ if(!started||over){if(!quiet)setMessage('Inicie uma partida antes de salvar.');return false}
+ if(pendingDebt||pendingAction||auction){if(!quiet)setMessage('Conclua a decisão ou o leilão antes de salvar.');return false}
  const data={version:1,gameMode,diceMode,aiDifficulty,startingCash,roundLimit,rounds,turn,spaces,players,history,wealthHistory,dice,diceFaces};
- try{localStorage.setItem('jhonBancoImobiliarioSave',JSON.stringify(data));setMessage('💾 <b>Partida salva neste aparelho!</b> Você pode fechar a página e continuar depois.');showToast('Partida salva',false);return true}
- catch(e){setMessage('Não foi possível salvar. Verifique o espaço disponível no navegador.');return false}
+ try{localStorage.setItem('jhonBancoImobiliarioSave',JSON.stringify(data));if(!quiet){setMessage('💾 <b>Partida salva neste aparelho!</b> Você pode fechar a página e continuar depois.');showToast('Partida salva',false)}updateControlButtons();return true}
+ catch(e){if(!quiet)setMessage('Não foi possível salvar. Verifique o espaço disponível no navegador.');return false}
 }
 function loadGame(){
  let data;try{data=JSON.parse(localStorage.getItem('jhonBancoImobiliarioSave')||'null')}catch(e){data=null}
@@ -1022,28 +1041,33 @@ function loadGame(){
  players=data.players.map(p=>({cash:Number(p.cash),pos:Math.max(0,Math.min(START_SPACES.length-1,Number(p.pos)||0))}));
  history=Array.isArray(data.history)?data.history.slice(0,24):[];wealthHistory=Array.isArray(data.wealthHistory)?data.wealthHistory.slice(-32):[];
  dice=Number(data.dice)||'';diceFaces=Array.isArray(data.diceFaces)?data.diceFaces.slice(0,2):[];
- pendingDebt=null;pendingAction=null;auction=null;busy=false;over=false;started=true;managerFinishTurn=false;
+ pendingDebt=null;pendingAction=null;auction=null;paused=false;document.body.classList.remove('paused');busy=false;over=false;started=true;managerFinishTurn=false;
  setupOv.classList.remove('show');managerOv.classList.remove('show');ov.classList.remove('show');sheet.classList.remove('show');
  $('gameMode').value=gameMode;$('diceMode').value=diceMode;$('aiDifficulty').value=aiDifficulty;$('startingCash').value=String(startingCash);$('roundLimit').value=String(roundLimit);
  $('historyCount').textContent=history.length;$('historyList').innerHTML=history.slice(0,8).map(x=>'<li class="'+(x.type||'')+'">'+x.text+'</li>').join('')||'<li>Partida restaurada.</li>';
  $('player1').querySelector('.player-name').firstChild.textContent=(gameMode==='two'?'JOGADOR 2':'IA · '+aiDifficulty.toUpperCase())+' ';
  $('player1').querySelector('.avatar').textContent=playerEmoji(1);
  render();setMessage('↩️ <b>Partida carregada!</b> Continue de onde parou.');
- if(turn===1&&gameMode==='ai'){busy=true;render();setTimeout(()=>{if(started&&!over)roll(true)},650)}
+ if(turn===1&&gameMode==='ai'){busy=true;aiTurnPending=true;render();setTimeout(()=>{if(started&&!over&&!paused)roll(true)},650)}updateControlButtons();
  showToast('Partida carregada',false);return true;
 }
 function init(){
  spaces=START_SPACES.map(s=>Object.assign({},s,{owner:-1,buildings:0,mortgaged:false}));
  players=[{cash:1000,pos:0},{cash:1000,pos:0}];turn=0;busy=true;over=false;started=false;rounds=0;dice='';diceFaces=[];diceRolling=false;
  $('historyCount').textContent='0';$('historyList').innerHTML='<li>Configure a partida para começar.</li>';
- render();showSetup();setMessage('Configure o saldo inicial e a duração da partida.');
+ loadPrefs();render();showSetup();updateControlButtons();setMessage('Configure o saldo inicial e a duração da partida.');
 }
 $('saveBtn').addEventListener('click',saveGame);
-$('loadBtn').addEventListener('click',loadGame);
+$('loadBtn').addEventListener('click',()=>{if(started&&!over&&!confirm('Carregar a partida salva e abandonar a atual?'))return;loadGame()});
 $('startGameBtn').addEventListener('click',startGame);
 $('realDiceConfirm').addEventListener('click',confirmRealDice);
 $('realDiceCancel').addEventListener('click',()=>{$('realDiceOv').classList.remove('show');busy=false;render();setMessage('Lançamento cancelado. '+playerName(turn)+', pode lançar novamente quando estiver pronto.')});
-$('restartBtn').addEventListener('click',showSetup);
+$('restartBtn').addEventListener('click',()=>{if(started&&!over&&!confirm('Abrir a configuração de nova partida? A partida atual fica salva automaticamente na última troca de turno.'))return;showSetup()});
+$('pauseBtn').addEventListener('click',()=>setPaused(!paused));
+$('soundBtn').addEventListener('click',()=>{soundOn=!soundOn;savePrefs();updateControlButtons();if(soundOn){ensureAudio();sfxClick()}});
+['gameMode','diceMode','aiDifficulty','startingCash','roundLimit'].forEach(id=>$(id).addEventListener('change',savePrefs));
+document.addEventListener('pointerdown',ensureAudio,{once:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&started&&!over){autoSave();if(auction||aiTurnPending)setPaused(true)}});
 $('portfolioBtn').addEventListener('click',()=>{if(started&&!over)openPortfolio()});
 $('portfolioClose').addEventListener('click',()=>$('portfolioOv').classList.remove('show'));
 $('deedClose').addEventListener('click',()=>$('deedOv').classList.remove('show'));
@@ -1076,7 +1100,16 @@ $('managerCloseBtn').insertAdjacentHTML('afterend','<button class="btn declare-b
 $('declareBtn').addEventListener('click',finishBankruptcy);
 const originalOpenManager=openManager;
 openManager=function(emergency){originalOpenManager(emergency);$('declareBtn').style.display=emergency?'block':'none'};
-window.addEventListener('keydown',e=>{if(e.key==='Enter'&&started&&!busy&&!over&&turn===0)roll(false);if(e.key==='Escape'&&!pendingDebt){managerOv.classList.remove('show');if(managerFinishTurn){managerFinishTurn=false;nextTurn()}if(sheet.classList.contains('show')){sheet.classList.remove('show');pendingAction=null;nextTurn()}}});
+window.addEventListener('keydown',e=>{
+ const tag=(e.target&&e.target.tagName)||'';
+ if(e.metaKey||e.ctrlKey||e.altKey||['INPUT','SELECT','TEXTAREA'].includes(tag))return;
+ const k=e.key.toLowerCase();
+ if(k==='p'&&started&&!over){e.preventDefault();setPaused(!paused);return}
+ if(k==='m'){e.preventDefault();$('soundBtn').click();return}
+ if(k==='s'&&started&&!over){e.preventDefault();saveGame(false);return}
+ if((e.key===' '||e.key==='Enter')&&started&&!busy&&!over&&!paused&&(turn===0||gameMode==='two')&&!document.querySelector('.modal-cover.show')&&!sheet.classList.contains('show')&&tag!=='BUTTON'&&tag!=='SUMMARY'&&tag!=='A'){e.preventDefault();roll(false);return}
+ if(e.key==='Escape'&&!pendingDebt){$('deedOv').classList.remove('show');$('portfolioOv').classList.remove('show');managerOv.classList.remove('show');if(managerFinishTurn){managerFinishTurn=false;nextTurn()}if(sheet.classList.contains('show')){sheet.classList.remove('show');pendingAction=null;nextTurn()}}
+});
 init();
 setInterval(animateDayNight,45000);
 })();

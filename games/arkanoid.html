@@ -1,12 +1,19 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#080d1a"><title>Arkanoid · Jogos do Jhon · v1.4</title><style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#080d1a"><title>Arkanoid · Jogos do Jhon · v1.5</title><style>
 :root{color-scheme:dark;--bg:#080d1a;--panel:#111c30;--line:#263750;--txt:#edf5ff;--muted:#9fb0c8;--cyan:#22d3ee;--purple:#a78bfa;--green:#34d399;--gold:#fbbf24}*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:16px;background:radial-gradient(900px 450px at 12% -10%,#12334a 0,transparent 65%),radial-gradient(750px 430px at 100% 0,#291a4b 0,transparent 65%),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,sans-serif;display:flex;justify-content:center}.wrap{width:min(100%,960px)}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:11px}.brand .emoji{font-size:34px}.brand h1{font-size:clamp(20px,4vw,30px);margin:0}.brand p{margin:4px 0 0;color:var(--muted);font-size:12px}.ver{display:inline-block;color:#9fb0c8;font-size:11px;border:1px solid var(--line);padding:4px 9px;border-radius:99px;margin-top:6px}.back{color:#a5f3fc;text-decoration:none;border:1px solid #276078;background:#0b2635;padding:10px 13px;border-radius:11px;font-weight:700;font-size:13px}.panel{background:linear-gradient(145deg,#142139,#0d1729);border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:0 12px 40px #0004}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-bottom:12px}.stat{background:#091321;border:1px solid var(--line);border-radius:11px;padding:8px 12px;min-width:88px;text-align:center}.stat b{display:block;font-size:18px}.stat small{display:block;color:var(--muted);font-size:10px}.btn,select{border:1px solid #35506d;background:#172944;color:#eff8ff;border-radius:10px;padding:10px 13px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.btn.primary{background:linear-gradient(100deg,#087e98,#5b3bab);border-color:#4b9ab0}.btn:active{transform:scale(.98)}.note{text-align:center;color:var(--muted);font-size:12px;line-height:1.5;margin:12px auto 2px;max-width:700px}.game{display:flex;align-items:center;justify-content:center;min-height:260px;overflow:hidden}canvas{display:block;max-width:100%;border-radius:12px;background:#07111e;touch-action:none}.message{text-align:center;color:#a5f3fc;font-weight:800;min-height:25px;margin:8px 0}canvas{width:min(100%,560px);height:auto;aspect-ratio:14/11;border:1px solid #5b83b9;background:linear-gradient(#0a1830,#07111d);touch-action:none;box-shadow:inset 0 0 36px #22d3ee18,0 16px 34px #0009}
-@media(max-width:560px){body{padding:10px}.panel{padding:10px}.back{padding:8px 10px}.stat{min-width:72px;padding:7px}.stat b{font-size:16px}}.panel{background:radial-gradient(ellipse at 50% 0%,#172e54,#0d1729 78%);border-color:#31547d;box-shadow:0 18px 48px #0008}.game canvas{box-shadow:inset 0 0 36px #22d3ee18,0 16px 34px #0009}.toolbar .stat{min-width:76px}.btn:focus-visible{outline:2px solid #67e8f9;outline-offset:3px}@media(max-width:560px){.toolbar .stat{min-width:64px}.toolbar .btn{padding:9px 10px}}</style></head><body data-arcade-controls="both" data-arcade-repeat="true"><main class="wrap"><header><div class="brand"><span class="emoji">🧱</span><div><h1>Arkanoid</h1><p>Quebre todos os blocos sem deixar a bolinha cair.</p><span class="ver">Jogos do Jhon · v1.4</span></div></div><a class="back" href="../index.html">← Catálogo</a></header><section class="panel"><div class="toolbar"><div class="stat"><b id="score">0</b><small>PONTOS</small></div><div class="stat"><b id="lives">3</b><small>VIDAS</small></div><div class="stat"><b id="level">1</b><small>FASE</small></div><div class="stat"><b id="combo">0×</b><small>COMBO</small></div><div class="stat"><b id="best">0</b><small>RECORDE</small></div><button class="btn primary" id="start">▶ Iniciar</button><button class="btn" id="pause">Ⅱ Pausar</button><button class="btn" id="sound">🔊 Som</button><button class="btn" id="restart">↻ Reiniciar</button></div><div class="game"><canvas id="c" width="560" height="440" aria-label="Jogo Arkanoid"></canvas></div><p class="message" id="msg">Use ← →, A/D ou arraste a plataforma. P ou Espaço pausa/continua; use os bônus para ganhar vantagem.</p><p class="note">Destrua os blocos, encaixe combos e pegue bônus. Blocos reforçados precisam de mais de um impacto. No celular, arraste o dedo sobre o jogo.</p></section></main><script>(()=>{'use strict';
+@media(max-width:560px){body{padding:10px}.panel{padding:10px}.back{padding:8px 10px}.stat{min-width:72px;padding:7px}.stat b{font-size:16px}}.panel{background:radial-gradient(ellipse at 50% 0%,#172e54,#0d1729 78%);border-color:#31547d;box-shadow:0 18px 48px #0008}.game canvas{box-shadow:inset 0 0 36px #22d3ee18,0 16px 34px #0009}.toolbar .stat{min-width:76px}.btn:focus-visible{outline:2px solid #67e8f9;outline-offset:3px}@media(max-width:560px){.toolbar .stat{min-width:64px}.toolbar .btn{padding:9px 10px}}.btn,select,.back{min-height:44px;min-width:44px}.back{display:inline-flex;align-items:center;justify-content:center}.diff{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--muted)}canvas{overscroll-behavior:contain}canvas:focus-visible,select:focus-visible,.back:focus-visible{outline:2px solid #67e8f9;outline-offset:3px}</style></head><body data-arcade-controls="both" data-arcade-repeat="true"><main class="wrap"><header><div class="brand"><span class="emoji">🧱</span><div><h1>Arkanoid</h1><p>Quebre todos os blocos sem deixar a bolinha cair.</p><span class="ver">Jogos do Jhon · v1.5</span></div></div><a class="back" href="../index.html">← Catálogo</a></header><section class="panel"><div class="toolbar"><div class="stat"><b id="score">0</b><small>PONTOS</small></div><div class="stat"><b id="lives">3</b><small>VIDAS</small></div><div class="stat"><b id="level">1</b><small>FASE</small></div><div class="stat"><b id="combo">0×</b><small>COMBO</small></div><div class="stat"><b id="best">0</b><small>RECORDE</small></div><label class="diff">Dificuldade <select id="difficulty" aria-label="Dificuldade"><option value="easy">Fácil</option><option value="normal" selected>Normal</option><option value="hard">Difícil</option></select></label><button class="btn primary" id="start">▶ Iniciar</button><button class="btn" id="pause" aria-pressed="false">Ⅱ Pausar</button><button class="btn" id="sound" aria-pressed="true">🔊 Som</button><button class="btn" id="restart">↻ Reiniciar</button></div><div class="game"><canvas id="c" width="560" height="440" tabindex="0" role="application" aria-label="Jogo Arkanoid. Use as setas esquerda e direita, A e D, ou arraste para mover a plataforma. P ou Espaço pausa ou continua."></canvas></div><p class="message" id="msg" role="status" aria-live="polite" aria-atomic="true">Use ← →, A/D ou arraste a plataforma. P ou Espaço pausa/continua; use os bônus para ganhar vantagem.</p><p class="note">Destrua os blocos, encaixe combos e pegue bônus. Blocos reforçados precisam de mais de um impacto. No celular, arraste o dedo sobre o jogo.</p></section></main><script>(()=>{'use strict';
 const c=document.getElementById('c'),ctx=c.getContext('2d'),msg=document.getElementById('msg');
 const $=id=>document.getElementById(id);
 const W=560,H=440,BASE_PADDLE=100,MAX_LIVES=5;
 let paddle,balls=[],bricks=[],drops=[],particles=[],score=0,lives=3,level=1,running=false,paused=false,raf=0,lastTime=0;
-let keys={left:false,right:false},combo=0,comboUntil=0,wideUntil=0,slowUntil=0,shake=0,soundOn=true,audio=null;
-let best=Number(localStorage.getItem('arkanoidBest')||0);
+let keys={left:false,right:false},combo=0,comboUntil=0,wideUntil=0,slowUntil=0,shake=0,audio=null;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const DIFF={easy:{speed:.85,lives:4,label:'Fácil'},normal:{speed:1,lives:3,label:'Normal'},hard:{speed:1.18,lives:3,label:'Difícil'}};
+let difficulty=DIFF[store.get('arkanoidDifficulty')]?store.get('arkanoidDifficulty'):'normal';
+let soundOn=store.get('arkanoidSound')!=='off';
+const reducedMotion=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+lives=DIFF[difficulty].lives;
+let best=Math.max(0,Number(store.get('arkanoidBest')||0)||0),newRecord=false;
+function syncControls(){$('pause').textContent=paused?'▶ Continuar':'Ⅱ Pausar';$('pause').setAttribute('aria-pressed',String(paused));$('sound').textContent=soundOn?'🔊 Som':'🔇 Som';$('sound').setAttribute('aria-pressed',String(soundOn));$('difficulty').value=difficulty}
 $('best').textContent=best;
 const colors=['#38bdf8','#a78bfa','#34d399','#fbbf24','#fb7185','#2dd4bf'];
 const rand=(a,b)=>a+Math.random()*(b-a);
@@ -17,7 +24,7 @@ function tone(freq=440,duration=.07,wave='sine'){
  try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type=wave;o.frequency.setValueAtTime(freq,audio.currentTime);g.gain.setValueAtTime(.055,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration)}catch(e){}
 }
 function makeBall(x=W/2,y=H-48,angle=rand(-.32,.32)){
- const speed=3.9+Math.min(level,12)*.22;
+ const speed=(3.9+Math.min(level,12)*.22)*DIFF[difficulty].speed;
  return{x,y,r:7,dx:Math.sin(angle)*speed,dy:-Math.cos(angle)*speed,trail:[]};
 }
 function buildLevel(){
@@ -44,6 +51,7 @@ function updateHud(){
  $('combo').textContent=combo+'×';$('best').textContent=best;
 }
 function burst(px,py,color,count=12,power=2.8){
+ if(reducedMotion)count=Math.min(count,3);
  for(let i=0;i<count;i++){const a=Math.random()*Math.PI*2,s=rand(.6,power);particles.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rand(.25,.62),max:.62,r:rand(1.5,3.6),color})}
 }
 function makeDrop(b){
@@ -100,7 +108,7 @@ function drawParticles(){
  particles.forEach(p=>{ctx.save();ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.shadowColor=p.color;ctx.shadowBlur=8;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();ctx.restore()});
 }
 function draw(){
- ctx.save();if(shake>0){ctx.translate(rand(-shake,shake),rand(-shake,shake))}
+ ctx.save();if(shake>0&&!reducedMotion){ctx.translate(rand(-shake,shake),rand(-shake,shake))}
  drawBackground();drawBricks();drawDrops();drawPaddle();drawBalls();drawParticles();
  // Small progress strip at the top of the playfield.
  const total=bricks.length,remaining=alive(),ratio=total?1-remaining/total:1;ctx.fillStyle='#02061799';ctx.fillRect(10,9,W-20,4);const pg=ctx.createLinearGradient(10,0,W-10,0);pg.addColorStop(0,'#22d3ee');pg.addColorStop(1,'#a78bfa');ctx.fillStyle=pg;ctx.fillRect(10,9,(W-20)*ratio,4);
@@ -114,7 +122,7 @@ function hitBrick(b,ball){
  if(prevY+ball.r<=b.y||prevY-ball.r>=b.y+b.h)ball.dy*=-1;else ball.dx*=-1;
  b.hp--;b.flash=.12;
  combo=nowTime()<=comboUntil?Math.min(9,combo+1):1;comboUntil=nowTime()+1200;
- const points=10*combo;score+=points;best=Math.max(best,score);updateHud();
+ const points=10*combo;score+=points;if(score>best){best=score;newRecord=true;store.set('arkanoidBest',String(best))}updateHud();
  burst(ball.x,ball.y,b.color,b.hp<=0?18:7,b.hp<=0?3.8:2.1);shake=Math.max(shake,b.hp<=0?3.4:1.6);
  tone(b.hp<=0?520:300,.055,b.hp<=0?'triangle':'sine');
  if(b.hp<=0){b.on=false;makeDrop(b);burst(b.x+b.w/2,b.y+b.h/2,b.color,12,3.2)}
@@ -128,10 +136,10 @@ function paddleBounce(b){
  burst(b.x,paddle.y,'#67e8f9',6,1.8);tone(420,.045,'sine');
 }
 function launchLife(){
- balls=[makeBall()];running=false;paused=false;$('start').textContent='▶ Continuar';$('pause').textContent='Ⅱ Pausar';msg.textContent='Vida perdida! Clique em continuar para lançar novamente.';updateHud();draw();
+ balls=[makeBall()];running=false;paused=false;$('start').textContent='▶ Continuar';syncControls();msg.textContent='Vida perdida! Clique em continuar para lançar novamente.';updateHud();draw();
 }
 function gameOver(){
- running=false;paused=false;cancelAnimationFrame(raf);best=Math.max(best,score);localStorage.setItem('arkanoidBest',String(best));updateHud();msg.textContent='Fim de jogo! Pontuação: '+score+' pontos. Recorde: '+best+'.';$('start').textContent='▶ Jogar novamente';$('pause').textContent='Ⅱ Pausar';draw();
+ running=false;paused=false;cancelAnimationFrame(raf);if(score>best){best=score;newRecord=true}store.set('arkanoidBest',String(best));updateHud();msg.textContent='Fim de jogo! Pontuação: '+score+' pontos na fase '+level+'. Recorde: '+best+(newRecord?' — novo recorde! 🎉':'.')+' Clique em Jogar novamente.';$('start').textContent='▶ Jogar novamente';syncControls();draw();$('start').focus({preventScroll:true});
 }
 function levelComplete(){
  running=false;paused=false;level++;updateHud();setup();$('start').textContent='▶ Próxima fase';msg.textContent='Fase '+level+'! Os blocos estão mais resistentes.';draw();
@@ -163,32 +171,37 @@ function update(now){
 }
 function start(){
  if(lives<=0)restart();
- if(running&&paused){paused=false;running=true;$('pause').textContent='Ⅱ Pausar';msg.textContent='Partida retomada!';lastTime=performance.now();draw();raf=requestAnimationFrame(update);return}
+ if(running&&paused){paused=false;running=true;syncControls();msg.textContent='Partida retomada!';lastTime=performance.now();draw();raf=requestAnimationFrame(update);return}
  if(running)return;
- paused=false;running=true;$('start').textContent='▶ Em jogo';$('pause').textContent='Ⅱ Pausar';msg.textContent='Boa sorte! Pegue os bônus e mantenha o combo.';lastTime=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(update);
+ paused=false;running=true;$('start').textContent='▶ Em jogo';syncControls();msg.textContent='Boa sorte! Pegue os bônus e mantenha o combo.';lastTime=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(update);
 }
 function togglePause(){
  if(!running){if(paused)start();return}
- paused=!paused;$('pause').textContent=paused?'▶ Continuar':'Ⅱ Pausar';msg.textContent=paused?'Partida pausada.':'Partida retomada!';if(paused){cancelAnimationFrame(raf);draw()}else{lastTime=performance.now();raf=requestAnimationFrame(update)}
+ paused=!paused;syncControls();msg.textContent=paused?'Partida pausada.':'Partida retomada!';if(paused){cancelAnimationFrame(raf);draw()}else{lastTime=performance.now();raf=requestAnimationFrame(update)}
 }
 function restart(){
- score=0;lives=3;level=1;combo=0;running=false;paused=false;keys={left:false,right:false};$('start').textContent='▶ Iniciar';$('pause').textContent='Ⅱ Pausar';setup();msg.textContent='Nova partida! Clique em iniciar.';draw();
+ score=0;lives=DIFF[difficulty].lives;level=1;combo=0;newRecord=false;running=false;paused=false;cancelAnimationFrame(raf);keys={left:false,right:false};$('start').textContent='▶ Iniciar';syncControls();setup();msg.textContent='Nova partida! Clique em iniciar.';draw();
 }
 function movePaddle(clientX){
  const rect=c.getBoundingClientRect();paddle.x=clamp((clientX-rect.left)/rect.width*W-paddle.w/2,0,W-paddle.w);
 }
 c.addEventListener('pointerdown',e=>{e.preventDefault();c.setPointerCapture?.(e.pointerId);movePaddle(e.clientX)});
-c.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons||e.pressure>0)movePaddle(e.clientX)});
-c.addEventListener('pointerup',e=>{try{c.releasePointerCapture?.(e.pointerId)}catch(err){}});
+c.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons||e.pressure>0){if(e.buttons)e.preventDefault();movePaddle(e.clientX)}});
+const endPointer=e=>{try{c.releasePointerCapture?.(e.pointerId)}catch(err){}};c.addEventListener('pointerup',endPointer);c.addEventListener('pointercancel',endPointer);
 window.addEventListener('keydown',e=>{
- const k=e.key.toLowerCase();
+ const k=e.key.toLowerCase(),tag=(e.target&&e.target.tagName||'').toLowerCase();
+ if(tag==='select'||tag==='input'||tag==='textarea')return;
+ if(tag==='button'&&(k===' '||k==='enter'))return;
  if(k==='arrowleft'||k==='a'){keys.left=true;e.preventDefault()}
  if(k==='arrowright'||k==='d'){keys.right=true;e.preventDefault()}
- if(k==='p'||k===' '){e.preventDefault();if(running)togglePause();else if(k===' '&&paused)start()}
+ if(k==='arrowup'||k==='arrowdown')e.preventDefault();
+ if(k==='p'||k===' '){e.preventDefault();if(running)togglePause();else if(k===' ')start()}
 });
 window.addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k==='arrowleft'||k==='a')keys.left=false;if(k==='arrowright'||k==='d')keys.right=false});
 window.addEventListener('blur',()=>{keys.left=keys.right=false;if(running&&!paused)togglePause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running&&!paused){togglePause();msg.textContent='Partida pausada automaticamente (aba oculta).'}});
 $('start').addEventListener('click',start);$('pause').addEventListener('click',togglePause);$('restart').addEventListener('click',restart);
-$('sound').addEventListener('click',()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'🔊 Som':'🔇 Som';if(soundOn)tone(660,.08)});
-buildLevel();setup();msg.textContent='Use ← →, A/D ou arraste a plataforma. P ou Espaço pausa a partida.';
+$('sound').addEventListener('click',()=>{soundOn=!soundOn;store.set('arkanoidSound',soundOn?'on':'off');syncControls();if(soundOn)tone(660,.08)});
+$('difficulty').addEventListener('change',e=>{if(!DIFF[e.target.value])return;difficulty=e.target.value;store.set('arkanoidDifficulty',difficulty);if(!running&&score===0&&level===1){lives=DIFF[difficulty].lives;updateHud()}msg.textContent='Dificuldade '+DIFF[difficulty].label+' salva ('+DIFF[difficulty].lives+' vidas ao reiniciar; velocidade vale para a próxima bolinha).'});
+buildLevel();setup();syncControls();msg.textContent='Use ← →, A/D ou arraste a plataforma. P ou Espaço pausa a partida.';
 })();</script><script src="../arcade-common.js"></script></body></html>
