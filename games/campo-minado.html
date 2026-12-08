@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070b14">
-<title>Campo Minado — Jogos do Jhon v1.3</title>
+<title>Campo Minado — Jogos do Jhon v1.4</title>
 <style>
   :root{--bg:#070b14;--card:#0f172a;--line:#1e293b;--txt:#e2e8f0;--muted:#94a3b8}
   *{box-sizing:border-box}
@@ -16,13 +16,13 @@
     -webkit-tap-highlight-color:transparent;user-select:none;
   }
   .top{width:100%;max-width:520px;display:flex;align-items:center;gap:10px;margin-bottom:12px}
-  .back{color:var(--muted);text-decoration:none;font-size:22px;padding:6px 8px;border-radius:10px}
+  .back{color:var(--muted);text-decoration:none;font-size:22px;padding:6px 8px;border-radius:10px;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
   .back:hover{background:#111c31;color:var(--txt)}
   h1{font-size:17px;margin:0;font-weight:700}
   .bar{width:100%;max-width:520px;display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
   .bar select{flex:1 1 130px;min-width:0}
   .bar .btn{flex:1 1 auto}
-  select,.btn{font:inherit;font-size:14px;border-radius:11px;padding:10px 12px;border:1px solid var(--line);background:#101a2e;color:var(--txt);cursor:pointer;flex:1}
+  select,.btn{font:inherit;font-size:14px;border-radius:11px;padding:10px 12px;min-height:44px;border:1px solid var(--line);background:#101a2e;color:var(--txt);cursor:pointer;flex:1}
   .btn{flex:0 0 auto;font-weight:700}
   .rules-overlay{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;z-index:1000}
   .rules-overlay.show{display:flex}
@@ -30,7 +30,7 @@
   .rules-box h2{margin:0 0 12px;font-size:19px}
   .rules-box p,.rules-box li{font-size:14px;line-height:1.55;color:#cbd5e1}
   .rules-box ul{padding-left:22px}
-  .rules-close{display:block;width:100%;margin-top:12px;background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:10px;padding:10px;font:inherit;font-weight:700;cursor:pointer}
+  .rules-close{display:block;width:100%;min-height:44px;margin-top:12px;background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:10px;padding:10px;font:inherit;font-weight:700;cursor:pointer}
   .btn.flag{background:linear-gradient(90deg,#fbbf24,#f59e0b);color:#3b2500;border:0}
   .btn:active,select:active{transform:scale(.98)}
   .hud{width:100%;max-width:520px;display:flex;gap:8px;margin-bottom:12px}
@@ -39,6 +39,7 @@
   .stat b{font-size:19px;font-variant-numeric:tabular-nums}
   #board{
     width:100%;max-width:520px;display:grid;gap:4px;touch-action:manipulation;
+    -webkit-touch-callout:none;overscroll-behavior:contain;
     grid-template-columns:repeat(var(--cols,9),minmax(0,1fr));
   }
   .cell{
@@ -60,6 +61,12 @@
   .hint{color:#64748b;font-size:12.5px;margin:12px 0 0;text-align:center;max-width:460px;line-height:1.6}
   .ver{color:#475569;font-size:11.5px;margin-top:10px}
   .cell:focus-visible{outline:2px solid #67e8f9;outline-offset:2px}
+  #board.paused .cell{filter:blur(7px) brightness(.55);pointer-events:none}
+  #board.over .cell{cursor:default}
+  .btn:disabled{opacity:.45;cursor:default}
+  .progress{width:100%;max-width:520px;height:8px;background:#0f172a;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:-4px 0 12px}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#34d399);transition:width .25s}
+  @media (prefers-reduced-motion:reduce){.cell,.progress i{transition:none}}
   .best{width:100%;max-width:520px;text-align:center;color:#94a3b8;font-size:12px;margin-top:8px}
 .btn:focus-visible, button:focus-visible{
   outline: 2px solid #67e8f9;
@@ -86,25 +93,27 @@ input:focus-visible, select:focus-visible{
     </select>
     <button class="btn" id="rules">📖 Regras</button><button class="btn" id="new">Novo</button>
     <button class="btn flag" id="flagMode" aria-pressed="false" title="Modo bandeira">🚩</button>
+    <button class="btn" id="pause" aria-pressed="false" disabled>⏸ Pausar</button>
   </div>
 
   <div class="rules-overlay" id="rulesOverlay" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
     <div class="rules-box"><h2 id="rulesTitle">📖 Como jogar Campo Minado</h2>
     <p><b>🎯 Objetivo:</b> abrir todas as casas que não têm minas, sem explodir nenhuma.</p>
-    <ul><li>Os números indicam quantas minas existem nas 8 casas ao redor daquela casa.</li><li>Uma casa vazia (sem número) significa que não há minas por perto e o jogo abre automaticamente as casas vizinhas.</li><li>O primeiro toque é sempre seguro.</li><li>Use 🚩 para marcar onde você acha que há uma mina. Ative o botão bandeira e toque na casa; no computador, clique com o botão direito. No celular, também pode manter pressionado.</li><li>Escolha Fácil, Médio ou Difícil para mudar o tamanho do campo e quantidade de minas.</li></ul>
+    <ul><li>Os números indicam quantas minas existem nas 8 casas ao redor daquela casa.</li><li>Uma casa vazia (sem número) significa que não há minas por perto e o jogo abre automaticamente as casas vizinhas.</li><li>O primeiro toque é sempre seguro.</li><li>Use 🚩 para marcar onde você acha que há uma mina. Ative o botão bandeira e toque na casa; no computador, clique com o botão direito. No celular, também pode manter pressionado.</li><li>Escolha Fácil, Médio ou Difícil para mudar o tamanho do campo e quantidade de minas.</li><li>O jogo pausa sozinho ao trocar de aba e guarda a partida em andamento neste aparelho.</li></ul>
     <p><b>🏆 Você vence</b> quando abrir todas as casas seguras. Não precisa marcar todas as minas.</p><button class="rules-close" id="closeRules">Entendi!</button></div>
   </div>
   <div class="hud">
-    <div class="stat" aria-live="polite"><span>Minas</span><b id="mines">18</b></div>
-    <div class="stat" aria-live="polite"><span>Tempo</span><b id="time">0:00</b></div>
-    <div class="stat" aria-live="polite"><span>Abertas</span><b id="open">0</b></div>
+    <div class="stat"><span>Minas</span><b id="mines">18</b></div>
+    <div class="stat"><span>Tempo</span><b id="time">0:00</b></div>
+    <div class="stat"><span>Abertas</span><b id="open">0</b></div>
   </div>
 
-  <div id="board"></div>
-  <div class="msg" id="msg">Toque para abrir. O primeiro toque é sempre seguro.</div>
+  <div class="progress" id="progress" role="progressbar" aria-label="Progresso de casas seguras abertas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progressFill"></i></div>
+  <div id="board" role="grid" aria-label="Tabuleiro do Campo Minado"></div>
+  <div class="msg" id="msg" role="status" aria-live="polite" aria-atomic="true">Toque para abrir. O primeiro toque é sempre seguro.</div>
   <div class="best" id="best">Recorde: —</div>
-  <p class="hint">🚩 Toque no botão bandeira e depois na casa para marcar. No PC: clique direito também marca.</p>
-  <div class="ver">v1.3 · 27/11/2026</div>
+  <p class="hint">🚩 Botão bandeira, clique direito ou toque longo marca. Teclado: setas movem, Enter/Espaço abre, F marca, P pausa. Clique num número já aberto com bandeiras suficientes para abrir os vizinhos.</p>
+  <div class="ver">v1.4 · 08/12/2026</div>
 
 <script>
 (function(){
@@ -119,18 +128,27 @@ const boardEl = document.getElementById('board');
   const timeEl = document.getElementById('time');
   const openEl = document.getElementById('open');
   const msgEl = document.getElementById('msg');
+  const pauseBtn = document.getElementById('pause');
+  const progressEl = document.getElementById('progress');
+  const progressFill = document.getElementById('progressFill');
+  const PREFS_KEY = 'campo-minado-prefs-v1';
+  const SAVE_KEY = 'campo-minado-partida-v1';
 
   let rows = 10, cols = 10, mineCount = 18;
   let grid = [], cells = [];
   let started = false, over = false, flagMode = false;
   let flags = 0, opened = 0;
-  let seconds = 0, timerId = null, soundOn=false, bestTimes={};
+  let seconds = 0, timerId = null, soundOn=false, bestTimes={}, paused=false, focusIndex=0;
   const bestEl=document.getElementById('best');
   const soundBtn=document.createElement('button');soundBtn.className='btn';soundBtn.type='button';soundBtn.textContent='🔇';soundBtn.title='Ativar som';soundBtn.setAttribute('aria-label','Ativar som');document.querySelector('.bar').appendChild(soundBtn);
   function tone(freq,duration=.09){if(!soundOn)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!tone.ctx)tone.ctx=new C();if(tone.ctx.state==='suspended')tone.ctx.resume();const o=tone.ctx.createOscillator(),g=tone.ctx.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.035,tone.ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,tone.ctx.currentTime+duration);o.connect(g);g.connect(tone.ctx.destination);o.start();o.stop(tone.ctx.currentTime+duration)}catch(e){}}
   try{bestTimes=JSON.parse(localStorage.getItem('campo-minado-recordes')||'{}')||{}}catch(e){bestTimes={}}
+  function savePrefs(){try{localStorage.setItem(PREFS_KEY,JSON.stringify({level:levelSel.value,soundOn:soundOn,flagMode:flagMode}))}catch(e){}}
+  try{const pf=JSON.parse(localStorage.getItem(PREFS_KEY)||'null');if(pf){if([].some.call(levelSel.options,function(o){return o.value===pf.level}))levelSel.value=pf.level;soundOn=!!pf.soundOn;flagMode=!!pf.flagMode;}}catch(e){}
+  function applyPrefsUI(){soundBtn.textContent=soundOn?'🔊':'🔇';soundBtn.title=soundOn?'Desativar som':'Ativar som';soundBtn.setAttribute('aria-label',soundBtn.title);soundBtn.setAttribute('aria-pressed',String(soundOn));flagBtn.setAttribute('aria-pressed',String(flagMode));flagBtn.style.opacity=flagMode?'1':'.65';}
+  applyPrefsUI();
   function updateBest(){const key=levelSel.value;bestEl.textContent='Recorde ('+levelSel.options[levelSel.selectedIndex].text.split(' · ')[0]+'): '+(Number(bestTimes[key])>0?fmt(Number(bestTimes[key])):'—')}
-  soundBtn.addEventListener('click',function(){soundOn=!soundOn;soundBtn.textContent=soundOn?'🔊':'🔇';soundBtn.title=soundOn?'Desativar som':'Ativar som';soundBtn.setAttribute('aria-label',soundBtn.title);tone(440)});
+  soundBtn.addEventListener('click',function(){soundOn=!soundOn;applyPrefsUI();savePrefs();tone(440)});
   let pressTimer = null, longPressed = false;
 
   function fmt(s){
@@ -139,6 +157,33 @@ const boardEl = document.getElementById('board');
   }
 
   function idx(r, c){ return r * cols + c; }
+  function totalSafe(){ return rows * cols - mineCount; }
+  function updateProgress(){
+    openEl.textContent = opened + '/' + totalSafe();
+    const pct = totalSafe() ? Math.round(opened / totalSafe() * 100) : 0;
+    progressFill.style.width = pct + '%';
+    progressEl.setAttribute('aria-valuenow', String(pct));
+    const left = mineCount - flags;
+    minesEl.textContent = left;
+    minesEl.style.color = left < 0 ? '#fb7185' : '';
+  }
+  function saveGame(){
+    try{
+      if (!started || over) { localStorage.removeItem(SAVE_KEY); return; }
+      localStorage.setItem(SAVE_KEY, JSON.stringify({v:1,level:levelSel.value,rows:rows,cols:cols,mineCount:mineCount,seconds:seconds,
+        grid:grid.map(function(g){return {mine:!!g.mine,open:!!g.open,flag:!!g.flag,n:g.n|0};})}));
+    }catch(e){}
+  }
+  function setPaused(v, auto){
+    if (!started || over) return;
+    paused = !!v;
+    boardEl.classList.toggle('paused', paused);
+    pauseBtn.textContent = paused ? '▶ Retomar' : '⏸ Pausar';
+    pauseBtn.setAttribute('aria-pressed', String(paused));
+    if (paused) msgEl.innerHTML = auto ? '⏸ <b>Pausado</b> (você trocou de aba). Toque em Retomar.' : '⏸ <b>Pausado.</b> Toque em Retomar para continuar.';
+    else msgEl.innerHTML = flagMode ? '🚩 Modo bandeira ligado: o toque marca em vez de abrir.' : 'Toque para abrir. Bandeiras: botão 🚩, clique direito ou toque longo.';
+    saveGame();
+  }
 
   function neighbors(r, c){
     const out = [];
@@ -170,14 +215,15 @@ const boardEl = document.getElementById('board');
   function startTimer(){
     if (started || over) return;
     started = true;
-    timerId = setInterval(function(){ seconds++; timeEl.textContent = fmt(seconds); }, 1000);
+    pauseBtn.disabled = false;
+    timerId = setInterval(function(){ if (paused || over) return; seconds++; timeEl.textContent = fmt(seconds); if (seconds % 5 === 0) saveGame(); }, 1000);
   }
 
   function paintCell(i){
     const g = grid[i], el = cells[i];
     el.className = 'cell';
     el.textContent = '';
-    el.setAttribute('aria-label','Casa '+(i+1)+(g.open?(g.mine?', mina':g.n?', '+g.n+' minas próximas':', vazia'):(g.flag?', marcada com bandeira':', fechada')));
+    el.setAttribute('aria-label','Linha '+(Math.floor(i/cols)+1)+', coluna '+((i%cols)+1)+(g.open?(g.mine?', mina':g.n?', '+g.n+' minas próximas':', vazia'):(g.flag?', marcada com bandeira':', fechada')));
     el.setAttribute('aria-pressed',String(!!g.open||!!g.flag));
     if (g.open) {
       el.classList.add('open');
@@ -198,7 +244,7 @@ const boardEl = document.getElementById('board');
 
   function reveal(i){
     const g = grid[i];
-    if (over || g.open || g.flag) return;
+    if (over || paused || g.open || g.flag) return;
     if (!started) { plantMines(i); startTimer(); }
 
     if (g.mine) {
@@ -221,22 +267,42 @@ const boardEl = document.getElementById('board');
         if (!grid[n].open) stack.push(n);
       });
     }
-    openEl.textContent = opened;
-    checkWin();
+    updateProgress();
+    if (!checkWin()) saveGame();
+  }
+
+  function chord(i){
+    const g = grid[i];
+    if (over || paused || !g.open || !g.n) return;
+    const nb = neighbors(Math.floor(i / cols), i % cols);
+    if (nb.filter(function(k){ return grid[k].flag; }).length !== g.n) {
+      msgEl.innerHTML = '🚩 Marque <b>' + g.n + '</b> bandeira(s) ao redor deste número para abrir os vizinhos.';
+      return;
+    }
+    nb.forEach(function(k){ if (!over && !grid[k].open && !grid[k].flag) reveal(k); });
   }
 
   function toggleFlag(i){
     const g = grid[i];
-    if (over || g.open) return;
+    if (over || paused || g.open) return;
     g.flag = !g.flag;
     tone(g.flag?480:260,.05);
     flags += g.flag ? 1 : -1;
-    minesEl.textContent = Math.max(0, mineCount - flags);
+    updateProgress();
     paintCell(i);
+    saveGame();
   }
 
+  function endGame(){
+    over = true; paused = false;
+    boardEl.classList.remove('paused'); boardEl.classList.add('over');
+    boardEl.setAttribute('aria-disabled','true');
+    pauseBtn.disabled = true; pauseBtn.textContent = '⏸ Pausar'; pauseBtn.setAttribute('aria-pressed','false');
+    cells.forEach(function(el){ el.setAttribute('tabindex','-1'); });
+    try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
+  }
   function lose(){
-    over = true;
+    endGame();
     if (timerId) clearInterval(timerId);
     for (let i = 0; i < grid.length; i++) {
       const g = grid[i];
@@ -244,37 +310,41 @@ const boardEl = document.getElementById('board');
       if (!g.mine && g.flag) { g.wrong = true; paintCell(i); }
     }
     tone(120,.35);
-    msgEl.innerHTML = '💥 <b>Boom!</b> Você pisou numa mina. Tente de novo.';
+    updateProgress();
+    msgEl.innerHTML = '💥 <b>Boom!</b> Você pisou numa mina em ' + fmt(seconds) + ' · abertas ' + opened + '/' + totalSafe() + '. Toque em Novo para tentar de novo.';
   }
 
   function checkWin(){
-    if (opened !== rows * cols - mineCount) return;
-    over = true;
+    if (opened !== totalSafe()) return false;
+    endGame();
     if (timerId) clearInterval(timerId);
     for (let i = 0; i < grid.length; i++) {
       if (grid[i].mine && !grid[i].flag) { grid[i].flag = true; paintCell(i); }
     }
     flags = mineCount;
-    minesEl.textContent = '0';
-    tone(740,.2);
+    updateProgress();
+    tone(523,.14); setTimeout(function(){tone(659,.14)},120); setTimeout(function(){tone(784,.22)},240);
     const key=levelSel.value;const old=Number(bestTimes[key])||0;if(!old||seconds<old){bestTimes[key]=seconds;try{localStorage.setItem('campo-minado-recordes',JSON.stringify(bestTimes))}catch(e){}}
     updateBest();
-    msgEl.innerHTML = '🏆 <b>Campo limpo!</b> Você terminou em ' + fmt(seconds) + (old&&seconds>=old?' (recorde: '+fmt(old)+')':' (novo recorde!)') + '.';
+    msgEl.innerHTML = '🏆 <b>Campo limpo!</b> Você terminou em ' + fmt(seconds) + (old&&seconds>=old?' (recorde: '+fmt(old)+')':' (novo recorde!)') + ' Toque em Novo para jogar de novo.';
+    return true;
   }
 
-  function build(){
+  function build(clearSave){
+    if (clearSave !== false) { try{ localStorage.removeItem(SAVE_KEY); }catch(e){} }
     const p = levelSel.value.split(',').map(Number);
     rows = p[0]; cols = p[1]; mineCount = p[2];
     grid = []; cells = [];
-    started = false; over = false; flags = 0; opened = 0; seconds = 0;
+    started = false; over = false; flags = 0; opened = 0; seconds = 0; paused = false; focusIndex = 0;
+    boardEl.classList.remove('paused','over'); boardEl.removeAttribute('aria-disabled');
+    pauseBtn.disabled = true; pauseBtn.textContent = '⏸ Pausar'; pauseBtn.setAttribute('aria-pressed','false');
     if (timerId) clearInterval(timerId);
     timerId = null;
     if(pressTimer){clearTimeout(pressTimer);pressTimer=null}longPressed=false;
 
-    minesEl.textContent = mineCount;
     timeEl.textContent = '0:00';
-    openEl.textContent = '0';
-    msgEl.innerHTML = 'Toque para abrir. O primeiro toque é sempre seguro.';
+    updateProgress();
+    msgEl.innerHTML = flagMode ? '🚩 Modo bandeira ligado: o toque marca em vez de abrir.' : 'Toque para abrir. O primeiro toque é sempre seguro.';
     updateBest();
     boardEl.style.setProperty('--cols', cols);
     boardEl.innerHTML = '';
@@ -284,23 +354,41 @@ const boardEl = document.getElementById('board');
       const el = document.createElement('div');
       el.className = 'cell';
       el.setAttribute('role', 'button');
-      el.setAttribute('tabindex', '0');
-      el.setAttribute('aria-label', 'Casa ' + (i + 1));
+      el.setAttribute('tabindex', i === 0 ? '0' : '-1');
+      el.setAttribute('aria-label', 'Linha ' + (Math.floor(i/cols)+1) + ', coluna ' + ((i%cols)+1) + ', fechada');
       el.dataset.i = i;
 
       el.addEventListener('click', function(){
+        focusIndex = i; cells.forEach(function(c,j){ c.setAttribute('tabindex', j===i?'0':'-1'); });
         if (longPressed) { longPressed = false; return; }
-        if (flagMode) toggleFlag(i); else reveal(i);
+        if (grid[i].open) chord(i); else if (flagMode) toggleFlag(i); else reveal(i);
       });
-      el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();if(flagMode)toggleFlag(i);else reveal(i)}});
+      el.addEventListener('keydown',function(e){
+        const r=Math.floor(i/cols), c=i%cols; let nr=r, nc=c;
+        if(e.key==='ArrowUp')nr=Math.max(0,r-1); else if(e.key==='ArrowDown')nr=Math.min(rows-1,r+1);
+        else if(e.key==='ArrowLeft')nc=Math.max(0,c-1); else if(e.key==='ArrowRight')nc=Math.min(cols-1,c+1);
+        else if(e.key==='Home')nc=0; else if(e.key==='End')nc=cols-1;
+        else if(e.key==='Enter'||e.key===' '){e.preventDefault();if(grid[i].open)chord(i);else if(flagMode)toggleFlag(i);else reveal(i);return;}
+        else if(e.key==='f'||e.key==='F'){e.preventDefault();toggleFlag(i);return;}
+        else return;
+        e.preventDefault(); const ni=idx(nr,nc); focusIndex=ni;
+        cells.forEach(function(el2,j){el2.setAttribute('tabindex',j===ni?'0':'-1');});
+        cells[ni].focus();
+      });
       el.addEventListener('contextmenu', function(e){ e.preventDefault(); toggleFlag(i); });
-      el.addEventListener('pointerdown', function(){
-        longPressed = false;
+      let pressX = 0, pressY = 0;
+      el.addEventListener('pointerdown', function(e){
+        if (e.isPrimary === false || (e.pointerType === 'mouse' && e.button !== 0)) return;
+        longPressed = false; pressX = e.clientX || 0; pressY = e.clientY || 0;
         clearTimeout(pressTimer);
         pressTimer = setTimeout(function(){
           longPressed = true;
+          if (navigator.vibrate) navigator.vibrate(15);
           toggleFlag(i);
         }, 420);
+      });
+      el.addEventListener('pointermove', function(e){
+        if (Math.abs((e.clientX||0)-pressX) > 12 || Math.abs((e.clientY||0)-pressY) > 12) clearTimeout(pressTimer);
       });
       el.addEventListener('pointerup', function(){ clearTimeout(pressTimer); });
       el.addEventListener('pointerleave', function(){ clearTimeout(pressTimer); });
@@ -313,21 +401,49 @@ const boardEl = document.getElementById('board');
 
   flagBtn.addEventListener('click', function(){
     flagMode = !flagMode;
-    flagBtn.setAttribute('aria-pressed', String(flagMode));
-    flagBtn.style.opacity = flagMode ? '1' : '.65';
+    applyPrefsUI(); savePrefs();
     msgEl.innerHTML = flagMode
       ? '🚩 Modo bandeira ligado: o toque marca em vez de abrir.'
       : 'Toque para abrir. O primeiro toque é sempre seguro.';
   });
 
   const rulesOverlay = document.getElementById('rulesOverlay');
-  document.getElementById('rules').addEventListener('click', function(){ rulesOverlay.classList.add('show'); });
+  document.getElementById('rules').addEventListener('click', function(){ if (started && !over && !paused) setPaused(true); rulesOverlay.classList.add('show'); document.getElementById('closeRules').focus(); });
   document.getElementById('closeRules').addEventListener('click', function(){ rulesOverlay.classList.remove('show'); });
   rulesOverlay.addEventListener('click', function(e){ if(e.target===rulesOverlay) rulesOverlay.classList.remove('show'); });
-  document.addEventListener('keydown', function(e){ if(e.key==='Escape') rulesOverlay.classList.remove('show'); });
-  document.getElementById('new').addEventListener('click', build);
-  levelSel.addEventListener('change', build);
-  build();
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape') rulesOverlay.classList.remove('show');
+    else if((e.key==='p'||e.key==='P') && !/SELECT|INPUT|TEXTAREA/.test(document.activeElement && document.activeElement.tagName || '')) setPaused(!paused);
+  });
+  pauseBtn.addEventListener('click', function(){ setPaused(!paused); });
+  document.addEventListener('visibilitychange', function(){
+    if (document.hidden) { if (started && !over && !paused) setPaused(true, true); else saveGame(); }
+  });
+  window.addEventListener('pagehide', saveGame);
+  document.getElementById('new').addEventListener('click', function(){ build(); });
+  levelSel.addEventListener('change', function(){ savePrefs(); build(); });
+  function restoreGame(){
+    let d = null;
+    try{ d = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); }catch(e){}
+    const valid = d && d.v === 1 && d.level === levelSel.value && d.rows === rows && d.cols === cols &&
+      d.mineCount === mineCount && Array.isArray(d.grid) && d.grid.length === rows * cols &&
+      d.grid.filter(function(g){return g && g.mine;}).length === mineCount &&
+      d.grid.every(function(g){ return g && typeof g.n === 'number' && !(g.open && g.mine); });
+    if (!valid) { try{ localStorage.removeItem(SAVE_KEY); }catch(e){} return false; }
+    grid = d.grid.map(function(g){ return {mine:!!g.mine,open:!!g.open,flag:!!g.flag,n:g.n|0,wrong:false,exploded:false}; });
+    flags = grid.filter(function(g){return g.flag;}).length;
+    opened = grid.filter(function(g){return g.open;}).length;
+    seconds = Math.max(0, d.seconds|0);
+    started = false; startTimer(); // marca started e liga o relógio
+    timeEl.textContent = fmt(seconds);
+    grid.forEach(function(g,i){ paintCell(i); });
+    updateProgress();
+    setPaused(true);
+    msgEl.innerHTML = '💾 <b>Partida restaurada</b> (' + fmt(seconds) + '). Toque em Retomar para continuar.';
+    return true;
+  }
+  build(false);
+  restoreGame();
 })();
 </script>
 <script src="../arcade-common.js"></script></body>

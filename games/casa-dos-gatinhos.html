@@ -1,21 +1,99 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#352047"><title>Casa dos Gatinhos · Jogos do Jhon v1.10</title>
-<link rel="stylesheet" href="casa-dos-gatinhos/css/style.css?v=1.10"></head>
-<body><main class="wrap"><header><h1>🏡 Casa dos Gatinhos</h1><p class="sub">Uma vida inteira de carinho: do primeiro miado até a fase adulta!</p><div class="version">Jogos do Jhon · v1.10</div></header>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#352047"><title>Casa dos Gatinhos · Jogos do Jhon v1.11</title>
+<link rel="stylesheet" href="casa-dos-gatinhos/css/style.css?v=1.11"><style>
+/* v1.11: alvos de toque, foco e feedback da caça ao ratinho */
+.btn,.swatch,.pet,.mouse-target{min-height:44px;min-width:44px}
+.swatch{min-height:44px}
+.mouse-target{width:56px;height:56px}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.mouse-arena{touch-action:manipulation;overscroll-behavior:contain}
+:focus-visible{outline:3px solid #fde68a;outline-offset:3px}
+#mouseRecord{color:#fde68a;font-weight:800}
+.mouse-progress{height:10px;background:#21152e;border-radius:99px;overflow:hidden;margin:8px 0}
+.mouse-progress i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#86efac,#fde68a);transition:width .3s}
+.mouse-result{min-height:22px;margin:8px 0 0;text-align:center;color:#f5d0fe;font-size:13px;line-height:1.5}
+.mouse-result:empty{display:none}
+@media(prefers-reduced-motion:reduce){.mouse-progress i,.mouse-target{transition:none}}
+</style></head>
+<body><main class="wrap"><header><h1>🏡 Casa dos Gatinhos</h1><p class="sub">Uma vida inteira de carinho: do primeiro miado até a fase adulta!</p><div class="version">Jogos do Jhon · v1.11</div></header>
 <section class="panel"><div class="stats"><div class="stat">🪙<b id="coins">100</b><small>Moedas</small></div><div class="stat">🐈<b id="count">1</b><small>Gatinhos</small></div><div class="stat">💖<b id="love">100</b><small>Carinho</small></div></div>
 <div class="panel"><div class="row"><b>🕰️ Relógio da vidinha</b><span class="age" id="gameDate">Dia 1 · Mês 1 · Ano 1</span></div><p class="hint">O tempo passa mais rápido no jogo: 1 dia do jogo equivale a 6 horas reais. Seu gatinho cresce aos poucos!</p><div class="row"><span id="ageStage">🐣 Filhote</span><span id="ageText">0 meses</span></div></div>
 <div class="room" id="room" aria-label="Casa e gatinhos"></div>
 <div class="actions"><button class="btn" data-care="food">🥣 Alimentar · 10</button><button class="btn" data-care="play">🧶 Brincar · 5</button><button class="btn" data-care="clean">🧹 Limpar · 5</button></div>
-<div class="panel"><b>🐾 Personalize seu gatinho</b><div class="pet-name-call"><button class="btn" id="callPet">🗣️ Chamar pelo nome</button><button class="btn" id="followMode">👆 Seguir meu dedo: desligado</button></div><p class="hint">O gatinho pode ouvir o próprio nome (se o navegador oferecer voz) e acompanhar seu toque pela área da casa.</p><label class="field">Nome do pet<input id="petName" maxlength="18" placeholder="Ex.: Mingau"></label><div class="field">Cor da pelagem<div class="colors" id="colors"></div></div><label class="field">Tipo físico do gatinho<select id="bodyType"><option value="magro">🐈 Magrelinho</option><option value="normal">😺 Normal</option><option value="gordinho">🐱 Gordinho</option></select></label><p class="hint">O formato do corpo muda no desenho e também no jeitinho de pular e brincar.</p><label class="field">Padrão da pelagem<select id="pattern"><option value="liso">Liso</option><option value="listrado">Listrado</option><option value="manchado">Manchado</option><option value="tuxedo">Peito e patas claros</option><option value="cinza">Rajado cinza</option></select></label><button class="btn" id="saveLook">✨ Salvar aparência</button><p class="hint">Escolha uma cor parecida com seu gato de casa. Você pode mudar a aparência quando quiser!</p></div>
+<div class="panel"><b>🐾 Personalize seu gatinho</b><div class="pet-name-call"><button class="btn" id="callPet">🗣️ Chamar pelo nome</button><button type="button" class="btn" id="followMode" aria-pressed="false">👆 Seguir meu dedo: desligado</button></div><p class="hint">O gatinho pode ouvir o próprio nome (se o navegador oferecer voz) e acompanhar seu toque pela área da casa.</p><label class="field">Nome do pet<input id="petName" maxlength="18" placeholder="Ex.: Mingau"></label><div class="field">Cor da pelagem<div class="colors" id="colors"></div></div><label class="field">Tipo físico do gatinho<select id="bodyType"><option value="magro">🐈 Magrelinho</option><option value="normal">😺 Normal</option><option value="gordinho">🐱 Gordinho</option></select></label><p class="hint">O formato do corpo muda no desenho e também no jeitinho de pular e brincar.</p><label class="field">Padrão da pelagem<select id="pattern"><option value="liso">Liso</option><option value="listrado">Listrado</option><option value="manchado">Manchado</option><option value="tuxedo">Peito e patas claros</option><option value="cinza">Rajado cinza</option></select></label><button class="btn" id="saveLook">✨ Salvar aparência</button><p class="hint">Escolha uma cor parecida com seu gato de casa. Você pode mudar a aparência quando quiser!</p></div>
 <div class="panel"><b>💗 Jeitinho do seu gatinho</b><label class="field">Personalidade<select id="personality"><option value="carinhoso">🥰 Carinhoso</option><option value="brincalhao">😹 Brincalhão</option><option value="preguicoso">😴 Preguiçoso</option></select></label><p class="hint" id="personalityText">Cada personalidade muda as reações e as brincadeiras do pet.</p></div>
 <div class="panel"><div class="row"><b>🚪 Passeio pela vizinhança</b><span class="age" id="walkStatus">🏡 Em casa</span></div><p class="hint">Deixe seu gatinho explorar por 15 segundos. Na maioria das vezes ele volta com um presentinho; às vezes volta sem nada e, raramente, pode precisar de cuidados.</p><button class="btn" id="walkBtn" style="width:100%">🚪 Passear com o gatinho</button><p class="hint" id="walkFinds">Nenhum presentinho encontrado ainda.</p><div class="mission" id="injuryStatus">😺 Nenhum machucado. Seu gatinho está bem!</div><div class="actions"><button class="btn" id="bandageBtn" disabled>🩹 Fazer curativo · 10 moedas</button><button class="btn" id="comfortInjuryBtn" disabled>🤗 Dar carinho especial</button></div></div>
 <div class="panel"><b>🎀 Guarda-roupa e coleção</b><div class="accessories" id="accessoryList"></div></div>
-<div class="panel"><div class="row"><b>🔊 Sons da casinha</b><button class="btn" id="musicToggle" type="button">🎵 Música: desligada</button></div><p class="hint">A música só começa quando você ligar. Miados tocam ao interagir com o gatinho; também pode testar o som abaixo.</p><button class="btn" id="meowTest" style="width:100%">🐱 Ouvir miado</button></div>
-<div class="panel"><b>🐭 Caça ao ratinho</b><div class="row"><span id="mouseScore">Pegos: 0</span><span id="mouseTime">Tempo: 20s</span></div><div class="mouse-arena" id="mouseArena"><button class="mouse-target" id="mouseTarget" aria-label="Pegar ratinho" hidden>🐭</button></div><button class="btn" id="startMouse" style="width:100%;margin-top:8px">▶️ Começar brincadeira</button><p class="hint">Toque no ratinho antes que ele fuja! Cada acerto rende moedas e experiência.</p></div>
+<div class="panel"><div class="row"><b>🔊 Sons da casinha</b><button class="btn" id="musicToggle" type="button" aria-pressed="false">🎵 Música: desligada</button></div><p class="hint">A música só começa após um toque ou tecla. Se estava ligada, sua preferência é lembrada e ela retoma no primeiro toque; ao trocar de aba, pausa e volta ao retornar. Miados tocam ao interagir com o gatinho; também pode testar o som abaixo.</p><button class="btn" id="meowTest" style="width:100%">🐱 Ouvir miado</button></div>
+<div class="panel"><b>🐭 Caça ao ratinho</b><div class="row"><span id="mouseScore">Pegos: 0</span><span id="mouseRecord">Recorde: 0</span><span id="mouseTime">Tempo: 20s</span></div><div class="mouse-progress" id="mouseProgress" role="progressbar" aria-label="Tempo restante da brincadeira" aria-valuemin="0" aria-valuemax="20" aria-valuenow="20"><i id="mouseProgressBar"></i></div><div class="mouse-arena" id="mouseArena"><button type="button" class="mouse-target" id="mouseTarget" aria-label="Pegar ratinho" hidden>🐭</button></div><button type="button" class="btn" id="startMouse" style="width:100%;margin-top:8px">▶️ Começar brincadeira</button><button type="button" class="btn" id="pauseMouse" style="width:100%;margin-top:8px" aria-pressed="false" disabled>⏸️ Pausar brincadeira</button><p class="mouse-result" id="mouseResult" aria-live="polite" aria-atomic="true"></p><p class="hint">Toque no ratinho antes que ele fuja! Cada acerto rende moedas e experiência. Teclas: 1/2/3 cuidam, R foca o ratinho e P pausa ou retoma.</p></div>
 <div class="panel" id="seasonPanel"><div class="row"><b>🎄 Eventos especiais</b><span class="level" id="seasonName">Temporada</span></div><div id="seasonContent"></div></div>
 <div class="panel school"><div class="row"><b>🎓 Escola do Gatinho</b><span class="level" id="petLevel">Nível 1</span></div><div class="xpbar"><i id="petXP" style="width:0%"></i></div><div class="mood" id="petMood">😺 Pronto para aprender!</div><div class="school-grid"><button class="btn" data-trick="sentar">🐾 Sentar</button><button class="btn" data-trick="patinha">🤝 Dar a patinha</button><button class="btn" data-trick="girar">🌀 Girar</button><button class="btn" data-trick="pular">🦘 Pular</button></div></div>
 <div class="panel"><b>📅 Missões de hoje</b><div class="missions" id="dailyMissions"></div></div>
 <div class="panel"><b>🛍️ Loja da casa</b><div class="shop"><button class="btn item" data-buy="toy">🧸 Brinquedo <b>25</b></button><button class="btn item" data-buy="bed">🛏️ Caminha <b>40</b></button><button class="btn item" data-buy="cat">🐱 Adotar gato <b>80</b></button><button class="btn item" data-buy="decor">🌼 Decoração <b>30</b></button></div></div>
-<p class="log" id="log" aria-live="polite">Seu filhotinho está feliz por ter você!</p><p class="hint">O progresso é salvo automaticamente neste navegador. Volte sempre para acompanhar o crescimento do seu companheiro. 💜</p>
+<p class="log" id="log" aria-live="polite" aria-atomic="true">Seu filhotinho está feliz por ter você!</p><p class="hint">O progresso é salvo automaticamente neste navegador. Volte sempre para acompanhar o crescimento do seu companheiro. 💜</p>
 </section></main>
-<script src="casa-dos-gatinhos/sounds/audio.js?v=1.10" defer></script><script src="casa-dos-gatinhos/js/game.js?v=1.10" defer></script></body></html>
+<script>
+(()=>{"use strict";
+const parseMouseScore=t=>{const m=String(t||"").match(/(\d+)/);return m?Math.max(0,parseInt(m[1],10)||0):0};
+const sanitizeRecord=v=>{const n=Number(v);return Number.isFinite(n)?Math.max(0,Math.floor(n)):0};
+const nextRecord=(old,score)=>{const record=sanitizeRecord(old),value=sanitizeRecord(score);return{record:Math.max(record,value),isRecord:value>record}};
+const formatMouseResult=(score,record,isRecord)=>{const value=sanitizeRecord(score);return "🏁 Fim da brincadeira! Você pegou "+value+" ratinho(s) e ganhou "+(value*2)+" moedas. "+(isRecord?"🏆 Novo recorde!":"Recorde: "+sanitizeRecord(record)+".")};
+const isEditableTarget=t=>Boolean(t&&(t.isContentEditable||["INPUT","SELECT","TEXTAREA"].includes(t.tagName)));
+const shouldPreventScroll=(key,active)=>Boolean(active&&[" ","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(key));
+const timePercent=(left,total=20)=>{const t=Number(total)>0?Number(total):20;return Math.max(0,Math.min(100,(sanitizeRecord(left)/t)*100))};
+const helpers={parseMouseScore,sanitizeRecord,nextRecord,formatMouseResult,isEditableTarget,shouldPreventScroll,timePercent};
+if(typeof window==="undefined"||typeof document==="undefined"){if(typeof module!=="undefined"&&module.exports)module.exports=helpers;return}
+const $=id=>document.getElementById(id);
+const storage={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}}};
+const MUSIC_KEY="jogosJhonCasaGatinhosMusicPrefV1",RECORD_KEY="jogosJhonCasaGatinhosMouseRecordV1";
+let mouseState=null,manualPause=false,autoPause=false,autoPausedMusic=false,suppressMusicPref=false,wasMouseActive=false,recordValue=0;
+const nativeSetInterval=window.setInterval.bind(window),nativeClearInterval=window.clearInterval.bind(window);
+const isMousePaused=()=>Boolean(mouseState&&(manualPause||autoPause));
+function syncPauseButton(){const b=$("pauseMouse"),t=$("mouseTarget"),paused=isMousePaused();if(t)t.disabled=paused;if(!b)return;b.disabled=!mouseState;b.textContent=paused?"▶️ Retomar brincadeira":"⏸️ Pausar brincadeira";b.setAttribute("aria-pressed",String(paused))}
+function reflectPause(){if(mouseState)mouseState.paused=manualPause||autoPause;syncPauseButton();const r=$("mouseResult");if(!r)return;if(isMousePaused())r.textContent="⏸️ Brincadeira pausada. O tempo está parado.";else if(r.textContent.startsWith("⏸️"))r.textContent=""}
+function setMousePaused(paused,auto=false){if(!mouseState)return false;if(auto)autoPause=Boolean(paused);else manualPause=Boolean(paused);reflectPause();return true}
+function toggleMousePause(){if(!mouseState)return false;if(isMousePaused()){manualPause=false;autoPause=false}else manualPause=true;reflectPause();return true}
+/* O temporizador da caça fica no script externo; este invólucro só o reconhece
+   para poder pausá-lo sem alterar os demais intervalos do jogo. */
+window.setInterval=(cb,delay,...args)=>{if(delay===1000&&typeof cb==="function"&&String(cb).includes("mouseLeft")){const state={cb,args,id:null,paused:false};state.id=nativeSetInterval(()=>{if(!state.paused)cb(...args)},delay);mouseState=state;manualPause=false;autoPause=false;syncPauseButton();return state}return nativeSetInterval(cb,delay,...args)};
+window.clearInterval=id=>{if(id&&typeof id==="object"&&"cb" in id&&"id" in id){nativeClearInterval(id.id);if(mouseState===id){mouseState=null;manualPause=false;autoPause=false;syncPauseButton()}return}nativeClearInterval(id)};
+window.CasaGatinhosV111={...helpers,setMousePaused,toggleMousePause,isMousePaused};
+const musicIsOn=()=>{const b=$("musicToggle");return Boolean(b&&b.textContent.trim()==="🎵 Música: ligada")};
+function syncToggles(){const music=$("musicToggle"),follow=$("followMode");if(music)music.setAttribute("aria-pressed",String(musicIsOn()));if(follow)follow.setAttribute("aria-pressed",String(follow.textContent.includes("ligado")))}
+function enhance(){document.querySelectorAll("button:not([type])").forEach(b=>{b.type="button"});document.querySelectorAll(".swatch").forEach(b=>b.setAttribute("aria-pressed",String(b.classList.contains("selected"))));document.querySelectorAll("[data-pet]").forEach(b=>{const name=b.querySelectorAll("small")[1]?.textContent?.trim();if(name)b.setAttribute("aria-label","Fazer carinho em "+name)});syncToggles()}
+function finishMouse(){const score=parseMouseScore($("mouseScore")?.textContent),result=nextRecord(recordValue,score);recordValue=result.record;storage.set(RECORD_KEY,String(recordValue));const label=$("mouseRecord");if(label)label.textContent="Recorde: "+recordValue;const box=$("mouseResult");if(box)box.textContent=formatMouseResult(score,recordValue,result.isRecord);const active=document.activeElement;if(active===$("mouseTarget")||active===$("pauseMouse"))$("startMouse")?.focus()}
+function updateMouseFeedback(){const left=parseMouseScore($("mouseTime")?.textContent),bar=$("mouseProgressBar"),progress=$("mouseProgress"),target=$("mouseTarget");if(bar)bar.style.width=timePercent(left)+"%";if(progress)progress.setAttribute("aria-valuenow",String(Math.min(20,left)));if(target)target.setAttribute("aria-label","Pegar ratinho. Pegos: "+parseMouseScore($("mouseScore")?.textContent)+". Tempo restante: "+left+" segundos");const active=Boolean($("startMouse")?.disabled);if(active)wasMouseActive=true;else if(wasMouseActive){wasMouseActive=false;finishMouse()}syncPauseButton()}
+function init(){
+ recordValue=sanitizeRecord(storage.get(RECORD_KEY));const label=$("mouseRecord");if(label)label.textContent="Recorde: "+recordValue;
+ const music=$("musicToggle"),follow=$("followMode");
+ if(music&&storage.get(MUSIC_KEY)==="1"&&!musicIsOn())music.textContent="🎵 Música: preferência ligada (toque para retomar)";
+ enhance();updateMouseFeedback();
+ ["room","colors","accessoryList","seasonContent"].forEach(id=>{const el=$(id);if(el)new MutationObserver(enhance).observe(el,{childList:true})});
+ const time=$("mouseTime"),score=$("mouseScore"),start=$("startMouse");
+ if(time)new MutationObserver(updateMouseFeedback).observe(time,{childList:true,characterData:true,subtree:true});
+ if(score)new MutationObserver(updateMouseFeedback).observe(score,{childList:true,characterData:true,subtree:true});
+ if(start)new MutationObserver(updateMouseFeedback).observe(start,{attributes:true,attributeFilter:["disabled"]});
+ start?.addEventListener("click",()=>{wasMouseActive=true;const box=$("mouseResult");if(box)box.textContent="";updateMouseFeedback()});
+ $("pauseMouse")?.addEventListener("click",toggleMousePause);
+ music?.addEventListener("click",()=>{if(!suppressMusicPref)storage.set(MUSIC_KEY,musicIsOn()?"1":"0");syncToggles()});
+ follow?.addEventListener("click",syncToggles);
+ const resumeMusic=event=>{document.removeEventListener("pointerdown",resumeMusic,true);document.removeEventListener("keydown",resumeMusic,true);if(event.target?.closest?.("#musicToggle"))return;if(storage.get(MUSIC_KEY)==="1"&&!musicIsOn())music?.click()};
+ document.addEventListener("pointerdown",resumeMusic,true);document.addEventListener("keydown",resumeMusic,true);
+ document.addEventListener("visibilitychange",()=>{
+  if(document.hidden){if(mouseState)setMousePaused(true,true);if(musicIsOn()){autoPausedMusic=true;suppressMusicPref=true;music?.click();suppressMusicPref=false;syncToggles()}}
+  else{if(autoPause)setMousePaused(false,true);if(autoPausedMusic){autoPausedMusic=false;if(storage.get(MUSIC_KEY)==="1"&&!musicIsOn()){suppressMusicPref=true;music?.click();suppressMusicPref=false;syncToggles()}}}
+ });
+ document.addEventListener("keydown",event=>{
+  if(event.metaKey||event.ctrlKey||event.altKey||isEditableTarget(event.target))return;
+  const active=Boolean(mouseState),target=event.target;
+  if(shouldPreventScroll(event.key,active)&&(target===document.body||target===$("mouseArena")||(target===$("mouseTarget")&&event.key!==" ")))event.preventDefault();
+  const key=event.key.toLowerCase();
+  if(key==="p"||event.key==="Escape"){if(active){event.preventDefault();toggleMousePause()}return}
+  if(["1","2","3"].includes(key)){document.querySelector('[data-care="'+["food","play","clean"][Number(key)-1]+'"]')?.click();return}
+  if(key==="r"){event.preventDefault();const rat=$("mouseTarget");if(active&&rat&&!rat.hidden)rat.focus();else start?.focus()}
+ });
+}
+document.addEventListener("DOMContentLoaded",init);
+})();
+</script>
+<script src="casa-dos-gatinhos/sounds/audio.js?v=1.11" defer></script><script src="casa-dos-gatinhos/js/game.js?v=1.11" defer></script></body></html>

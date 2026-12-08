@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1725">
-<title>Caminhoneiro · Entrega na Estrada · Jogos do Jhon · v1.5</title>
+<title>Caminhoneiro · Entrega na Estrada · Jogos do Jhon · v1.6</title>
 <style>
 :root{color-scheme:dark;--bg:#091522;--panel:#122235;--line:#2a435c;--txt:#ecf5fa;--muted:#9bb0c2;--mint:#64e2b0;--gold:#f6c96a}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,system-ui,Arial,sans-serif;background:radial-gradient(1000px 500px at 50% -10%,#193b56,#091522 72%);color:var(--txt)}
@@ -20,6 +20,7 @@ body{padding:16px 12px 25px}.wrap{width:min(1050px,100%);margin:auto}header{text
 @media(max-width:700px){body{padding:11px 7px 20px}.panel{padding:8px}.hud{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.stat b{font-size:14px}.progress-row{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.drive-actions{grid-column:1/-1;grid-row:1}.steer{grid-column:1/-1}.jobs{grid-template-columns:1fr}.btn{min-height:50px}.footer-actions{display:grid;grid-template-columns:1fr 1fr}}
 
 /* v1.5 — painel de viagem, garagem e feedback visual */
+/* v1.6 — pausa automática, partida/preferências salvas, som, acessibilidade e controles mobile */
 .hud{grid-template-columns:repeat(6,minmax(0,1fr))}
 .settings-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 11px}
 .setting{background:#091522;border:1px solid #29445a;border-radius:11px;padding:8px;min-width:0}
@@ -42,10 +43,16 @@ body{padding:16px 12px 25px}.wrap{width:min(1050px,100%);margin:auto}header{text
 @media(max-width:700px){.settings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.upgrades{grid-template-columns:1fr}.upgrade{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}.upgrade small{min-height:0;margin:3px 0}.upgrade button{grid-column:2;grid-row:1/3;min-width:110px}.garage{padding:9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+html{overscroll-behavior-y:none}.btn,.garage button,.setting select{min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.btn{user-select:none;-webkit-user-select:none}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+a.btn{display:inline-flex;align-items:center;justify-content:center}
+canvas:focus-visible,a.btn:focus-visible{outline:3px solid #67e8f9;outline-offset:3px}
+.setting select:disabled{opacity:.55}
 </style>
 </head>
 <body data-arcade-controls="joystick"><main class="wrap">
-<header><h1>🚛 Caminhoneiro — Entrega na Estrada</h1><p>Carregue, dirija com cuidado e entregue no prazo. Cada frete é uma nova missão!</p><span class="version">Jogos do Jhon · v1.5</span></header>
+<header><h1>🚛 Caminhoneiro — Entrega na Estrada</h1><p>Carregue, dirija com cuidado e entregue no prazo. Cada frete é uma nova missão!</p><span class="version">Jogos do Jhon · v1.6</span></header>
 <section class="panel">
 
 <div class="settings-grid" aria-label="Configurações da viagem">
@@ -62,17 +69,18 @@ body{padding:16px 12px 25px}.wrap{width:min(1050px,100%);margin:auto}header{text
 <div class="stat"><small>Recorde</small><b id="best">R$ 0</b></div>
 <div class="stat"><small>Sequência limpa</small><b id="streak">0 x</b></div>
 </div>
-<div class="canvasbox"><canvas id="road" width="900" height="600" aria-label="Estrada vista de cima. Desvie dos veículos e obstáculos com os botões direcionais."></canvas></div>
+<div class="canvasbox"><canvas id="road" width="900" height="600" tabindex="0" role="img" aria-describedby="help" aria-label="Estrada vista de cima. Desvie dos veículos e obstáculos com as setas, os botões direcionais ou deslizando o dedo sobre a estrada."></canvas></div>
 <div class="progress-row">
-<div class="meter"><label><span>⛽ Combustível</span><b id="fuelText">100%</b></label><div class="track"><div class="fill" id="fuelFill"></div></div></div>
-<div class="meter"><label><span>📦 Integridade da carga</span><b id="cargoText">100%</b></label><div class="track"><div class="fill" id="cargoFill"></div></div></div>
-<div class="meter nitro-meter"><label><span>⚡ Turbo</span><b id="nitroText">Pronto</b></label><div class="track"><div class="fill" id="nitroFill" style="width:100%"></div></div></div>
+<div class="meter"><label><span>⛽ Combustível</span><b id="fuelText">100%</b></label><div class="track" id="fuelMeter" role="progressbar" aria-label="Combustível" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill" id="fuelFill"></div></div></div>
+<div class="meter"><label><span>📦 Integridade da carga</span><b id="cargoText">100%</b></label><div class="track" id="cargoMeter" role="progressbar" aria-label="Integridade da carga" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill" id="cargoFill"></div></div></div>
+<div class="meter nitro-meter"><label><span>⚡ Turbo</span><b id="nitroText">Pronto</b></label><div class="track" id="nitroMeter" role="progressbar" aria-label="Recarga do turbo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill" id="nitroFill" style="width:100%"></div></div></div>
 </div>
 <div class="controls">
 <div class="steer"><button class="btn" id="left" aria-label="Virar à esquerda">◀</button><button class="btn" id="right" aria-label="Virar à direita">▶</button></div>
-<div class="drive-actions"><button class="btn accel" id="accelerate">▲ Acelerar</button><button class="btn" id="brake">▼ Frear</button><button class="btn nitro" id="nitro">⚡ Turbo</button></div>
-<div class="drive-actions"><button class="btn primary" id="start">▶ Iniciar viagem</button><button class="btn" id="pause">Ⅱ Pausar</button></div>
+<div class="drive-actions"><button class="btn accel" id="accelerate" aria-label="Acelerar (segurar)" aria-pressed="false">▲ Acelerar</button><button class="btn" id="brake" aria-label="Frear (segurar)" aria-pressed="false">▼ Frear</button><button class="btn nitro" id="nitro" aria-label="Ativar turbo">⚡ Turbo</button></div>
+<div class="drive-actions"><button class="btn primary" id="start">▶ Iniciar viagem</button><button class="btn" id="pause" aria-pressed="false" disabled>Ⅱ Pausar</button></div>
 </div>
+<div class="sr-only" id="announcer" aria-live="assertive" aria-atomic="true"></div>
 <div class="message" id="message" role="status" aria-live="polite">Sua primeira carga está pronta. Inicie a viagem e faça uma entrega segura!</div>
 <div class="jobs">
 <div class="job"><b id="cargoName">🪵 Madeira serrada</b><small id="cargoDesc">Carga resistente. Boa para começar sua carreira.</small></div>
@@ -88,8 +96,8 @@ body{padding:16px 12px 25px}.wrap{width:min(1050px,100%);margin:auto}header{text
   <div class="upgrade"><div><b>🛡️ Proteção <span id="armorLevel">Nível 0/3</span></b><small>Reduz os danos causados por colisões.</small></div><button id="buyArmor">Comprar melhoria</button></div>
  </div>
 </div>
-<div class="footer-actions"><button class="btn" id="newTrip">↻ Novo frete</button><button class="btn" id="restart">🏠 Reiniciar carreira</button><a class="btn" href="../index.html" style="text-decoration:none;text-align:center">⌂ Voltar ao Arcade</a></div>
-<p class="help">Computador: ← → ou A/D para dirigir, ↑/W para acelerar e ↓/S para frear. Celular: use os botões na tela. Colete galões de combustível e bônus de cuidado. Escolha carga, dificuldade, distância e clima antes de iniciar. Use o turbo com estratégia, faça quase-passagens para ganhar bônus e evolua o caminhão na garagem. Seus créditos e melhorias ficam salvos neste navegador.</p>
+<div class="footer-actions"><button class="btn" id="soundToggle" aria-pressed="true">🔊 Som ligado</button><button class="btn" id="newTrip">↻ Novo frete</button><button class="btn" id="restart">🏠 Reiniciar carreira</button><a class="btn" href="../index.html" style="text-decoration:none;text-align:center">⌂ Voltar ao Arcade</a></div>
+<p class="help" id="help">Computador: ← → ou A/D para dirigir, ↑/W para acelerar, ↓/S para frear, P ou Esc para pausar e M para ligar/desligar o som. Celular: use os botões na tela ou deslize o dedo sobre a estrada para trocar de faixa. Colete galões de combustível e bônus de cuidado. Escolha carga, dificuldade, distância e clima antes de iniciar. Use o turbo com estratégia, faça quase-passagens para ganhar bônus e evolua o caminhão na garagem. Créditos, melhorias, preferências e uma viagem pausada ficam salvos neste navegador.</p>
 </section></main>
 <script>
 (()=>{
@@ -107,6 +115,8 @@ const $=id=>document.getElementById(id);
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 let state='ready',jobIndex=0,job=jobs[0],distance=0,speed=0,fuel=100,maxFuel=100,cargo=100,money=0,deliveries=0,best=0,lane=1,truckX=lanes[1],targetX=lanes[1],roadOffset=0,obstacles=[],pickups=[],particles=[],rain=[],last=0,spawn=0,kmToGo=3000,frame=0,keys={left:false,right:false,up:false,down:false},nitroTime=0,nitroCooldown=0,streak=0,bestStreak=0,milestone=0,shake=0,flash=0,nearMisses=0;
 let upgrades={engine:0,tank:0,armor:0},difficulty='normal',weather='clear',routeLength=3000;
+let soundOn=true,audioCtx=null,loadedTrip=null,booting=true,warnedFuel=false,warnedCargo=false,tripSaveTimer=0;
+const reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const prices={engine:[1200,2600,4800],tank:[900,1900,3500],armor:[1100,2300,4100]};
 const factors={easy:{spawn:1.28,damage:.72,pay:.88},normal:{spawn:1,damage:1,pay:1},hard:{spawn:.78,damage:1.35,pay:1.28}};
 try{
@@ -114,10 +124,36 @@ try{
  money=Math.max(0,Number(data.money)||0);deliveries=Math.max(0,Number(data.deliveries)||0);best=Math.max(0,Number(data.best)||0);
  upgrades={engine:clamp(Number(data.engine)||0,0,3),tank:clamp(Number(data.tank)||0,0,3),armor:clamp(Number(data.armor)||0,0,3)};
  bestStreak=Math.max(0,Number(data.bestStreak)||0);
+ if(typeof data.soundOn==='boolean')soundOn=data.soundOn;
+ const prefs=data.prefs||{};
+ if(['0','1','2','3','4'].includes(String(prefs.contract)))$('contractSelect').value=String(prefs.contract);
+ if(['easy','normal','hard'].includes(prefs.difficulty))$('difficulty').value=prefs.difficulty;
+ if(['1500','3000','5000'].includes(String(prefs.routeLength)))$('routeLength').value=String(prefs.routeLength);
+ if(['clear','rain','night'].includes(prefs.weather))$('weather').value=prefs.weather;
+ if(data.trip&&typeof data.trip==='object')loadedTrip=data.trip;
 }catch(e){}
+function tripSnapshot(){
+ if(state!=='driving'&&state!=='paused')return null;
+ return{distance,fuel,cargo,lane,streak,nearMisses,milestone,nitroCooldown,jobIndex,difficulty,routeLength,weather};
+}
 function save(){
- try{localStorage.setItem('jhon_truck_career',JSON.stringify({money,deliveries,best,engine:upgrades.engine,tank:upgrades.tank,armor:upgrades.armor,bestStreak}))}
+ try{localStorage.setItem('jhon_truck_career',JSON.stringify({money,deliveries,best,engine:upgrades.engine,tank:upgrades.tank,armor:upgrades.armor,bestStreak,soundOn,prefs:{contract:$('contractSelect').value,difficulty:$('difficulty').value,routeLength:$('routeLength').value,weather:$('weather').value},trip:tripSnapshot()}))}
  catch(e){setMessage('⚠️ Não foi possível salvar a carreira. Verifique o armazenamento do navegador.')}
+}
+function announce(t){const a=$('announcer');a.textContent='';setTimeout(()=>{a.textContent=t},30)}
+function sound(kind){
+ if(!soundOn)return;
+ const notes={start:[523,784],pause:[392],resume:[587],hit:[130,90],pickup:[880,1175],nitro:[440,880],warn:[988,988],deliver:[523,659,784,1047],over:[392,330,262],buy:[659,988]}[kind]||[660];
+ try{
+  audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended'){const r=audioCtx.resume();if(r&&r.catch)r.catch(()=>{})}
+  notes.forEach((freq,i)=>{
+   const osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),t=audioCtx.currentTime+i*.09;
+   osc.type=kind==='hit'?'sawtooth':'sine';osc.frequency.value=freq;
+   gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.12,t+.015);gain.gain.exponentialRampToValueAtTime(.0001,t+.16);
+   osc.connect(gain).connect(audioCtx.destination);osc.start(t);osc.stop(t+.18);
+  });
+ }catch(e){}
 }
 function setMessage(t){$('message').textContent=t}
 function maxFuelValue(){return 100+upgrades.tank*22}
@@ -133,7 +169,15 @@ function renderGarage(){
   $(k+'Level').textContent='Nível '+level+'/3';
   button.textContent=level>=3?'✓ Máximo':('Melhorar · R$ '+price.toLocaleString('pt-BR'));
   button.disabled=level>=3||money<price;
+  button.setAttribute('aria-label',({engine:'Motor',tank:'Tanque',armor:'Proteção'}[k])+', nível '+level+' de 3'+(level>=3?', máximo':', melhorar por R$ '+price.toLocaleString('pt-BR')+(money<price?', saldo insuficiente':'')));
  });
+}
+function syncControls(){
+ const busy=state==='driving'||state==='paused';
+ ['contractSelect','difficulty','routeLength','weather'].forEach(id=>{$(id).disabled=busy});
+ $('pause').disabled=!busy;$('pause').setAttribute('aria-pressed',String(state==='paused'));
+ $('soundToggle').textContent=soundOn?'🔊 Som ligado':'🔇 Som desligado';
+ $('soundToggle').setAttribute('aria-pressed',String(soundOn));
 }
 function updateHud(){
  $('distance').textContent=Math.floor(distance).toLocaleString('pt-BR')+' / '+routeLength.toLocaleString('pt-BR')+' km';
@@ -146,13 +190,16 @@ function updateHud(){
  $('cargoFill').style.background=cargo<40?'linear-gradient(90deg,#ef4444,#f97316)':'linear-gradient(90deg,#32c48d,#a3e635)';
  $('nitroText').textContent=nitroCooldown<=0?'Pronto':(nitroTime>0?'Ativado':'Recarga '+nitroCooldown.toFixed(1)+'s');
  $('nitroFill').style.width=(nitroCooldown<=0?100:100*(1-nitroCooldown/9))+'%';
- renderGarage();
+ $('fuelMeter').setAttribute('aria-valuenow',String(Math.round(fuel/maxFuel*100)));
+ $('cargoMeter').setAttribute('aria-valuenow',String(Math.round(cargo)));
+ $('nitroMeter').setAttribute('aria-valuenow',String(Math.round(nitroCooldown<=0?100:100*(1-nitroCooldown/9))));
+ syncControls();renderGarage();
 }
 function resetTrip(){
  state='ready';distance=0;speed=0;maxFuel=maxFuelValue();fuel=maxFuel;cargo=100;lane=1;truckX=lanes[1];targetX=lanes[1];
- roadOffset=0;obstacles=[];pickups=[];particles=[];spawn=0;last=0;nitroTime=0;nitroCooldown=0;streak=0;milestone=0;shake=0;flash=0;nearMisses=0;
+ roadOffset=0;obstacles=[];pickups=[];particles=[];spawn=0;last=0;nitroTime=0;nitroCooldown=0;streak=0;milestone=0;shake=0;flash=0;nearMisses=0;warnedFuel=false;warnedCargo=false;tripSaveTimer=0;
  chooseJob();updateHud();setMessage('🚛 Frete carregado! Ajuste as opções, confira a garagem e inicie a viagem.');draw();
- $('start').textContent='▶ Iniciar viagem';$('pause').textContent='Ⅱ Pausar';
+ $('start').textContent='▶ Iniciar viagem';$('pause').textContent='Ⅱ Pausar';save();
 }
 function resetCareer(){
  if(!confirm('Reiniciar a carreira? Dinheiro, entregas, recordes e melhorias serão apagados.'))return;
@@ -161,57 +208,86 @@ function resetCareer(){
 function configure(force=false){
  if(state!=='ready'&&!force)return;
  jobIndex=Number($('contractSelect').value)||0;difficulty=$('difficulty').value;routeLength=Number($('routeLength').value)||3000;weather=$('weather').value;kmToGo=routeLength;
- chooseJob();updateHud();draw();
+ chooseJob();updateHud();draw();if(!booting)save();
 }
 ['contractSelect','difficulty','routeLength','weather'].forEach(id=>$(id).addEventListener('change',configure));
 function start(){
  if(state==='over')return resetTrip();
- if(state==='delivered'){jobIndex=(jobIndex+1)%jobs.length;$('contractSelect').value=String(jobIndex);configure(true);resetTrip();state='driving';$('start').textContent='🚛 Na estrada';setMessage('Novo contrato aceito! Boa viagem.');last=performance.now();requestAnimationFrame(loop);return}
- if(state==='paused'){state='driving';$('pause').textContent='Ⅱ Pausar';last=performance.now();requestAnimationFrame(loop);return}
- if(state==='ready'){configure();state='driving';$('start').textContent='🚛 Na estrada';setMessage('Viagem iniciada! Desvie do tráfego, cuide da carga e aproveite a estrada.');last=performance.now();requestAnimationFrame(loop)}
+ if(state==='delivered'){jobIndex=(jobIndex+1)%jobs.length;$('contractSelect').value=String(jobIndex);configure(true);resetTrip();state='driving';$('start').textContent='🚛 Na estrada';setMessage('Novo contrato aceito! Boa viagem.');sound('start');save();updateHud();last=performance.now();requestAnimationFrame(loop);return}
+ if(state==='paused'){state='driving';$('pause').textContent='Ⅱ Pausar';setMessage('▶ Viagem retomada. Boa estrada!');sound('resume');save();updateHud();last=performance.now();requestAnimationFrame(loop);return}
+ if(state==='ready'){configure();state='driving';$('start').textContent='🚛 Na estrada';setMessage('Viagem iniciada! Desvie do tráfego, cuide da carga e aproveite a estrada.');sound('start');save();updateHud();last=performance.now();requestAnimationFrame(loop)}
 }
-function pause(){
- if(state==='driving'){state='paused';$('pause').textContent='▶ Continuar';setMessage('⏸ Viagem pausada. Seu progresso está preservado.');draw()}
- else if(state==='paused')start();
+function pause(auto=false){
+ if(state==='driving'){
+  state='paused';keys={left:false,right:false,up:false,down:false};
+  $('pause').textContent='▶ Continuar';
+  const msg=auto?'⏸ Viagem pausada automaticamente ao trocar de aba/janela. Toque em Continuar para retomar.':'⏸ Viagem pausada. Seu progresso está preservado.';
+  setMessage(msg);announce(msg);sound('pause');save();updateHud();draw();
+ }
+ else if(state==='paused'&&!auto)start();
 }
 function setLane(delta){if(state!=='driving')return;lane=clamp(lane+delta,0,2);targetX=lanes[lane]}
 function bindHold(id,key){
- const b=$(id),on=e=>{e.preventDefault();keys[key]=true},off=e=>{e.preventDefault();keys[key]=false};
+ const b=$(id),on=e=>{e.preventDefault();keys[key]=true;b.setAttribute('aria-pressed','true')},off=e=>{e.preventDefault();keys[key]=false;b.setAttribute('aria-pressed','false')};
  b.addEventListener('pointerdown',on);['pointerup','pointerleave','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,off));
- window.addEventListener('pointerup',()=>{keys[key]=false});
+ window.addEventListener('pointerup',()=>{keys[key]=false;b.setAttribute('aria-pressed','false')});
 }
 function bindLaneTap(id,delta){$(id).addEventListener('pointerdown',e=>{e.preventDefault();setLane(delta)})}
 bindLaneTap('left',-1);bindLaneTap('right',1);bindHold('accelerate','up');bindHold('brake','down');
-$('start').addEventListener('click',start);$('pause').addEventListener('click',pause);
+let swipeX=null;
+cv.addEventListener('pointerdown',e=>{swipeX=e.clientX});
+cv.addEventListener('pointermove',e=>{
+ if(swipeX===null||state!=='driving')return;
+ const dx=e.clientX-swipeX;
+ if(Math.abs(dx)>=28){setLane(dx>0?1:-1);swipeX=e.clientX}
+});
+['pointerup','pointercancel','pointerleave'].forEach(ev=>cv.addEventListener(ev,()=>{swipeX=null}));
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+$('start').addEventListener('click',start);$('pause').addEventListener('click',()=>pause());
+$('soundToggle').addEventListener('click',()=>{soundOn=!soundOn;save();updateHud();setMessage(soundOn?'🔊 Som ligado.':'🔇 Som desligado.');if(soundOn)sound('pickup')});
 $('newTrip').addEventListener('click',()=>{if(confirm('Encerrar o trecho atual e carregar outro frete?')){jobIndex=(jobIndex+1)%jobs.length;$('contractSelect').value=String(jobIndex);configure();resetTrip()}});
 $('restart').addEventListener('click',resetCareer);
 function buyUpgrade(k){
  const level=upgrades[k];if(level>=3)return;
  const cost=prices[k][level];if(money<cost){setMessage('💰 Saldo insuficiente. Conclua mais entregas para comprar essa melhoria.');return}
  money-=cost;upgrades[k]++;if(k==='tank'){maxFuel=maxFuelValue();fuel=Math.min(maxFuel,fuel+22)}
- save();updateHud();setMessage('🔧 Melhoria instalada! '+({engine:'Motor mais potente',tank:'Tanque ampliado',armor:'Proteção reforçada'}[k])+'.');
+ save();updateHud();sound('buy');setMessage('🔧 Melhoria instalada! '+({engine:'Motor mais potente',tank:'Tanque ampliado',armor:'Proteção reforçada'}[k])+'.');
 }
 $('buyEngine').addEventListener('click',()=>buyUpgrade('engine'));$('buyTank').addEventListener('click',()=>buyUpgrade('tank'));$('buyArmor').addEventListener('click',()=>buyUpgrade('armor'));
 function useNitro(){
  if(state!=='driving')return;
  if(nitroCooldown>0){setMessage('⚡ O turbo ainda está recarregando.');return}
  if(fuel<8){setMessage('⛽ Combustível insuficiente para ativar o turbo.');return}
- fuel-=8;nitroTime=2.6;nitroCooldown=9;flash=9;particles.push({x:truckX,y:510,text:'⚡',life:34});
+ fuel-=8;nitroTime=2.6;nitroCooldown=9;flash=reducedMotion?0:9;sound('nitro');particles.push({x:truckX,y:510,text:'⚡',life:34});
  setMessage('⚡ TURBO ATIVADO! Aproveite o impulso e mantenha o controle.');
 }
 $('nitro').addEventListener('click',useNitro);
 window.addEventListener('keydown',e=>{
+ const tag=e.target&&e.target.tagName;
+ if(tag==='SELECT'||tag==='INPUT'||tag==='TEXTAREA'||(e.target&&e.target.isContentEditable))return;
  const keyMap={ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',ArrowUp:'up',w:'up',ArrowDown:'down',s:'down'};
  const k=keyMap[e.key]||keyMap[e.key.toLowerCase()];
- if(k){if((k==='left'||k==='right')&&!keys[k])setLane(k==='left'?-1:1);keys[k]=true;e.preventDefault()}
- if(e.key===' '){if(state==='ready')start();else if(state==='driving')pause();e.preventDefault()}
- if(e.key.toLowerCase()==='x'){useNitro();e.preventDefault()}
+ if(k){if((k==='left'||k==='right')&&!keys[k])setLane(k==='left'?-1:1);keys[k]=true;e.preventDefault();return}
+ if(e.repeat)return;
+ const lower=e.key.toLowerCase();
+ if(e.key===' '){
+  if(tag==='BUTTON'||tag==='A')return; // deixa o clique nativo do botão/link focado
+  if(state==='ready'||state==='delivered'||state==='over')start();else pause();
+  e.preventDefault();
+ }
+ else if(lower==='p'||e.key==='Escape'){if(state==='driving'||state==='paused'){pause();e.preventDefault()}}
+ else if(lower==='m'){$('soundToggle').click();e.preventDefault()}
+ else if(lower==='x'){useNitro();e.preventDefault()}
 });
 window.addEventListener('keyup',e=>{
+ const tag=e.target&&e.target.tagName;
+ if(tag==='SELECT'||tag==='INPUT'||tag==='TEXTAREA')return;
  const keyMap={ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',ArrowUp:'up',w:'up',ArrowDown:'down',s:'down'};
  const k=keyMap[e.key]||keyMap[e.key.toLowerCase()];if(k){keys[k]=false;e.preventDefault()}
 });
-window.addEventListener('blur',()=>{keys={left:false,right:false,up:false,down:false};if(state==='driving')pause()});
+window.addEventListener('blur',()=>{keys={left:false,right:false,up:false,down:false};if(state==='driving')pause(true)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){keys={left:false,right:false,up:false,down:false};if(state==='driving')pause(true);else save()}});
+window.addEventListener('pagehide',()=>save());
 function spawnObjects(){
  const laneNo=Math.floor(Math.random()*3),roll=Math.random();
  if(roll<.68){
@@ -229,12 +305,12 @@ function hitObstacle(o){
  const raw=o.type==='barrier'?19:o.type==='truck'?15:o.type==='rock'?14:o.type==='cone'?7:11;
  const damage=raw*job.fragile*difficultyFactor().damage*(1-upgrades.armor*.17);
  cargo=Math.max(0,cargo-damage);speed=Math.max(0,speed-(o.type==='barrier'?2.1:1.45));
- shake=13;flash=8;addParticle(truckX,465,'💥',42);
+ shake=reducedMotion?0:13;flash=reducedMotion?0:8;sound('hit');addParticle(truckX,465,'💥',42);
  setMessage('⚠️ Colisão! A carga perdeu '+Math.round(damage)+'% de integridade. '+(cargo<40?'Cuidado: carga em estado crítico.':'Tente evitar novos impactos.'));
- if(cargo<=0){state='over';speed=0;$('start').textContent='↻ Tentar novamente';setMessage('📦 A carga foi danificada demais. Contrato perdido!');save()}
+ if(cargo<=0){state='over';speed=0;$('start').textContent='↻ Tentar novamente';const msg='🛑 Fim da viagem: a carga foi danificada demais e o contrato foi perdido. Você percorreu '+Math.floor(distance).toLocaleString('pt-BR')+' de '+routeLength.toLocaleString('pt-BR')+' km, com '+nearMisses+' quase-passagem(ns). Toque em Tentar novamente.';setMessage(msg);announce(msg);sound('over');save();updateHud();draw()}
 }
 function collect(p){
- if(p.taken)return;p.taken=true;
+ if(p.taken)return;p.taken=true;sound('pickup');
  if(p.type==='fuel'){const amount=Math.min(32,maxFuel-fuel);fuel+=amount;addParticle(p.x,p.y,'+⛽');setMessage('⛽ Abastecimento na estrada! Combustível +'+Math.round(amount)+'%.')}
  else if(p.type==='repair'){const amount=Math.min(22,100-cargo);cargo+=amount;addParticle(p.x,p.y,'🛠️');setMessage('🛠️ Kit de reparo! Integridade da carga +'+Math.round(amount)+'%.')}
  else{const reward=180+streak*15;money+=reward;addParticle(p.x,p.y,'+R$');setMessage('⭐ Bônus de rota segura! +R$ '+reward+'.');save()}
@@ -250,7 +326,7 @@ function deliver(){
  const factor=Math.max(.18,cargo/100),fuelBonus=fuel>maxFuel*.25?150:0,qualityBonus=streak>=3?streak*25:0;
  const payment=Math.round(job.pay*(routeLength/3000)*factor*difficultyFactor().pay+fuelBonus+qualityBonus);
  money+=payment;deliveries++;best=Math.max(best,money);bestStreak=Math.max(bestStreak,streak);save();updateHud();
- setMessage((cargo>=65?'🏁 Entrega concluída!':'⚠️ Entrega com avarias.')+' Recebimento: R$ '+payment.toLocaleString('pt-BR')+'. Contrato finalizado; escolha o próximo frete.');$('start').textContent='➡️ Próximo frete';draw();
+ const msg=(cargo>=65?'🏁 Entrega concluída!':'⚠️ Entrega com avarias.')+' Recebimento: R$ '+payment.toLocaleString('pt-BR')+' · carga '+Math.round(cargo)+'% · quase-passagens '+nearMisses+' · sequência '+streak+'x · entregas '+deliveries+' · saldo R$ '+money.toLocaleString('pt-BR')+' · recorde R$ '+best.toLocaleString('pt-BR')+'. Toque em Próximo frete para continuar.';setMessage(msg);announce(msg);sound('deliver');$('start').textContent='➡️ Próximo frete';updateHud();draw();
 }
 function update(dt){
  if(state!=='driving')return;frame++;const step=dt/16.67;
@@ -272,8 +348,13 @@ function update(dt){
  particles=particles.filter(p=>{p.life-=step;p.y+=p.vy*step;return p.life>0});
  if(flash>0)flash-=step;if(shake>0)shake=Math.max(0,shake-step*1.4);
  const currentMilestone=Math.floor(distance/(routeLength/4));
- if(currentMilestone>milestone&&currentMilestone<=4){milestone=currentMilestone;const reward=150*currentMilestone;money+=reward;save();setMessage('🪧 Marco de rota '+(currentMilestone*25)+'% concluído! Bônus de viagem: R$ '+reward+'.')}
- if(fuel<=0&&speed<.35){state='over';$('start').textContent='↻ Tentar novamente';setMessage('⛽ Sem combustível! A viagem terminou. Colete galões ou melhore o tanque.');save()}
+ if(currentMilestone>milestone&&currentMilestone<=4){milestone=currentMilestone;const reward=150*currentMilestone;money+=reward;save();sound('pickup');setMessage('🪧 Marco de rota '+(currentMilestone*25)+'% concluído! Bônus de viagem: R$ '+reward+'.')}
+ if(fuel>maxFuel*.3)warnedFuel=false;
+ if(cargo>50)warnedCargo=false;
+ if(!warnedFuel&&fuel>0&&fuel<=maxFuel*.25){warnedFuel=true;const msg='⛽ Combustível baixo ('+Math.round(fuel/maxFuel*100)+'%): colete um galão ou reduza o ritmo.';setMessage(msg);announce(msg);sound('warn')}
+ else if(!warnedCargo&&cargo>0&&cargo<=40){warnedCargo=true;const msg='📦 Carga crítica ('+Math.round(cargo)+'%): evite novos impactos para concluir a entrega.';setMessage(msg);announce(msg);sound('warn')}
+ tripSaveTimer+=dt;if(tripSaveTimer>=2000){tripSaveTimer=0;save()}
+ if(fuel<=0&&speed<.35){state='over';$('start').textContent='↻ Tentar novamente';const msg='🛑 Fim da viagem: sem combustível a '+Math.floor(distance).toLocaleString('pt-BR')+' de '+routeLength.toLocaleString('pt-BR')+' km, com a carga em '+Math.round(cargo)+'%. Colete galões ou melhore o tanque e toque em Tentar novamente.';setMessage(msg);announce(msg);sound('over');save();updateHud();draw()}
  if(state!=='driving')return;
  if(distance>=routeLength)deliver();
  updateHud();
@@ -413,5 +494,26 @@ function loop(now){
  if(state==='driving')requestAnimationFrame(loop);else last=0;
 }
 configure();maxFuel=maxFuelValue();fuel=maxFuel;renderGarage();updateHud();draw();
+(function restoreTrip(){
+ const t=loadedTrip;loadedTrip=null;
+ if(!t)return;
+ const dist=Number(t.distance),route=['1500','3000','5000'].includes(String(t.routeLength))?Number(t.routeLength):routeLength;
+ const savedFuel=Number(t.fuel),savedCargo=Number(t.cargo);
+ if(!Number.isFinite(dist)||dist<=0||dist>=route||!(savedFuel>0)||!(savedCargo>0))return;
+ if(['0','1','2','3','4'].includes(String(t.jobIndex)))$('contractSelect').value=String(t.jobIndex);
+ if(['easy','normal','hard'].includes(t.difficulty))$('difficulty').value=t.difficulty;
+ $('routeLength').value=String(route);
+ if(['clear','rain','night'].includes(t.weather))$('weather').value=t.weather;
+ configure();
+ distance=dist;cargo=clamp(savedCargo,1,100);maxFuel=maxFuelValue();fuel=clamp(savedFuel,1,maxFuel);
+ lane=clamp(Math.round(Number(t.lane)||1),0,2);truckX=lanes[lane];targetX=lanes[lane];
+ streak=Math.max(0,Math.round(Number(t.streak)||0));nearMisses=Math.max(0,Math.round(Number(t.nearMisses)||0));
+ milestone=clamp(Math.round(Number(t.milestone)||0),0,4);nitroCooldown=clamp(Number(t.nitroCooldown)||0,0,9);
+ warnedFuel=fuel<=maxFuel*.25;warnedCargo=cargo<=40;
+ state='paused';speed=0;$('start').textContent='🚛 Na estrada';$('pause').textContent='▶ Continuar';
+ const msg='⏸ Viagem anterior restaurada em '+Math.floor(distance).toLocaleString('pt-BR')+' de '+routeLength.toLocaleString('pt-BR')+' km. Toque em Continuar para retomar ou em Novo frete para recomeçar.';
+ setMessage(msg);announce(msg);updateHud();draw();
+})();
+booting=false;
 })();
 </script><script src="../arcade-common.js"></script></body></html>
