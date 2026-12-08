@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07111b">
-<title>Sinuca 8-Ball · Jogos do Jhon · v1.4</title>
+<title>Sinuca 8-Ball · Jogos do Jhon · v1.5</title>
 <style>
 :root{color-scheme:dark;--bg:#07111b;--panel:#101e2d;--line:#294158;--text:#edf6f8;--muted:#9bb1c2;--cyan:#45d9e8;--gold:#f6c96a}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,system-ui,Arial,sans-serif;background:radial-gradient(900px 520px at 50% -10%,#173c50,#07111b 70%);color:var(--text)}
@@ -90,10 +90,18 @@ canvas{display:block;width:100%;height:auto;max-width:100%;max-height:100%;aspec
  .rules{display:block;margin-top:12px}
 }
 
+/* v1.5 — alvos de toque e foco visível */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+.panel>.btnrow .btn,.tools .btn{min-height:44px}
+.setting select{min-height:44px}
+.controlbox input[type=range],.setting input[type=range]{min-height:44px;margin:0}
+.rules summary{min-height:44px;display:flex;align-items:center}
+canvas:focus-visible{outline:3px solid #67e8f9;outline-offset:3px}
+@media(max-height:700px) and (min-width:821px){.controlbox .help,.setting .help{display:none}.controls{gap:6px}}
 </style>
 </head>
 <body><main class="wrap">
-<header><h1>🎱 Sinuca 8-Ball</h1><p>Controle o taco, mire com precisão e encaçape suas bolas antes da preta.</p><span class="version">Jogos do Jhon · v1.4</span></header>
+<header><h1>🎱 Sinuca 8-Ball</h1><p>Controle o taco, mire com precisão e encaçape suas bolas antes da preta.</p><span class="version">Jogos do Jhon · v1.5</span></header>
 <section class="panel">
 <div class="settings" aria-label="Configurações da partida">
 <div class="setting"><label for="difficulty">🎯 Dificuldade</label><select id="difficulty"><option value="easy">Fácil</option><option value="normal" selected>Normal</option><option value="pro">Profissional</option></select></div>
@@ -106,12 +114,12 @@ canvas{display:block;width:100%;height:auto;max-width:100%;max-height:100%;aspec
 <div class="stat"><small>Tacadas</small><b id="shots">0</b></div>
 <div class="stat"><small>Recorde</small><b id="best">0</b></div><div class="stat"><small>Faltas</small><b id="fouls">0</b></div><div class="stat"><small>Pontos</small><b id="score">0</b></div>
 </div>
-<div class="table-wrap"><canvas id="table" width="1000" height="560" aria-label="Mesa de sinuca. Mova o mouse para mirar e clique para executar a tacada."></canvas></div>
+<div class="table-wrap"><canvas id="table" width="1000" height="560" tabindex="0" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Space P" aria-label="Mesa de sinuca. Mova o mouse para mirar e clique para tacar. No teclado: setas esquerda e direita ajustam a mira, cima e baixo a força, espaço taca e P pausa."></canvas></div>
 <div class="controls">
-<div class="controlbox"><label for="power"><span>💥 Força da tacada</span><b id="powerValue">55%</b></label><input id="power" type="range" min="12" max="100" value="55"><p class="help">Mova o mouse para mirar e clique uma vez na mesa para tacar. Também é possível usar o botão Tacada.</p></div>
-<div class="controlbox"><label><span>🎯 Mira</span><b id="aimLabel">Pronta</b></label><p class="help">A linha pontilhada mostra a direção aproximada da bola branca. Se encaçapar a branca, reposicione-a na área de saída.</p><div class="btnrow"><button class="btn primary" id="shoot">🎱 Tacada</button><button class="btn" id="placeCue" disabled>Reposicionar branca</button><button class="btn" id="undoShot" disabled>↶ Desfazer tacada</button><button class="btn" id="pauseGame" disabled>Ⅱ Pausar</button></div></div>
+<div class="controlbox"><label for="power"><span>💥 Força da tacada</span><b id="powerValue">55%</b></label><input id="power" type="range" min="12" max="100" value="55"><p class="help">Mova o mouse para mirar e clique uma vez na mesa para tacar. No teclado, foque a mesa: ←/→ mira, ↑/↓ força, espaço taca, P pausa.</p></div>
+<div class="controlbox"><label><span>🎯 Mira</span><b id="aimLabel">Pronta</b></label><p class="help">A linha pontilhada mostra a direção aproximada da bola branca. Se encaçapar a branca, reposicione-a na área de saída.</p><div class="btnrow"><button class="btn primary" id="shoot" type="button">🎱 Tacada</button><button class="btn" id="aimLeft" type="button" aria-label="Ajustar mira 1 grau para a esquerda">◀ Mira</button><button class="btn" id="aimRight" type="button" aria-label="Ajustar mira 1 grau para a direita">Mira ▶</button><button class="btn" id="placeCue" disabled>Reposicionar branca</button><button class="btn" id="undoShot" disabled>↶ Desfazer tacada</button><button class="btn" id="pauseGame" disabled>Ⅱ Pausar</button></div></div>
 </div>
-<div class="tools"><button class="btn" id="guideToggle">🎯 Guia: ligado</button><button class="btn" id="soundToggle">🔇 Som: desligado</button><button class="btn" id="centerCue" disabled>⚪ Branca no início</button></div><div class="message" id="message" role="status" aria-live="polite">Sua vez! Aponte para a direção desejada e escolha a força.</div>
+<div class="tools"><button class="btn" id="guideToggle" type="button" aria-pressed="true">🎯 Guia: ligado</button><button class="btn" id="soundToggle" type="button" aria-pressed="false">🔇 Som: desligado</button><button class="btn" id="centerCue" disabled>⚪ Branca no início</button></div><div class="message" id="message" role="status" aria-live="polite" aria-atomic="true">Sua vez! Aponte para a direção desejada e escolha a força.</div>
 <div class="btnrow"><button class="btn" id="newGame">↻ Nova partida</button><button class="btn" id="rulesBtn">📖 Regras</button><a class="btn" href="../index.html" style="text-decoration:none">⌂ Voltar ao Arcade</a></div>
 <details class="rules" id="rules"><summary>Como jogar</summary><p>É uma partida simplificada de 8-Ball para um jogador. Depois da primeira bola encaçapada, você recebe o grupo de lisas ou listradas. Encaçape as sete bolas do seu grupo e depois a preta (8). Encaçapar a branca é falta; encaçapar a preta antes da hora encerra a partida. O jogo usa física simplificada para ser fácil de jogar no celular.</p></details>
 </section></main>
@@ -122,10 +130,34 @@ const canvas=document.getElementById('table'),ctx=canvas.getContext('2d'),W=1000
 const play={x:94,y:72,w:812,h:416},R=11.5,pocketR=24;let pocketSize=24,difficulty='normal',mode='classic',paused=false,soundEnabled=false,guideEnabled=true,spinValue=0,fouls=0,pottedTotal=0,score=0,lastSnapshot=null,canUndo=false,particles=[];
 const pockets=[[play.x,play.y],[play.x+play.w/2,play.y-2],[play.x+play.w,play.y],[play.x,play.y+play.h],[play.x+play.w/2,play.y+play.h+2],[play.x+play.w,play.y+play.h]];
 const colors={1:'#f6d34c',2:'#3286df',3:'#d8483e',4:'#7445a7',5:'#f28b2f',6:'#31965d',7:'#9b343a',8:'#131820',9:'#f6d34c',10:'#3286df',11:'#d8483e',12:'#7445a7',13:'#f28b2f',14:'#31965d',15:'#9b343a',0:'#f3f5eb'};
-let balls=[],aim={x:1,y:0},pointer={x:650,y:280},moving=false,shots=0,playerGroup=null,turn='player',cueInHand=false,gameOver=false,notice='Sua vez! Aponte para a direção desejada e escolha a força.',best=0,lastPocket=0,shotPocketed=[],firstHit=null,shotFoul=false,animation=0;
+let balls=[],aim={x:1,y:0},pointer={x:650,y:280},moving=false,shots=0,playerGroup=null,turn='player',cueInHand=false,gameOver=false,notice='Sua vez! Aponte para a direção desejada e escolha a força.',best=0,lastPocket=0,shotPocketed=[],firstHit=null,shotFoul=false,shotRemaining=0;
 const $=id=>document.getElementById(id);
 try{best=Number(localStorage.getItem('jhon_snooker_best')||0)||0}catch(e){}
 $('best').textContent=best;
+const PREFS_KEY='jhon_snooker_prefs_v1',SAVE_KEY='jhon_snooker_save_v1';
+function syncToggles(){$('guideToggle').textContent='🎯 Guia: '+(guideEnabled?'ligado':'desligado');$('guideToggle').setAttribute('aria-pressed',String(guideEnabled));$('soundToggle').textContent=(soundEnabled?'🔊 Som: ligado':'🔇 Som: desligado');$('soundToggle').setAttribute('aria-pressed',String(soundEnabled))}
+function savePrefs(){try{localStorage.setItem(PREFS_KEY,JSON.stringify({difficulty,mode,power:Number($('power').value),spin:spinValue,guide:guideEnabled,sound:soundEnabled}))}catch(e){}}
+function loadPrefs(){try{const p=JSON.parse(localStorage.getItem(PREFS_KEY)||'null');if(!p||typeof p!=='object')return;
+ if(['easy','normal','pro'].includes(p.difficulty)){difficulty=p.difficulty;$('difficulty').value=difficulty;pocketSize=difficulty==='easy'?29:difficulty==='pro'?20:24}
+ if(['classic','practice'].includes(p.mode)){mode=p.mode;$('mode').value=mode}
+ if(Number.isFinite(p.power)){$('power').value=Math.max(12,Math.min(100,Math.round(p.power)));$('powerValue').textContent=$('power').value+'%'}
+ if(Number.isFinite(p.spin)){spinValue=Math.max(-100,Math.min(100,Math.round(p.spin)));$('spin').value=spinValue;$('spinValue').textContent=spinValue===0?'Sem efeito':(spinValue<0?'Efeito à esquerda ':'Efeito à direita ')+Math.abs(spinValue)+'%'}
+ if(typeof p.guide==='boolean')guideEnabled=p.guide;if(typeof p.sound==='boolean')soundEnabled=p.sound;syncToggles()}catch(e){}}
+function validSavedState(s){if(!s||s.v!==1||!Array.isArray(s.balls)||s.balls.length!==16)return false;
+ if(new Set(s.balls.map(b=>b&&b.id)).size!==16)return false;
+ if(!s.balls.every(b=>b&&Number.isInteger(b.id)&&b.id>=0&&b.id<=15&&Number.isFinite(b.x)&&Number.isFinite(b.y)&&b.x>=play.x-R&&b.x<=play.x+play.w+R&&b.y>=play.y-R&&b.y<=play.y+play.h+R&&typeof b.active==='boolean'))return false;
+ const cueBall=s.balls.find(b=>b.id===0);if(!cueBall.active&&s.cueInHand!==true)return false;
+ return [s.shots,s.fouls,s.pottedTotal,s.score].every(n=>Number.isFinite(n)&&n>=0)&&[null,'solid','stripe'].includes(s.playerGroup)&&['easy','normal','pro'].includes(s.difficulty)&&['classic','practice'].includes(s.mode)}
+function clearSavedGame(){try{localStorage.removeItem(SAVE_KEY)}catch(e){}}
+function saveGame(){if(moving)return;if(gameOver||(shots===0&&pottedTotal===0&&!cueInHand)){clearSavedGame();return}
+ try{localStorage.setItem(SAVE_KEY,JSON.stringify({v:1,balls:balls.map(b=>({id:b.id,x:b.x,y:b.y,active:b.active})),shots,playerGroup,fouls,pottedTotal,score,cueInHand,difficulty,mode,aim}))}catch(e){}}
+function restoreGame(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!validSavedState(s))return false;
+ balls=s.balls.map(b=>({id:b.id,x:b.x,y:b.y,vx:0,vy:0,active:b.active,spin:0}));shots=s.shots;playerGroup=s.playerGroup;fouls=s.fouls;pottedTotal=s.pottedTotal;score=s.score;cueInHand=s.cueInHand===true;difficulty=s.difficulty;mode=s.mode;
+ $('difficulty').value=difficulty;$('mode').value=mode;pocketSize=difficulty==='easy'?29:difficulty==='pro'?20:24;
+ if(s.aim&&Number.isFinite(s.aim.x)&&Number.isFinite(s.aim.y)&&Math.hypot(s.aim.x,s.aim.y)>0){const len=Math.hypot(s.aim.x,s.aim.y);aim={x:s.aim.x/len,y:s.aim.y/len}}
+ turn='player';gameOver=false;moving=false;paused=false;shotPocketed=[];firstHit=null;shotFoul=false;lastSnapshot=null;canUndo=false;particles=[];
+ notice='Partida restaurada de onde você parou. '+(cueInHand?'Reposicione a bola branca na área de saída.':'Prepare sua tacada.');updateHud();draw();return true}catch(e){return false}}
+function rotateAim(delta){if(moving||paused||gameOver||cueInHand)return;const cos=Math.cos(delta),sin=Math.sin(delta);aim={x:aim.x*cos-aim.y*sin,y:aim.x*sin+aim.y*cos};draw()}
 function ball(id,x,y){return{id,x,y,vx:0,vy:0,active:true,spin:0}}
 function rack(){
  balls=[ball(0,play.x+play.w*.28,play.y+play.h/2)];
@@ -136,15 +168,16 @@ function rack(){
   const id=order[index++],x=startX+r*dx,y=startY+(c-r/2)*dy;
   balls.push(ball(id,x,y));
  }));
- shots=0;playerGroup=null;turn='player';cueInHand=false;gameOver=false;moving=false;paused=false;notice=mode==='practice'?'Treino livre: pratique suas tacadas sem encerrar a partida.':'Partida iniciada! Acerte primeiro uma bola lisa ou listrada.';shotPocketed=[];fouls=0;pottedTotal=0;score=0;spinValue=Number($('spin').value)||0;lastSnapshot=null;canUndo=false;particles=[];updateHud();draw();
+ shots=0;playerGroup=null;turn='player';cueInHand=false;gameOver=false;moving=false;paused=false;notice=mode==='practice'?'Treino livre: pratique suas tacadas sem encerrar a partida.':'Partida iniciada! Acerte primeiro uma bola lisa ou listrada.';shotPocketed=[];fouls=0;pottedTotal=0;score=0;spinValue=Number($('spin').value)||0;lastSnapshot=null;canUndo=false;particles=[];saveGame();updateHud();draw();
 }
 function updateHud(){
  $('playerGroup').textContent=playerGroup==='solid'?'Lisas':playerGroup==='stripe'?'Listradas':'Aberto';
  $('pocketed').textContent=balls.filter(b=>b.id!==0&&!b.active&&((playerGroup==='solid'&&b.id<8)||(playerGroup==='stripe'&&b.id>8))).length+' / 7';
- $('shots').textContent=shots;$('fouls').textContent=fouls;$('score').textContent=score;$('message').textContent=notice;
+ $('shots').textContent=shots;$('fouls').textContent=fouls;$('score').textContent=score;$('best').textContent=best;$('message').textContent=notice;
  $('aimLabel').textContent=paused?'Pausada':moving?'Bolas em movimento':gameOver?'Fim de jogo':'Pronta';
- $('shoot').disabled=moving||paused||gameOver||cueInHand;$('placeCue').disabled=!cueInHand||moving||paused;
- $('undoShot').disabled=!canUndo||moving||paused;$('pauseGame').disabled=!moving&&!paused;$('pauseGame').textContent=paused?'▶ Continuar':'Ⅱ Pausar';$('centerCue').disabled=!cueInHand||moving||paused;
+ $('shoot').disabled=moving||paused||gameOver||cueInHand;$('placeCue').disabled=!cueInHand||moving||paused||gameOver;
+ $('aimLeft').disabled=$('aimRight').disabled=moving||paused||gameOver||cueInHand;
+ $('undoShot').disabled=!canUndo||moving||paused;$('pauseGame').disabled=gameOver&&!paused;$('pauseGame').textContent=paused?'▶ Continuar':'Ⅱ Pausar';$('centerCue').disabled=!cueInHand||moving||paused||gameOver;
 }
 function position(e){
  const rect=canvas.getBoundingClientRect();
@@ -175,7 +208,7 @@ canvas.addEventListener('pointerdown',e=>{
    }
    c.x=p.x;c.y=p.y;c.vx=c.vy=0;c.active=true;cueInHand=false;
    notice='Bola branca posicionada. Prepare a tacada.';
-   updateHud();draw();
+   saveGame();updateHud();draw();
   }
   return;
  }
@@ -184,13 +217,20 @@ canvas.addEventListener('pointerdown',e=>{
  shoot();
 });
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
-$('power').addEventListener('input',()=>{$('powerValue').textContent=$('power').value+'%'});
-$('spin').addEventListener('input',()=>{spinValue=Number($('spin').value);$('spinValue').textContent=spinValue===0?'Sem efeito':(spinValue<0?'Efeito à esquerda ':'Efeito à direita ')+Math.abs(spinValue)+'%'});
-$('difficulty').addEventListener('change',()=>{difficulty=$('difficulty').value;pocketSize=difficulty==='easy'?29:difficulty==='pro'?20:24;notice='Dificuldade ajustada: '+$('difficulty').selectedOptions[0].text+'.';updateHud();draw()});
-$('mode').addEventListener('change',()=>{mode=$('mode').value;notice=mode==='practice'?'Treino livre ativado. A bola preta volta à mesa e a partida não termina.':'Modo 8-Ball clássico ativado. Encaçape seu grupo e depois a preta.';rack()});
-$('guideToggle').addEventListener('click',()=>{guideEnabled=!guideEnabled;$('guideToggle').textContent='🎯 Guia: '+(guideEnabled?'ligado':'desligado');draw()});
-$('soundToggle').addEventListener('click',()=>{soundEnabled=!soundEnabled;$('soundToggle').textContent=(soundEnabled?'🔊 Som: ligado':'🔇 Som: desligado');if(soundEnabled)beep(660,.07)});
-$('undoShot').addEventListener('click',undoShot);$('pauseGame').addEventListener('click',togglePause);
+canvas.addEventListener('keydown',e=>{
+ const step=e.shiftKey?.002:.02;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();rotateAim(e.key==='ArrowLeft'?-step:step)}
+ else if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();const power=Math.max(12,Math.min(100,Number($('power').value)+(e.key==='ArrowUp'?2:-2)));$('power').value=power;$('powerValue').textContent=power+'%';draw();savePrefs()}
+ else if(e.key===' '||e.key==='Enter'){e.preventDefault();shoot()}
+});
+document.addEventListener('keydown',e=>{if((e.key==='p'||e.key==='P')&&e.target&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))togglePause()});
+$('power').addEventListener('input',()=>{$('powerValue').textContent=$('power').value+'%';draw()});$('power').addEventListener('change',savePrefs);
+$('spin').addEventListener('input',()=>{spinValue=Number($('spin').value);$('spinValue').textContent=spinValue===0?'Sem efeito':(spinValue<0?'Efeito à esquerda ':'Efeito à direita ')+Math.abs(spinValue)+'%'});$('spin').addEventListener('change',savePrefs);
+$('difficulty').addEventListener('change',()=>{difficulty=$('difficulty').value;pocketSize=difficulty==='easy'?29:difficulty==='pro'?20:24;notice='Dificuldade ajustada: '+$('difficulty').selectedOptions[0].text+'.';savePrefs();saveGame();updateHud();draw()});
+$('mode').addEventListener('change',()=>{mode=$('mode').value;savePrefs();notice=mode==='practice'?'Treino livre ativado. A bola preta volta à mesa e a partida não termina.':'Modo 8-Ball clássico ativado. Encaçape seu grupo e depois a preta.';rack()});
+$('guideToggle').addEventListener('click',()=>{guideEnabled=!guideEnabled;syncToggles();savePrefs();draw()});
+$('soundToggle').addEventListener('click',()=>{soundEnabled=!soundEnabled;syncToggles();savePrefs();if(soundEnabled)beep(660,.07)});
+$('undoShot').addEventListener('click',undoShot);$('pauseGame').addEventListener('click',togglePause);$('aimLeft').addEventListener('click',()=>rotateAim(-Math.PI/180));$('aimRight').addEventListener('click',()=>rotateAim(Math.PI/180));
 $('centerCue').addEventListener('click',()=>placeCueAt(play.x+play.w*.28,play.y+play.h/2));
 $('shoot').addEventListener('click',shoot);
 $('placeCue').addEventListener('click',()=>{if(!cueInHand||moving||paused)return;placeCueAt(play.x+play.w*.28,play.y+play.h/2)});
@@ -202,7 +242,7 @@ function shoot(){
  saveSnapshot();const force=Number($('power').value)/100;
  const speed=(difficulty==='easy'?5.6:difficulty==='pro'?4.7:5)+force*(difficulty==='easy'?10.8:difficulty==='pro'?8.5:10);
  const spin=spinValue/100*.14;c.vx=(aim.x-aim.y*spin)*speed;c.vy=(aim.y+aim.x*spin)*speed;c.spin=spinValue/100;
- shots++;shotPocketed=[];firstHit=null;shotFoul=false;moving=true;notice='Tacada feita! Acompanhe as bolas...';beep(220,.06);updateHud();loop();
+ shotRemaining=balls.filter(b=>b.active&&((playerGroup==='solid'&&b.id>0&&b.id<8)||(playerGroup==='stripe'&&b.id>8))).length;shots++;shotPocketed=[];firstHit=null;shotFoul=false;moving=true;notice='Tacada feita! Acompanhe as bolas...';beep(220,.06);updateHud();loop();
 }
 function pocket(b){
  b.active=false;b.vx=b.vy=0;shotPocketed.push(b.id);addParticles(b.x,b.y,b.id===0?'#ffffff':colors[b.id],18);beep(b.id===0?130:520,.055);
@@ -239,17 +279,20 @@ function finishShot(){
  const own=id=>playerGroup==='solid'?id>0&&id<8:playerGroup==='stripe'?id>8&&id<=15:false;
  if(firstHit===null&&!shotFoul){shotFoul=true;fouls++;if(c){c.active=false;cueInHand=true}notice='Falta: a branca não acertou nenhuma bola. Reposicione-a.'}
  if(firstHit!==null&&playerGroup&&firstHit!==8&&!own(firstHit)&&!shotFoul){shotFoul=true;fouls++;if(c){c.active=false;cueInHand=true}notice='Falta: a branca acertou primeiro uma bola do outro grupo.'}
+ if(firstHit===8&&mode==='classic'&&!shotFoul&&(!playerGroup||shotRemaining>0)){shotFoul=true;fouls++;if(c){c.active=false;cueInHand=true}notice='Falta: a branca acertou a preta antes de limpar seu grupo.'}
  const ownPocketed=shotPocketed.some(own),eightPocketed=shotPocketed.includes(8),otherPocketed=shotPocketed.some(id=>id!==0&&!own(id)&&id!==8);
  const remaining=balls.filter(b=>b.active&&own(b.id)).length;
  if(eightPocketed&&mode==='practice'){
   const black=balls.find(b=>b.id===8);black.active=true;black.x=play.x+play.w*.70+3*R*1.78;black.y=play.y+play.h/2;black.vx=black.vy=0;score+=50;notice='🎯 Treino: bola preta encaçapada! Ela voltou à mesa. Continue praticando.';
  }else if(eightPocketed){
-  if(remaining===0&&!shotFoul){gameOver=true;score+=100;notice='🏆 Vitória! Você encaçapou todas as suas bolas e a preta!';best=Math.max(best,score);try{localStorage.setItem('jhon_snooker_best',String(best))}catch(e){}$('best').textContent=best}
+  if(remaining===0&&!shotFoul){gameOver=true;score+=100;notice='🏆 Vitória! Você encaçapou todas as suas bolas e a preta!'}
   else{gameOver=true;notice='A bola preta caiu antes da hora. Fim de jogo! Toque em Nova partida para tentar novamente.'}
  }else if(!shotFoul&&ownPocketed&&!otherPocketed){score+=15;notice='Boa! Você encaçapou uma bola do seu grupo. Jogue novamente.'}
  else{turn='player';notice=shotFoul?'Falta! Reposicione a bola branca na área de saída.':otherPocketed?'Você encaçapou uma bola do outro grupo. A vez continua com você.':'Bolas paradas. Prepare sua próxima tacada.'}
  if(shotFoul){turn='player';score=Math.max(0,score-15)}
- canUndo=true;updateHud();draw();
+ const previousBest=best;if(score>best){best=score;try{localStorage.setItem('jhon_snooker_best',String(best))}catch(e){}}
+ if(gameOver){cueInHand=false;notice+=' Pontos: '+score+' · Tacadas: '+shots+' · Faltas: '+fouls+(score>previousBest?' · Novo recorde!':'')}
+ canUndo=true;saveGame();updateHud();draw();
 }
 function drawPocket(x,y){const g=ctx.createRadialGradient(x-4,y-5,2,x,y,30);g.addColorStop(0,'#010406');g.addColorStop(.68,'#03080b');g.addColorStop(.84,'#26190f');g.addColorStop(1,'#d29b5c');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,29,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#f4d5a055';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,27,0,Math.PI*2);ctx.stroke()}
 function drawBall(b){
@@ -289,17 +332,18 @@ function draw(){
 }
 function roundRect(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
 let raf=null;
-function loop(){if(paused){raf=null;return}if(moving)update();updateParticles();draw();if(!paused&&(moving||particles.length))raf=requestAnimationFrame(loop);else raf=null}
+function loop(){if(raf!==null||paused)return;raf=requestAnimationFrame(()=>{raf=null;if(paused)return;if(moving)update();updateParticles();draw();if(moving||particles.length)loop()})}
 function addParticles(x,y,color,count){for(let i=0;i<count;i++){const a=Math.random()*Math.PI*2,v=1+Math.random()*3;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:18+Math.random()*18,color})}}
 function updateParticles(){particles=particles.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vx*=.94;p.vy*=.94;p.life--;return p.life>0})}
 function drawParticles(){particles.forEach(p=>{ctx.globalAlpha=Math.min(1,p.life/24);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,1.5,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1}
 function saveSnapshot(){lastSnapshot={balls:balls.map(b=>({...b})),shots,playerGroup,turn,cueInHand,gameOver,fouls,pottedTotal,score,notice,best};canUndo=false}
-function undoShot(){if(!canUndo||moving||paused||!lastSnapshot)return;const s=lastSnapshot;balls=s.balls.map(b=>({...b}));shots=s.shots;playerGroup=s.playerGroup;turn=s.turn;cueInHand=s.cueInHand;gameOver=s.gameOver;fouls=s.fouls;pottedTotal=s.pottedTotal;score=s.score;notice='Tacada desfeita. Você pode tentar outra direção.';best=s.best;lastSnapshot=null;canUndo=false;particles=[];updateHud();draw()}
-function togglePause(){if(!moving&&!paused)return;paused=!paused;if(paused&&raf){cancelAnimationFrame(raf);raf=null}updateHud();draw();if(!paused&&moving&&!raf)raf=requestAnimationFrame(loop)}
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&moving&&!paused)togglePause()});
-function placeCueAt(x,y){const c=cue();if(!c)return;if(balls.some(b=>b.active&&b.id!==0&&Math.hypot(b.x-x,b.y-y)<R*2+2)){notice='Não é possível colocar a branca sobre outra bola.';updateHud();return}c.x=x;c.y=y;c.vx=c.vy=0;c.active=true;cueInHand=false;notice='Bola branca posicionada. Sua vez!';updateHud();draw()}
+function undoShot(){if(!canUndo||moving||paused||!lastSnapshot)return;const s=lastSnapshot;balls=s.balls.map(b=>({...b}));shots=s.shots;playerGroup=s.playerGroup;turn=s.turn;cueInHand=s.cueInHand;gameOver=s.gameOver;fouls=s.fouls;pottedTotal=s.pottedTotal;score=s.score;notice='Tacada desfeita. Você pode tentar outra direção.';best=Math.max(s.best,best);lastSnapshot=null;canUndo=false;particles=[];saveGame();updateHud();draw()}
+function togglePause(){if(gameOver&&!paused)return;paused=!paused;if(paused&&raf){cancelAnimationFrame(raf);raf=null}updateHud();draw();if(!paused&&moving)loop()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){savePrefs();if(!paused&&!gameOver)togglePause();saveGame()}});
+window.addEventListener('pagehide',()=>{savePrefs();saveGame()});
+function placeCueAt(x,y){const c=cue();if(!c)return;if(balls.some(b=>b.active&&b.id!==0&&Math.hypot(b.x-x,b.y-y)<R*2+2)){notice='Não é possível colocar a branca sobre outra bola.';updateHud();return}c.x=x;c.y=y;c.vx=c.vy=0;c.active=true;cueInHand=false;notice='Bola branca posicionada. Sua vez!';saveGame();updateHud();draw()}
 function beep(freq,duration){if(!soundEnabled)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ac=new AC(),osc=ac.createOscillator(),gain=ac.createGain();osc.frequency.value=freq;osc.type='sine';gain.gain.setValueAtTime(.045,ac.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ac.currentTime+duration);osc.connect(gain);gain.connect(ac.destination);osc.start();osc.stop(ac.currentTime+duration);osc.onended=()=>ac.close()}catch(e){}}
 function lighten(hex,a){return shade(hex,a)}function darken(hex,a){return shade(hex,-a)}function shade(hex,amount){const n=parseInt(hex.slice(1),16),r=Math.max(0,Math.min(255,((n>>16)&255)+Math.round(255*amount*.25))),g=Math.max(0,Math.min(255,((n>>8)&255)+Math.round(255*amount*.25))),b=Math.max(0,Math.min(255,(n&255)+Math.round(255*amount*.25)));return 'rgb('+r+','+g+','+b+')'}
-rack();
+loadPrefs();if(!restoreGame())rack();else savePrefs();
 })();
 </script></body></html>
