@@ -1,0 +1,105 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070b14"><title>Uno da Galera · v1.0</title><style>
+:root{--bg:#070b14;--panel:#101a2b;--line:#27364d;--text:#e5edf8;--muted:#9aa9bd;--cyan:#22d3ee;--violet:#a78bfa;--green:#34d399;--yellow:#fbbf24;--red:#fb7185}*{box-sizing:border-box}body{margin:0;background:radial-gradient(700px 300px at 20% 0,#7f1d1d,transparent),var(--bg);color:var(--text);font-family:system-ui,Segoe UI,sans-serif;padding:16px}main{max-width:900px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.top a{color:var(--cyan);text-decoration:none}.version{color:var(--muted);font-size:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}h1{margin:8px 0;font-size:clamp(25px,6vw,36px)}p{color:var(--muted)}button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:12px;background:#17243a;color:var(--text);padding:11px 14px}button:hover{border-color:var(--cyan)}button:disabled{opacity:.5;cursor:not-allowed}.primary{background:linear-gradient(120deg,#b91c1c,#6d28d9);border:0;font-weight:700}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{flex:1;min-width:100px;text-align:center;background:#0b1322;border:1px solid var(--line);border-radius:12px;padding:10px}.stat b{display:block;font-size:22px}.muted{color:var(--muted)}button{min-height:44px}.top a{display:inline-flex;align-items:center;min-height:44px}button:focus-visible{outline:2px solid #67e8f9;outline-offset:2px}
+.opponents{display:flex;gap:10px;flex-wrap:wrap}
+.opp{flex:1;min-width:140px;background:#0b1322;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.opp.active{border-color:var(--yellow);box-shadow:0 0 0 2px var(--yellow)}
+.opp .cards{font-size:20px}
+.table{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.pile{width:96px;height:140px;border-radius:12px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:40px;background:#0b1322}
+#topCard{width:96px;height:140px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;border:2px solid #fff3;text-align:center;padding:6px}
+#topCard .big{font-size:34px}
+#hand{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.ucard{width:74px;height:106px;border-radius:12px;border:2px solid #fff3;color:#fff;font-weight:800;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px;text-align:center}
+.ucard .big{font-size:28px}
+.ucard.playable{outline:3px solid var(--yellow);transform:translateY(-6px)}
+.ucard:disabled{opacity:.55}
+#log{background:#0b1322;border:1px solid var(--line);border-radius:12px;padding:10px;min-height:44px;font-size:14px}
+#turnMsg{font-size:18px;text-align:center;min-height:26px}
+#colorModal,#helpModal,#endModal{position:fixed;inset:0;background:rgba(2,6,16,.85);display:flex;align-items:center;justify-content:center;z-index:10}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center;max-width:360px}
+.box .row{justify-content:center}
+.colorPick{width:70px;height:70px;border-radius:14px;font-size:30px}
+.unobadge{display:inline-block;background:var(--red);color:#fff;font-weight:800;border-radius:99px;padding:2px 10px;margin-left:6px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.5}}
+@media(max-width:520px){body{padding:10px}.panel{padding:12px}.ucard{width:62px;height:92px}}
+@media(prefers-reduced-motion:reduce){.unobadge{animation:none}}
+</style></head><body><main><div class="top"><a href="../index.html">← Arcade</a><span class="version">v1.0</span></div><h1>🃏 Uno da Galera</h1><p>Cartas coloridas contra <b>Maria</b> e <b>Zé</b>! Combine número ou cor. +2, Pular, Inverter e Coringa valem. Quem zerar a mão primeiro vence a rodada.</p>
+<section class="panel">
+<div class="row"><button class="primary" id="newBtn">▶️ Nova rodada</button><button id="drawBtn">🎴 Comprar carta</button><button id="helpBtn">❓ Regras</button><button id="soundBtn" aria-pressed="true" aria-label="Som ligado ou desligado">🔊 Som</button></div>
+<div class="stats" style="margin-top:12px"><div class="stat"><b id="winsYou">0</b>Suas vitórias</div><div class="stat"><b id="winsMaria">0</b>Maria</div><div class="stat"><b id="winsZe">0</b>Zé</div><div class="stat"><b id="round">1</b>Rodada</div></div>
+<div class="opponents" style="margin-top:12px">
+<div class="opp" id="opp1"><b>🤖 Maria (IA)</b><div class="cards" id="count1">🂠 × 7</div><div class="muted" id="uno1"></div></div>
+<div class="opp" id="opp2"><b>🤖 Zé (IA)</b><div class="cards" id="count2">🂠 × 7</div><div class="muted" id="uno2"></div></div>
+</div>
+<div id="turnMsg" role="status" aria-live="polite">Sua vez!</div>
+<div class="table"><button class="pile" id="deckPile" aria-label="Comprar carta do monte">🂠<span style="font-size:12px;display:block">Monte</span></button><div id="topCard" style="background:#374151"><span class="big">?</span><span>—</span></div></div>
+<p class="muted" style="text-align:center">Cor da vez: <b id="curColor">—</b> · Sentido: <b id="curDir">↻ horário</b></p>
+<h3 style="text-align:center">Sua mão <span id="unoYou"></span></h3>
+<div id="hand"></div>
+<div id="log" aria-live="polite">Rodada começando…</div>
+</section>
+<div id="colorModal" hidden><div class="box"><h2>Escolha a cor</h2><div class="row"><button class="colorPick" data-color="vermelho" style="background:#dc2626" aria-label="Vermelho">🔴</button><button class="colorPick" data-color="amarelo" style="background:#ca8a04" aria-label="Amarelo">🟡</button><button class="colorPick" data-color="verde" style="background:#16a34a" aria-label="Verde">🟢</button><button class="colorPick" data-color="azul" style="background:#2563eb" aria-label="Azul">🔵</button></div></div></div>
+<div id="helpModal" hidden><div class="box" style="text-align:left"><h2 style="text-align:center">❓ Regras simplificadas</h2><ul><li>Jogue uma carta da <b>mesma cor</b> ou do <b>mesmo número/símbolo</b> da carta do topo.</li><li><b>+2</b>: o próximo compra 2 cartas e perde a vez.</li><li><b>Pular</b>: o próximo perde a vez.</li><li><b>Inverter</b>: muda o sentido do jogo.</li><li><b>Coringa</b>: escolha a nova cor. <b>Coringa +4</b>: escolha a cor e o próximo compra 4 e perde a vez.</li><li>Sem empilhar +2 ou +4.</li><li>Quem ficar com <b>1 carta</b> grita UNO! Quem zerar a mão vence a rodada.</li></ul><button class="primary" id="closeHelp" style="display:block;margin:8px auto 0">Entendi!</button></div></div>
+<div id="endModal" hidden><div class="box"><h2 id="endTitle">🎉 Você venceu!</h2><p id="endText"></p><button class="primary" id="againBtn">▶️ Próxima rodada</button></div></div>
+</main><script>
+let audioCtx=null,soundOn=true;
+function ensureAudio(){if(!audioCtx){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}}
+function tone(f,d,t,v){if(!soundOn||!audioCtx)return;try{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=t||'square';o.frequency.value=f;g.gain.value=v||.05;g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+d);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+d)}catch(e){}}
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const COLORS={vermelho:{bg:'#dc2626',dot:'🔴'},amarelo:{bg:'#ca8a04',dot:'🟡'},verde:{bg:'#16a34a',dot:'🟢'},azul:{bg:'#2563eb',dot:'🔵'}};
+const NAMES=['Você','Maria','Zé'];
+let deck=[],hands=[[],[],[]],discard=null,curColor=null,current=0,dir=1,over=false,round=1,pendingWild=null;
+function buildDeck(){const d=[];Object.keys(COLORS).forEach(c=>{d.push({color:c,value:'0',wild:false});['1','2','3','4','5','6','7','8','9','+2','Pular','Inverter'].forEach(v=>{d.push({color:c,value:v,wild:false});d.push({color:c,value:v,wild:false})})});for(let i=0;i<4;i++){d.push({color:null,value:'Coringa',wild:true});d.push({color:null,value:'Coringa +4',wild:true})}return d}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a}
+function cardLabel(c){return c.wild?c.value:(COLORS[c.color].dot+' '+c.value)}
+function playable(c){if(!discard)return true;if(c.wild)return true;return c.color===curColor||c.value===discard.value}
+function logMsg(m){$('log').textContent=m}
+function showWins(){const w=store.get('unoGalera.wins',{voce:0,maria:0,ze:0});$('winsYou').textContent=w.voce;$('winsMaria').textContent=w.maria;$('winsZe').textContent=w.ze}
+function render(){const top=discard;$('topCard').style.background=top?(top.wild?'#111827':COLORS[curColor].bg):'#374151';$('topCard').innerHTML=top?('<span class="big">'+(top.wild?'🌈':COLORS[top.color||curColor].dot)+'</span><span>'+top.value+'</span>'):'<span class="big">?</span><span>—</span>';
+ $('curColor').textContent=curColor?COLORS[curColor].dot+' '+curColor:'—';$('curDir').textContent=dir===1?'↻ horário':'↺ anti-horário';
+ $('count1').textContent='🂠 × '+hands[1].length;$('count2').textContent='🂠 × '+hands[2].length;
+ $('uno1').innerHTML=hands[1].length===1?'<span class="unobadge">UNO!</span>':'';$('uno2').innerHTML=hands[2].length===1?'<span class="unobadge">UNO!</span>':'';$('unoYou').innerHTML=hands[0].length===1?'<span class="unobadge">UNO!</span>':'';
+ $('opp1').classList.toggle('active',current===1&&!over);$('opp2').classList.toggle('active',current===2&&!over);
+ $('turnMsg').textContent=over?'Fim da rodada!':(current===0?'▶️ Sua vez! Jogue uma carta destacada ou compre.':'🤖 Vez de '+NAMES[current]+'…');
+ const hand=$('hand');hand.innerHTML='';hands[0].forEach((c,i)=>{const b=document.createElement('button');b.className='ucard'+(playable(c)&&current===0&&!over?' playable':'');b.type='button';b.style.background=c.wild?'#111827':COLORS[c.color].bg;b.innerHTML='<span class="big">'+(c.wild?'🌈':COLORS[c.color].dot)+'</span><span>'+c.value+'</span>';b.setAttribute('aria-label','Carta '+cardLabel(c)+(playable(c)?', jogável':'')+'');b.disabled=!(playable(c)&&current===0&&!over);b.onclick=()=>playCard(0,i);hand.appendChild(b)});
+ $('drawBtn').disabled=!(current===0&&!over)}
+function drawCards(p,n){for(let i=0;i<n;i++){if(!deck.length){const top=discard;deck=shuffle(buildDeck().filter(c=>!(top&&c===top)));}hands[p].push(deck.pop())}}
+function nextPlayer(skip){current=(current+dir*(skip?2:1)+3)%3}
+function applyEffect(c,player){let skipNext=false;
+ if(c.value==='+2'){const n=(current+dir+3)%3;drawCards(n,2);logMsg(NAMES[player]+' jogou +2! '+NAMES[n]+' comprou 2 cartas.');skipNext=true}
+ else if(c.value==='Pular'){logMsg(NAMES[player]+' jogou Pular! '+NAMES[(current+dir+3)%3]+' perde a vez.');skipNext=true}
+ else if(c.value==='Inverter'){dir*=-1;logMsg(NAMES[player]+' jogou Inverter! Sentido mudou.')}
+ else if(c.value==='Coringa +4'){const n=(current+dir+3)%3;drawCards(n,4);logMsg(NAMES[player]+' jogou Coringa +4! '+NAMES[n]+' comprou 4 cartas.');skipNext=true}
+ else if(c.value==='Coringa'){logMsg(NAMES[player]+' jogou Coringa!')}
+ else{logMsg(NAMES[player]+' jogou '+cardLabel(c)+'.')}
+ return skipNext}
+function afterPlay(player,skipNext){if(hands[player].length===0){endRound(player);return}nextPlayer(skipNext);render();if(!over&&current!==0)scheduleAI()}
+function chooseColorFor(player,cb){if(player===0){pendingWild=cb;$('colorModal').hidden=false;return}
+ const counts={};hands[player].forEach(c=>{if(c.color)counts[c.color]=(counts[c.color]||0)+1});let best='vermelho',bn=-1;Object.keys(counts).forEach(k=>{if(counts[k]>bn){bn=counts[k];best=k}});cb(best)}
+function playCard(player,idx){if(over||player!==current)return;const c=hands[player][idx];if(!playable(c))return;ensureAudio();
+ const finish=(color)=>{hands[player].splice(idx,1);discard=c;curColor=c.wild?color:c.color;const skipNext=applyEffect(c,player);tone(520,.08,'triangle',.05);render();afterPlay(player,skipNext)};
+ if(c.wild){chooseColorFor(player,color=>{finish(color)})}else finish(null)}
+function playerDraw(){if(over||current!==0)return;ensureAudio();drawCards(0,1);tone(330,.06,'triangle',.04);logMsg('Você comprou 1 carta.');render();nextPlayer(false);render();if(!over&&current!==0)scheduleAI()}
+function aiPlay(){if(over||current===0)return;const p=current;const idx=hands[p].findIndex(c=>playable(c)&&!c.wild);const wildIdx=hands[p].findIndex(c=>c.wild);
+ if(idx>=0){playCard(p,idx)}else if(wildIdx>=0){playCard(p,wildIdx)}
+ else{drawCards(p,1);logMsg(NAMES[p]+' comprou 1 carta.');render();nextPlayer(false);render();if(!over&&current!==0)scheduleAI()}}
+function scheduleAI(){setTimeout(aiPlay,700)}
+function endRound(winner){over=true;tone(660,.15,'triangle',.06);tone(880,.2,'triangle',.06);const w=store.get('unoGalera.wins',{voce:0,maria:0,ze:0});if(winner===0)w.voce++;else if(winner===1)w.maria++;else w.ze++;store.set('unoGalera.wins',w);showWins();store.del('unoGalera.state');
+ $('endTitle').textContent=winner===0?'🎉 Você venceu a rodada!':'😢 '+NAMES[winner]+' venceu a rodada!';$('endText').textContent='Placar: Você '+w.voce+' · Maria '+w.maria+' · Zé '+w.ze+'.';$('endModal').hidden=false;$('againBtn').focus();render()}
+function saveGame(){if(!over)store.set('unoGalera.state',{hands,deck,discard,curColor,current,dir,round})}
+function newRound(restore){over=false;$('endModal').hidden=true;$('colorModal').hidden=true;
+ if(restore){hands=restore.hands;deck=restore.deck;discard=restore.discard;curColor=restore.curColor;current=restore.current;dir=restore.dir;round=restore.round||1}
+ else{deck=shuffle(buildDeck());hands=[[],[],[]];for(let i=0;i<7;i++)for(let p=0;p<3;p++)hands[p].push(deck.pop());do{discard=deck.pop()}while(discard.wild);curColor=discard.color;current=0;dir=1}
+ $('round').textContent=round;logMsg(restore?'Partida restaurada. Continue!':'Nova rodada! Sua vez — jogue uma carta da mesma cor ou número.');render();if(!over&&current!==0)scheduleAI()}
+$('newBtn').onclick=()=>{round++;newRound(null)};$('againBtn').onclick=()=>{round++;newRound(null)};
+$('drawBtn').onclick=playerDraw;$('deckPile').onclick=playerDraw;
+$('helpBtn').onclick=()=>{$('helpModal').hidden=false};$('closeHelp').onclick=()=>{$('helpModal').hidden=true};
+document.querySelectorAll('.colorPick').forEach(b=>{b.onclick=()=>{const color=b.getAttribute('data-color');$('colorModal').hidden=true;const cb=pendingWild;pendingWild=null;if(cb)cb(color)}});
+$('soundBtn').onclick=()=>{soundOn=!soundOn;store.set('unoGalera.sound',soundOn);$('soundBtn').textContent=soundOn?'🔊 Som':'🔇 Som';$('soundBtn').setAttribute('aria-pressed',String(soundOn));if(soundOn){ensureAudio();tone(440,.08,'triangle',.05)}};
+setInterval(()=>{if(!over)saveGame()},3000);
+(function init(){soundOn=store.get('unoGalera.sound',true);$('soundBtn').textContent=soundOn?'🔊 Som':'🔇 Som';$('soundBtn').setAttribute('aria-pressed',String(soundOn));showWins();
+ const st=store.get('unoGalera.state',null);
+ if(st&&Array.isArray(st.hands)&&st.hands.length===3&&st.hands.every(h=>Array.isArray(h))&&st.discard&&Array.isArray(st.deck)){newRound(st)}
+ else newRound(null)})();
+</script></main><script src="../arcade-common.js"></script><div style="text-align:center;margin:12px 0"><a href="../index.html" style="color:#94a3b8;text-decoration:none;font-size:13px">← Voltar ao Jogos do Jhon</a></div></body></html>
