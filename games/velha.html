@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070b14">
-<title>Jogo da Velha — Jogos do Jhon v1.3</title>
+<title>Jogo da Velha — Jogos do Jhon v1.4</title>
 <style>
   :root{--bg:#070b14;--card:#0f172a;--line:#1e293b;--txt:#e2e8f0;--muted:#94a3b8;--x:#22d3ee;--o:#f472b6}
   *{box-sizing:border-box}
@@ -42,6 +42,46 @@
   .hint{color:#64748b;font-size:12.5px;margin:16px 0 0;text-align:center;max-width:360px}
   .ver{color:#475569;font-size:11.5px;margin-top:10px}
   .stats{width:100%;max-width:360px;display:flex;justify-content:space-between;gap:8px;margin-top:10px;color:var(--muted);font-size:12px}
+  .bar2{width:100%;max-width:420px;display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+  .bar2 select,.bar2 .btn{flex:1 1 30%;min-height:44px}
+  .bar,.bar2 .btn,.btn{min-height:44px}
+  .modepill{width:100%;max-width:420px;text-align:center;font-size:12px;color:var(--muted);margin-bottom:10px}
+  .modepill b{color:var(--x);background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.35);border-radius:999px;padding:2px 10px}
+  .board-wrap{width:100%;max-width:360px;position:relative}
+  #board{width:100%;max-width:360px}
+  #winline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
+  #winline line{stroke:#10b981;stroke-width:6;stroke-linecap:round}
+  .cell.pop{animation:pop .18s ease}
+  @keyframes pop{0%{transform:scale(.6);opacity:.4}100%{transform:scale(1);opacity:1}}
+  .cell.win{animation:winpulse 1s ease infinite}
+  @keyframes winpulse{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.5)}50%{box-shadow:0 0 18px 4px rgba(16,185,129,.55)}}
+  .cell.hint-cell{outline:3px dashed #fbbf24;outline-offset:-3px}
+  .cell:not(:disabled):hover::after,.cell:not(:disabled):focus-visible::after{content:attr(data-ghost);opacity:.25;font-size:clamp(38px,12vw,58px);font-weight:800;position:absolute}
+  .cell{position:relative}
+  .sc.active{border-color:var(--x);box-shadow:0 0 12px rgba(34,211,238,.35)}
+  .sc.active-o{border-color:var(--o);box-shadow:0 0 12px rgba(244,114,182,.35)}
+  .dots::after{content:'…';animation:dots 1.2s steps(3) infinite}
+  @keyframes dots{0%{content:''}33%{content:'.'}66%{content:'..'}100%{content:'...'}}
+  .timerow{width:100%;max-width:360px;display:flex;justify-content:space-between;gap:8px;margin-top:10px;color:var(--muted);font-size:12px}
+  .hist{width:100%;max-width:360px;color:var(--muted);font-size:12px;margin-top:10px}
+  .hist b{color:var(--txt)}
+  .hist ul{margin:4px 0 0;padding-left:18px}
+  .hist li{margin:2px 0}
+  details.help{width:100%;max-width:360px;color:var(--muted);font-size:12.5px;margin-top:14px}
+  details.help summary{cursor:pointer;color:var(--txt);min-height:44px;display:flex;align-items:center}
+  .modal{position:fixed;inset:0;background:rgba(2,6,23,.78);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+  .modal.open{display:flex}
+  .modal .box{background:#0f172a;border:1px solid var(--line);border-radius:16px;padding:22px;max-width:340px;width:100%;text-align:center}
+  .modal .box h2{margin:0 0 8px;font-size:20px}
+  .modal .box p{color:var(--muted);font-size:14px;margin:6px 0}
+  .modal .box .btn{width:100%;margin-top:12px}
+  .modal .box .ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+  #confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+  #confetti i{position:absolute;top:-12px;width:9px;height:14px;animation:fall 1.8s ease-in forwards}
+  @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}
+  @media (prefers-reduced-motion: reduce){
+    .cell.pop,.cell.win,#confetti i,.dots::after{animation:none !important}
+  }
 .btn:focus-visible, button:focus-visible{
   outline: 2px solid #67e8f9;
   outline-offset: 2px;
@@ -69,25 +109,62 @@ input:focus-visible, select:focus-visible{
     <button class="btn" id="new">Novo</button>
   </div>
 
+  <div class="bar2">
+    <select id="starter" aria-label="Quem começa">
+      <option value="X" selected>Começo: X (você)</option>
+      <option value="O">Começo: O (IA / Jogador 2)</option>
+      <option value="random">Começo: aleatório</option>
+    </select>
+    <select id="series" aria-label="Série de partidas">
+      <option value="free" selected>Série: livre</option>
+      <option value="bo3">Melhor de 3</option>
+      <option value="bo5">Melhor de 5</option>
+    </select>
+  </div>
+
+  <div class="modepill" id="modepill"></div>
+
   <div class="status" id="status">Sua vez — você é o <b>X</b></div>
-  <div id="board"></div>
+  <div class="board-wrap">
+    <div id="board"></div>
+    <svg id="winline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line id="winline-el" x1="0" y1="0" x2="0" y2="0"/></svg>
+  </div>
+
+  <div class="timerow"><span id="timer">⏱ 00:00</span><span id="moves">Jogadas: 0</span><span id="fastest"></span></div>
 
   <div class="score">
-    <div class="sc"><span>X</span><b id="sx">0</b></div>
+    <div class="sc" id="scx"><span>X</span><b id="sx">0</b></div>
     <div class="sc"><span>Empates</span><b id="sd">0</b></div>
-    <div class="sc"><span>O</span><b id="so">0</b></div>
+    <div class="sc" id="sco"><span>O</span><b id="so">0</b></div>
+  </div>
+
+  <div class="bar2" style="margin-top:12px">
+    <button class="btn" id="undo" type="button">↩ Desfazer</button>
+    <button class="btn" id="hintbtn" type="button">💡 Dica</button>
+    <button class="btn" id="zerar" type="button">🧹 Zerar placar</button>
   </div>
 
   <p class="hint" id="hint">No modo difícil a IA não perde. Empate já é vitória.</p>
-  <div class="ver">v1.3 · 27/11/2026</div>
+  <div class="hist" id="hist"></div>
+  <details class="help">
+    <summary>❓ Como jogar</summary>
+    <p>Toque numa casa vazia para marcar X ou O. Faça 3 em linha — horizontal, vertical ou diagonal — para vencer. Teclas: <b>1–9</b> jogam nas casas, <b>N</b> nova partida, <b>U</b> desfazer, <b>H</b> dica. No modo difícil a IA joga perfeito: empate já é vitória!</p>
+  </details>
+  <div class="ver">v1.4 · 11/12/2026</div>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="box">
+      <h2 id="modal-title"></h2>
+      <p id="modal-text"></p>
+      <p id="modal-series"></p>
+      <button class="btn" id="again" type="button">▶ Jogar de novo</button>
+      <button class="btn ghost" id="close-modal" type="button">Fechar</button>
+    </div>
+  </div>
+  <div id="confetti" aria-hidden="true"></div>
 
 <script>
 (function(){
-  
-// Web Audio API - Som Retrô
-let audioCtx=null;function ensureAudio(){if(!audioCtx){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}}function tone(f,d,t='square',v=.05){if(!soundOn||!audioCtx)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+d);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+d)}function sfxMove(){tone(220,.04,'square',.03)}function sfxClick(){tone(440,.08,'triangle',.05)}
-
-const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
   const boardEl = document.getElementById('board');
   const statusEl = document.getElementById('status');
   const modeSel = document.getElementById('mode');
@@ -95,27 +172,109 @@ const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
   const sxEl = document.getElementById('sx');
   const soEl = document.getElementById('so');
   const sdEl = document.getElementById('sd');
+  const starterSel = document.getElementById('starter');
+  const seriesSel = document.getElementById('series');
+  const modePillEl = document.getElementById('modepill');
+  const timerEl = document.getElementById('timer');
+  const movesEl = document.getElementById('moves');
+  const fastestEl = document.getElementById('fastest');
+  const histEl = document.getElementById('hist');
+  const winlineEl = document.getElementById('winline');
+  const winlineLine = document.getElementById('winline-el');
+  const modalEl = document.getElementById('modal');
+  const modalTitle = document.getElementById('modal-title');
+  const modalText = document.getElementById('modal-text');
+  const modalSeries = document.getElementById('modal-series');
+  const scxEl = document.getElementById('scx');
+  const scoEl = document.getElementById('sco');
   const streakEl=document.createElement('span'),bestEl=document.createElement('span');
   streakEl.id='streak';bestEl.id='best';const statsEl=document.createElement('div');statsEl.className='stats';statsEl.append(streakEl,bestEl);document.querySelector('.score').after(statsEl);
-  const soundBtn=document.createElement('button');soundBtn.className='btn';soundBtn.type='button';soundBtn.textContent='🔇';soundBtn.setAttribute('aria-label','Ativar som');document.querySelector('.bar').appendChild(soundBtn);
+  const soundBtn=document.createElement('button');soundBtn.className='btn';soundBtn.type='button';soundBtn.setAttribute('aria-label','Ativar som');document.querySelector('.bar').appendChild(soundBtn);
   function tone(freq,duration=.08){if(!soundOn)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!tone.ctx)tone.ctx=new C();if(tone.ctx.state==='suspended')tone.ctx.resume();const o=tone.ctx.createOscillator(),g=tone.ctx.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.035,tone.ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,tone.ctx.currentTime+duration);o.connect(g);g.connect(tone.ctx.destination);o.start();o.stop(tone.ctx.currentTime+duration)}catch(e){}}
-  soundBtn.addEventListener('click',function(){soundOn=!soundOn;soundBtn.textContent=soundOn?'🔊':'🔇';soundBtn.setAttribute('aria-label',soundOn?'Desativar som':'Ativar som');tone(440)});
+  function setSound(on){soundOn=on;soundBtn.textContent=on?'🔊':'🔇';soundBtn.setAttribute('aria-label',on?'Desativar som':'Ativar som');try{localStorage.setItem('velha.sound',on?'1':'0')}catch(e){}}
+  soundBtn.addEventListener('click',function(){setSound(!soundOn);if(soundOn)tone(440)});
 
   let board, turn, over, busy, aiTimer=0, soundOn=false, streak=0, bestStreak=0;
   let score = {X: 0, O: 0, D: 0};
+  let movesLog = [], moveCount = 0, timerInt = 0, startTs = 0;
+  let seriesScore = {X: 0, O: 0};
+  let fastestWin = 0, perMode = {}, history = [];
+
+  function loadJSON(key, fallback){try{const v=JSON.parse(localStorage.getItem(key)||'null');return v==null?fallback:v}catch(e){return fallback}}
+  function saveJSON(key, val){try{localStorage.setItem(key, JSON.stringify(val))}catch(e){}}
 
   try {
     const saved = JSON.parse(localStorage.getItem('velha.score') || 'null');
     if (saved) score = {X:Math.max(0,Number(saved.X)||0),O:Math.max(0,Number(saved.O)||0),D:Math.max(0,Number(saved.D)||0)};
     try{const extra=JSON.parse(localStorage.getItem('velha.streak')||'{}');streak=Math.max(0,Number(extra.streak)||0);bestStreak=Math.max(0,Number(extra.best)||0)}catch(e){}
+    soundOn = localStorage.getItem('velha.sound') === '1';
+    const savedMode = localStorage.getItem('velha.mode'); if (savedMode && ['hard','medium','easy','pvp'].indexOf(savedMode) >= 0) modeSel.value = savedMode;
+    const savedStarter = localStorage.getItem('velha.starter'); if (savedStarter && ['X','O','random'].indexOf(savedStarter) >= 0) starterSel.value = savedStarter;
+    const savedSeries = localStorage.getItem('velha.series'); if (savedSeries && ['free','bo3','bo5'].indexOf(savedSeries) >= 0) seriesSel.value = savedSeries;
+    fastestWin = Math.max(0, Number(loadJSON('velha.fastest', 0)) || 0);
+    perMode = loadJSON('velha.stats_v1', {});
+    history = loadJSON('velha.history_v1', []);
   } catch (e) {}
+  setSound(soundOn);
+
+  function modeName(){return modeSel.value==='pvp'?'2 jogadores':modeSel.value==='hard'?'IA · Difícil':modeSel.value==='medium'?'IA · Médio':'IA · Fácil'}
+  function modeStats(){const m=modeSel.value;const s=perMode[m]||{X:0,O:0,D:0};return s}
+  function renderModeStats(){
+    modePillEl.innerHTML = 'Modo: <b>' + modeName() + '</b>' + (seriesSel.value!=='free' ? ' · Série: <b>' + seriesScore.X + ' × ' + seriesScore.O + '</b>' : '');
+    const s=modeStats();const total=s.X+s.O+s.D;
+    const pct=total?Math.round(s.X/total*100):0;
+    fastestEl.textContent = fastestWin ? ('⚡ Recorde: ' + fastestWin + ' jogadas') : '';
+    histEl.innerHTML = '<b>Neste modo:</b> ' + s.X + ' vit. X · ' + s.O + ' vit. O · ' + s.D + ' empates · ' + pct + '% de vitórias do X' +
+      (history.length ? '<ul>' + history.slice(0,5).map(function(h){return '<li>'+h+'</li>'}).join('') + '</ul>' : '');
+  }
 
   function renderScore(){
     sxEl.textContent = score.X;
     soEl.textContent = score.O;
     sdEl.textContent = score.D;
     streakEl.textContent='Sequência: '+streak;bestEl.textContent='Melhor: '+bestStreak;
+    scxEl.classList.toggle('active', !over && turn==='X');
+    scoEl.classList.toggle('active-o', !over && turn==='O');
+    renderModeStats();
   }
+
+  function fmtTime(ms){const s=Math.floor(ms/1000);return '⏱ ' + String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0')}
+  function startTimer(){stopTimer();startTs=Date.now();timerEl.textContent=fmtTime(0);timerInt=setInterval(function(){timerEl.textContent=fmtTime(Date.now()-startTs)},500)}
+  function stopTimer(){if(timerInt){clearInterval(timerInt);timerInt=0}}
+
+  function saveMatch(){
+    if (over) { try{localStorage.removeItem('velha.match_v1')}catch(e){} return; }
+    saveJSON('velha.match_v1', {board:board, turn:turn, mode:modeSel.value, starter:starterSel.value, series:seriesSel.value, seriesScore:seriesScore, moves:movesLog, moveCount:moveCount});
+  }
+  function loadMatch(){
+    const m = loadJSON('velha.match_v1', null);
+    if (!m || !Array.isArray(m.board) || m.board.length !== 9) return false;
+    if (m.board.every(function(v){return !v})) return false;
+    if (['hard','medium','easy','pvp'].indexOf(m.mode) >= 0) modeSel.value = m.mode;
+    board = m.board.slice(); turn = m.turn === 'O' ? 'O' : 'X'; over = false; busy = false;
+    movesLog = Array.isArray(m.moves) ? m.moves : []; moveCount = Number(m.moveCount) || movesLog.length;
+    if (m.seriesScore) seriesScore = m.seriesScore;
+    statusEl.innerHTML = 'Partida restaurada — vez do <b>' + turn + '</b>';
+    startTimer(); paint(); renderScore(); return true;
+  }
+
+  function drawWinLine(line){
+    const c = function(i){return {x:(i%3)*33.333+16.667, y:Math.floor(i/3)*33.333+16.667}};
+    const a=c(line[0]), b=c(line[2]);
+    winlineLine.setAttribute('x1',a.x); winlineLine.setAttribute('y1',a.y);
+    winlineLine.setAttribute('x2',b.x); winlineLine.setAttribute('y2',b.y);
+    winlineEl.style.display='block';
+  }
+  function hideWinLine(){winlineEl.style.display='none'}
+
+  function confetti(){
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const box=document.getElementById('confetti');const colors=['#22d3ee','#f472b6','#fbbf24','#10b981','#818cf8'];
+    for(let i=0;i<24;i++){const s=document.createElement('i');s.style.left=(Math.random()*100)+'%';s.style.background=colors[i%colors.length];s.style.animationDelay=(Math.random()*0.4)+'s';box.appendChild(s)}
+    setTimeout(function(){box.innerHTML=''},2200);
+  }
+  function openModal(title, text, seriesText){modalTitle.textContent=title;modalText.innerHTML=text;modalSeries.textContent=seriesText||'';modalEl.classList.add('open')}
+  function closeModal(){modalEl.classList.remove('open')}
 
   function modeLabel(){
     const m = modeSel.value;
@@ -167,26 +326,54 @@ const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
       b.className = 'cell' + (v ? ' ' + v.toLowerCase() : '');
       b.textContent = v;
       b.disabled = !!v || over || busy;
+      b.setAttribute('aria-label', 'Casa ' + (i+1) + (v ? ', marcada com ' + v : ', vazia'));
+      if (!v && !over && !busy) b.setAttribute('data-ghost', turn);
       b.addEventListener('click', function(){ play(i); });
       boardEl.appendChild(b);
     });
+    movesEl.textContent = 'Jogadas: ' + moveCount;
+    renderScore();
+  }
+
+  function recordResult(p, line){
+    const s = modeStats(); s[p==='D'?'D':p]++; perMode[modeSel.value]=s; saveJSON('velha.stats_v1', perMode);
+    const label = p==='D' ? 'Empate' : (p + ' venceu');
+    history.unshift(label + ' · ' + modeName() + ' · ' + moveCount + ' jogadas');
+    history = history.slice(0, 10); saveJSON('velha.history_v1', history);
   }
 
   function finish(r){
     over = true;
+    stopTimer();
     if(aiTimer){clearTimeout(aiTimer);aiTimer=0}
     if(r.p==='X'){streak++;bestStreak=Math.max(bestStreak,streak)}else if(r.p==='O'){streak=0}
     try{localStorage.setItem('velha.streak',JSON.stringify({streak,best:bestStreak}))}catch(e){}
-    tone(r.p==='X'?660:r.p==='O'?180:330);
+    tone(r.p==='X'?660:r.p==='O'?180:330, .18);
     if (r.p === 'D') {
       score.D++;
       statusEl.innerHTML = 'Empate. Ninguém cedeu. 🤝';
     } else if (r.p === 'X') {
       score.X++;
       statusEl.innerHTML = '<b>X</b> venceu! 🎉';
+      if (modeSel.value !== 'pvp' && (!fastestWin || moveCount < fastestWin)) { fastestWin = moveCount; saveJSON('velha.fastest', fastestWin); }
+      confetti();
     } else {
       score.O++;
       statusEl.innerHTML = '<b>O</b> venceu! 🤖';
+    }
+    recordResult(r.p, r.line);
+    if (seriesSel.value !== 'free' && r.p !== 'D') {
+      seriesScore[r.p]++;
+      const need = seriesSel.value === 'bo3' ? 2 : 3;
+      if (seriesScore[r.p] >= need) {
+        const champ = r.p;
+        seriesScore = {X:0, O:0};
+        openModal('🏆 ' + champ + ' venceu a série!', 'Placar final da série: ' + (champ==='X' ? 'X' : 'O') + ' levou a melhor de ' + (need===2?'3':'5') + '.', '');
+        try{localStorage.setItem('velha.score', JSON.stringify(score))}catch(e){}
+        renderScore(); paint(); saveMatch();
+        if (r.line) { const cells = boardEl.querySelectorAll('.cell'); r.line.forEach(function(i){ cells[i].classList.add('win'); }); drawWinLine(r.line); }
+        return;
+      }
     }
     try{localStorage.setItem('velha.score', JSON.stringify(score))}catch(e){}
     renderScore();
@@ -194,60 +381,144 @@ const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
     if (r.line) {
       const cells = boardEl.querySelectorAll('.cell');
       r.line.forEach(function(i){ cells[i].classList.add('win'); });
+      drawWinLine(r.line);
     }
+    openModal(r.p==='D' ? '🤝 Empate!' : (r.p==='X' ? '🎉 X venceu!' : '🤖 O venceu!'),
+      'Placar: X ' + score.X + ' × ' + score.O + ' O · Empates: ' + score.D + (r.p==='X' && modeSel.value!=='pvp' ? '<br>Vitória mais rápida: ' + fastestWin + ' jogadas.' : ''),
+      seriesSel.value !== 'free' ? ('Série: X ' + seriesScore.X + ' × ' + seriesScore.O + ' O') : '');
+    saveMatch();
+  }
+
+  function aiTurn(){
+    turn = 'O';
+    busy = true;
+    statusEl.innerHTML = '<span class="dots">IA pensando</span>';
+    paint();
+    aiTimer=setTimeout(function(){
+      aiTimer=0;
+      if(over||!busy||modeSel.value==='pvp'||turn!=='O')return;
+      const m = aiMove();
+      if (m >= 0) { board[m] = 'O'; movesLog.push({i:m, p:'O'}); moveCount++; tone(390); }
+      busy = false;
+      const r2 = result(board);
+      if (r2) return finish(r2);
+      turn = 'X';
+      statusEl.innerHTML = 'Sua vez — você é o <b>X</b>';
+      paint();
+      saveMatch();
+    }, 250 + Math.floor(Math.random()*350));
   }
 
   function play(i){
     if (over || busy || board[i]) return;
     board[i] = turn;
+    movesLog.push({i:i, p:turn});
+    moveCount++;
     tone(turn==='X'?520:390);
+    const cells = boardEl.querySelectorAll('.cell');
+    if (cells[i]) cells[i].classList.add('pop');
     paint();
     const r = result(board);
     if (r) return finish(r);
 
     if (modeSel.value !== 'pvp' && turn === 'X') {
-      turn = 'O';
-      busy = true;
-      statusEl.innerHTML = 'IA pensando…';
-      paint();
-      aiTimer=setTimeout(function(){
-        aiTimer=0;
-        if(over||!busy||modeSel.value==='pvp'||turn!=='O')return;
-        const m = aiMove();
-        if (m >= 0) board[m] = 'O';
-        busy = false;
-        const r2 = result(board);
-        if (r2) return finish(r2);
-        turn = 'X';
-        statusEl.innerHTML = 'Sua vez — você é o <b>X</b>';
-        paint();
-      }, 320);
+      aiTurn();
     } else {
       turn = turn === 'X' ? 'O' : 'X';
       statusEl.innerHTML = modeSel.value === 'pvp' ? '👥 Jogador ' + (turn === 'X' ? '1' : '2') + ' — vez do <b>' + turn + '</b>' : 'Vez do <b>' + turn + '</b>';
       paint();
+      saveMatch();
     }
+  }
+
+  function undo(){
+    if (over || busy || !movesLog.length) return;
+    const last = movesLog.pop();
+    board[last.i] = ''; moveCount--;
+    if (modeSel.value !== 'pvp' && last.p === 'O' && movesLog.length) {
+      const prev = movesLog.pop();
+      board[prev.i] = ''; moveCount--;
+    }
+    turn = 'X';
+    tone(330);
+    statusEl.innerHTML = 'Jogada desfeita — sua vez, <b>X</b>';
+    paint();
+    saveMatch();
+  }
+
+  function hint(){
+    if (over || busy) return;
+    const b = board.slice();
+    let best = -1, bestScore = Infinity;
+    const order = [4, 0, 2, 6, 8, 1, 3, 5, 7];
+    for (let k = 0; k < order.length; k++) {
+      const i = order[k];
+      if (b[i]) continue;
+      b[i] = 'X';
+      const s = minimax(b, 'O', 0).score;
+      b[i] = '';
+      if (s < bestScore) { bestScore = s; best = i; }
+    }
+    if (best < 0) return;
+    tone(880, .12);
+    const cells = boardEl.querySelectorAll('.cell');
+    if (cells[best]) {
+      cells[best].classList.add('hint-cell');
+      setTimeout(function(){ if (cells[best]) cells[best].classList.remove('hint-cell'); }, 1800);
+    }
+    statusEl.innerHTML = '💡 Dica: a casa <b>' + (best+1) + '</b> é a melhor jogada.';
+  }
+
+  function firstTurn(){
+    if (starterSel.value === 'random') return Math.random() < 0.5 ? 'X' : 'O';
+    return starterSel.value;
   }
 
   function reset(){
     if(aiTimer){clearTimeout(aiTimer);aiTimer=0}
+    if (!over && board && board.some(function(v){return v}) && !window.confirm('Começar uma nova partida? A partida atual será perdida.')) return;
     board = Array(9).fill('');
-    turn = 'X';
+    movesLog = []; moveCount = 0;
     over = false;
     busy = false;
-    statusEl.innerHTML = modeSel.value === 'pvp' ? '👥 Jogador 1 — sua vez: <b>X</b>' : 'Sua vez — você é o <b>X</b>';
+    hideWinLine();
+    closeModal();
+    turn = firstTurn();
+    statusEl.innerHTML = modeSel.value === 'pvp' ? '👥 Jogador 1 — sua vez: <b>X</b>' : (turn === 'X' ? 'Sua vez — você é o <b>X</b>' : 'A IA começa com <b>O</b>…');
     hintEl.textContent = modeSel.value === 'pvp'
       ? '📱 Dois jogadores no mesmo celular! Jogador 1 (X) começa. Depois passe para o Jogador 2 (O).'
       : modeSel.value === 'hard'
         ? 'No modo difícil a IA não perde. Empate já é vitória.'
         : 'A IA joga bem, mas escorrega de vez em quando.';
+    startTimer();
     paint();
+    saveMatch();
+    if (modeSel.value !== 'pvp' && turn === 'O') aiTurn();
   }
 
-  modeSel.addEventListener('change', reset);
+  modeSel.addEventListener('change', function(){ try{localStorage.setItem('velha.mode', modeSel.value)}catch(e){} reset(); });
+  starterSel.addEventListener('change', function(){ try{localStorage.setItem('velha.starter', starterSel.value)}catch(e){} });
+  seriesSel.addEventListener('change', function(){ try{localStorage.setItem('velha.series', seriesSel.value)}catch(e){} seriesScore={X:0,O:0}; renderScore(); });
   document.getElementById('new').addEventListener('click', reset);
+  document.getElementById('undo').addEventListener('click', undo);
+  document.getElementById('hintbtn').addEventListener('click', hint);
+  document.getElementById('again').addEventListener('click', function(){ closeModal(); reset(); });
+  document.getElementById('close-modal').addEventListener('click', closeModal);
+  document.getElementById('zerar').addEventListener('click', function(){
+    if (!window.confirm('Zerar o placar e a sequência? O histórico por modo será mantido.')) return;
+    score = {X:0, O:0, D:0}; streak = 0; bestStreak = 0;
+    try{localStorage.setItem('velha.score', JSON.stringify(score));localStorage.setItem('velha.streak', JSON.stringify({streak:0,best:0}))}catch(e){}
+    renderScore();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.target && (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key >= '1' && e.key <= '9') { const i = Number(e.key) - 1; if (!over && !busy && !board[i]) play(i); }
+    else if (e.key === 'n' || e.key === 'N') reset();
+    else if (e.key === 'u' || e.key === 'U') undo();
+    else if (e.key === 'h' || e.key === 'H') hint();
+  });
   renderScore();
-  reset();
+  if (!loadMatch()) reset();
 })();
 </script>
 <script src="../arcade-common.js"></script></body>
