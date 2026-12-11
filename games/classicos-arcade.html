@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070b14"><title>Clássicos Arcade · Jogos do Jhon v1.17</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070b14"><title>Clássicos Arcade · Jogos do Jhon v1.18</title>
 <style>
 :root{color-scheme:dark;--bg:#070b14;--panel:#111b2d;--line:#29364c;--txt:#e2e8f0;--muted:#94a3b8;--cyan:#22d3ee;--gold:#fbbf24;--green:#34d399;--red:#fb7185}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(850px 500px at 50% -10%,#172554 0,transparent 70%),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:14px 12px 30px}button{font:inherit;cursor:pointer;color:inherit}.wrap{width:min(100%,820px);margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:10px}.back{color:var(--muted);text-decoration:none;font-size:13px}.ver{font-size:11px;color:#a5f3fc;border:1px solid #155e75;border-radius:99px;padding:5px 10px}.hero{text-align:center;padding:13px 0 16px}.logo{font-size:clamp(45px,12vw,76px);line-height:1.1}.hero h1{margin:4px 0;font-size:clamp(25px,6vw,36px)}.sub{margin:0;color:var(--muted);font-size:14px}.panel{background:linear-gradient(145deg,#172338,#101827);border:1px solid var(--line);border-radius:18px;padding:13px;box-shadow:0 14px 32px #0004}.stats{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}.stat{background:#0b1424;border:1px solid #26364c;border-radius:12px;padding:7px 12px;text-align:center;min-width:80px}.stat small{display:block;color:var(--muted);font-size:10px}.stat b{font-size:20px;font-variant-numeric:tabular-nums}.actions,.controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}.btn{background:#1d2c42;border:1px solid #3b4b63;border-radius:11px;padding:10px 14px;font-weight:750}.btn.primary{background:#075466;border-color:#0891b2}.btn.gold{background:#563f08;border-color:#d6a51d}.btn:active{transform:scale(.97)}.hint{text-align:center;color:var(--muted);font-size:12px;margin:10px 0 0}.board{margin:auto;max-width:100%;overflow:auto}.message{text-align:center;min-height:25px;color:#bae6fd;font-weight:700;margin:8px 0}.pad{display:grid;grid-template-columns:repeat(3,56px);gap:7px;justify-content:center;margin:12px auto 0}.pad button{height:48px;border-radius:12px;background:#16263d;border:1px solid #334155;font-size:19px}.pad .empty{visibility:hidden}
@@ -113,7 +113,7 @@ body[data-arcade-game="paciencia"] .solgrid .pile>div[style*="margin-top"]{posit
 body[data-arcade-game="paciencia"] .actions .btn{background:linear-gradient(145deg,#165b43,#0a3428);border-color:#4b9870}
 body[data-arcade-game="paciencia"] .actions .btn.primary{background:linear-gradient(110deg,#059669,#0f766e);border-color:#6ee7b7}
 @media(max-width:430px){body[data-arcade-game="domino"] .domino-tile{width:60px;height:36px}body[data-arcade-game="paciencia"] .solgrid{gap:3px;padding:5px}body[data-arcade-game="paciencia"] .solgrid .pile{min-height:255px;padding:2px}body[data-arcade-game="paciencia"] .cardface{height:53px;padding:3px}.solmeta .cardface{height:51px!important}}
-/* Clássicos Arcade v1.17 — toque >=44px, foco visível, feedback de fim e movimento reduzido */
+/* Clássicos Arcade v1.18 — Travessia Maluca: vidas, níveis, dificuldade, sons e efeitos */
 .back{display:inline-flex;align-items:center;min-height:44px;padding:6px 4px}
 .btn,select{min-height:44px;min-width:44px;touch-action:manipulation}
 button{touch-action:manipulation}
@@ -129,20 +129,31 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .hole:disabled{opacity:1;cursor:default}
 @media(max-width:430px){.pegs{gap:3px;padding:7px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* Travessia Maluca v1.3 (hub v1.18) — tema do sapo, dificuldade, legenda */
+body[data-arcade-game="frogger"] .stat{background:linear-gradient(145deg,#123f2a,#0b2418);border-color:#2f7a4d;box-shadow:inset 0 1px #ffffff15,0 7px 18px #0005}
+body[data-arcade-game="frogger"] .stat b{color:#bbf7d0;text-shadow:0 0 12px #22c55e33}
+body[data-arcade-game="frogger"] .stat small{color:#86efac;letter-spacing:.06em;text-transform:uppercase}
+body[data-arcade-game="frogger"] canvas#frog{border:2px solid #4ade80;box-shadow:0 0 0 3px #0b2038,0 0 26px #22c55e44}
+.frog-diff{display:flex;gap:6px;justify-content:center;margin:0 auto 10px;flex-wrap:wrap}
+.frog-diff button{min-height:44px;padding:8px 14px;border-radius:99px;border:2px solid #4b6686;background:#13253d;font-weight:800;color:#e0f2fe}
+.frog-diff button[aria-pressed="true"]{background:#14532d;border-color:#4ade80;color:#dcfce7}
+.frog-diff button.frog-dir-hi{background:#14532d;border-color:#4ade80}
+.frog-legend{text-align:center;color:#86efac;font-size:12px;margin:8px 0 0}
+@media(max-width:430px){body[data-arcade-game="frogger"] .stat{min-width:68px;padding:5px 7px}body[data-arcade-game="frogger"] .stat b{font-size:16px}}
 </style></head><body><main class="wrap">
-<div class="top"><a class="back" href="../index.html">← Voltar ao Arcade</a><span class="ver">JOGO v1.17</span></div>
+<div class="top"><a class="back" href="../index.html">← Voltar ao Arcade</a><span class="ver">JOGO v1.18</span></div>
 <header class="hero"><div id="logo" class="logo">🎮</div><h1 id="title">Clássicos Arcade</h1><p id="subtitle" class="sub">Diversão para todos os momentos</p></header>
 <section class="panel"><div id="stats" class="stats"></div><div id="stage"></div><div id="message" class="message" role="status" aria-live="polite" aria-atomic="true"></div><div id="controls" class="controls"></div><p id="hint" class="hint"></p></section>
-<footer class="game-version-footer">Jogos do Jhon · Clássicos Arcade v1.17</footer>
+<footer class="game-version-footer">Jogos do Jhon · Clássicos Arcade v1.18</footer>
 </main><script>
 (()=>{'use strict';
-const $=id=>document.getElementById(id),params=new URLSearchParams(location.search),mode=params.get('game')||'domino';const ARCADE_VERSION='1.17';
+const $=id=>document.getElementById(id),params=new URLSearchParams(location.search),mode=params.get('game')||'domino';const ARCADE_VERSION='1.18';
 const info={
  domino:['🁣','Dominó','Encaixe suas peças, bloqueie a IA e seja o primeiro a ficar sem pedras.','Use as peças da sua mão; quando houver encaixe nos dois lados, escolha onde jogar.'],
  paciencia:['🃏','Paciência','Organize as cartas em sequência e complete os quatro naipes.','Toque numa carta para selecioná-la e depois toque no destino. Monte em ordem decrescente e cores alternadas.'],
  pinball:['🎱','Pinball Neon','Acione as palhetas, acerte os alvos e tente bater seu recorde.','Use ◀ e ▶, as teclas A/D ou as setas. Toque em LANÇAR para iniciar.'],
  bolhas:['🫧','Bubble Shooter','Mire, combine três bolhas da mesma cor e limpe o campo.','Toque no tabuleiro para mirar e solte/toque em ATIRAR.'],
- frogger:['🐸','Travessia Maluca','Atravesse pistas e rios sem ser atingido. Leve o sapinho até uma das chegadas.','Use as setas, WASD ou os controles na tela.'],
+ frogger:['🐸','Travessia Maluca','Atravesse pistas e rios sem ser atingido. Leve o sapinho até uma das chegadas.','Use as setas, WASD ou os controles na tela. P pausa · R reinicia · H ajuda.'],
  resta:['🔵','Resta Um','Salte sobre as peças vizinhas até sobrar apenas uma no tabuleiro.','Selecione uma peça e depois o buraco vazio duas casas adiante.']
 };
 if(!info[mode])location.replace('../index.html');
@@ -624,44 +635,70 @@ if(!loadGame())fresh();else{updateControls();updateStats();}
 try{if(localStorage.getItem('jhon-bolhas-tutorial')!=='1')showTutorial()}catch(e){showTutorial()}
 }
 function frogger(){
-shellStats(stat('Pontos','score')+stat('Chegadas','homes')+stat('Recorde','best'));
-$('stage').innerHTML='<div class="frog-game"><canvas id="frog" width="360" height="440" role="img" aria-label="Tabuleiro da Travessia Maluca"></canvas><div class="frog-pad" aria-label="Controles direcionais"><span></span><button id="up" type="button" aria-label="Mover para cima">▲</button><span></span><button id="left" type="button" aria-label="Mover para a esquerda">◀</button><button id="down" type="button" aria-label="Mover para baixo">▼</button><button id="right" type="button" aria-label="Mover para a direita">▶</button></div></div>';
-buttons(btn('new','🔄 Reiniciar','btn primary')+btn('frogPause','⏸ Pausar','btn'));
-const cv=$('frog'),ctx=cv.getContext('2d');let px=4,py=9,homes=[],score=0,alive=true,lanes=[],timer=0,paused=false;const SAVE_KEY='jhon-frogger-save-v1';
+shellStats(stat('Pontos','score')+stat('Chegadas','homes')+stat('Vidas','lives')+stat('Nível','level')+stat('Tempo','time')+stat('Recorde','best'));
+$('stage').innerHTML='<div class="frog-game"><div class="frog-diff" role="group" aria-label="Dificuldade"><button type="button" data-diff="easy" aria-pressed="false">😊 Fácil</button><button type="button" data-diff="normal" aria-pressed="true">🙂 Normal</button><button type="button" data-diff="hard" aria-pressed="false">😰 Difícil</button></div><canvas id="frog" width="360" height="440" role="img" aria-label="Tabuleiro da Travessia Maluca"></canvas><p class="frog-legend">🌊 Rio · 🛣️ Pista · 🏠 Chegada — leve o sapinho até as 5 bases</p><div class="frog-pad" aria-label="Controles direcionais"><span></span><button id="up" type="button" aria-label="Mover para cima">▲</button><span></span><button id="left" type="button" aria-label="Mover para a esquerda">◀</button><button id="down" type="button" aria-label="Mover para baixo">▼</button><button id="right" type="button" aria-label="Mover para a direita">▶</button></div></div>';
+buttons(btn('new','🔄 Reiniciar','btn primary')+btn('frogPause','⏸ Pausar','btn')+btn('frogHelp','❓ Ajuda','btn'));
+const cv=$('frog'),ctx=cv.getContext('2d');let px=4,py=9,homes=[],score=0,alive=true,lanes=[],timer=0,paused=false;const SAVE_KEY='jhon-frogger-save-v1',DIFF_KEY='jhon-frogger-difficulty',STATS_KEY='jhon-frogger-stats-v1',TIME_KEY='jhon-frogger-best-time';
 const CELL=40,ROWS=11,COLS=9,goalCols=[0,2,4,6,8];
+const DIFF_MULT={easy:.8,normal:1,hard:1.3};
+let difficulty='normal';try{const d=localStorage.getItem(DIFF_KEY);if(d&&DIFF_MULT[d])difficulty=d}catch(e){}
+let level=1,lives=3,moves=0,deaths=0,streak=0,elapsedMs=0,levelMs=0,levelsDone=0,hopT=0,splash=null,lastDir=null,newRecord=false,endText='';
+let REDUCED=false;try{REDUCED=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+function fmtTime(ms){const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function frogTone(freq,dur,type,slideTo){if(!arcadeSound)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;arcadeAudio=arcadeAudio||new AC();if(arcadeAudio.state==='suspended')arcadeAudio.resume();const o=arcadeAudio.createOscillator(),g=arcadeAudio.createGain();o.type=type||'sine';o.frequency.setValueAtTime(freq,arcadeAudio.currentTime);if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,arcadeAudio.currentTime+(dur||.15));g.gain.setValueAtTime(.06,arcadeAudio.currentTime);g.gain.exponentialRampToValueAtTime(.001,arcadeAudio.currentTime+(dur||.15));o.connect(g);g.connect(arcadeAudio.destination);o.start();o.stop(arcadeAudio.currentTime+(dur||.15))}catch(e){}}
+function frogStats(){try{return JSON.parse(localStorage.getItem(STATS_KEY)||'null')||{played:0,levels:0,bestLevel:1}}catch(e){return{played:0,levels:0,bestLevel:1}}}
+function saveFrogStats(patch){const s=frogStats();Object.assign(s,patch);try{localStorage.setItem(STATS_KEY,JSON.stringify(s))}catch(e){}}
+function paintDiff(){document.querySelectorAll('.frog-diff button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.diff===difficulty)))}
+function speedFor(base){return base*DIFF_MULT[difficulty]*(1+.15*(level-1))}
+function buildLanes(){
+ lanes=[];
+ for(let r=1;r<=3;r++)lanes[r]=Array.from({length:3},(_,i)=>({x:i*4-1,len:2+(r%2),speed:speedFor((r%2?1:-1)*(.012+.006*r))}));
+ for(let r=6;r<=8;r++)lanes[r]=Array.from({length:3},(_,i)=>({x:i*5-1,len:r===7?1:1.5,speed:speedFor((r%2?1:-1)*(.018+.008*(r-6)))}));
+}
 function fresh(){
- if(timer)clearInterval(timer);px=4;py=9;homes=[];score=0;alive=true;paused=false;lanes=[];
- for(let r=1;r<=3;r++)lanes[r]=Array.from({length:3},(_,i)=>({x:i*4-1,len:2+(r%2),speed:(r%2?1:-1)*(.012+.006*r)}));
- for(let r=6;r<=8;r++)lanes[r]=Array.from({length:3},(_,i)=>({x:i*5-1,len:r===7?1:1.5,speed:(r%2?1:-1)*(.018+.008*(r-6))}));
+ if(timer)clearInterval(timer);px=4;py=9;homes=[];score=0;alive=true;paused=false;level=1;lives=3;moves=0;deaths=0;streak=0;elapsedMs=0;levelMs=0;levelsDone=0;hopT=0;splash=null;lastDir=null;newRecord=false;buildLanes();
  setMsg('Atravesse as pistas e o rio. Use os botões grandes ou deslize no tabuleiro.');
  draw();timer=setInterval(update,100);const p=$('frogPause');if(p){p.disabled=false;p.textContent='⏸ Pausar';p.setAttribute('aria-pressed','false')}
+ paintDiff();
 }
 function draw(){
  ctx.clearRect(0,0,360,440);
  for(let r=0;r<ROWS;r++){
   ctx.fillStyle=(r===0||r===5||r===10)?'#14532d':r<=3?'#075985':r===4?'#334155':'#374151';ctx.fillRect(0,r*CELL,360,CELL);
-  if(r<=3||r>=6&&r<=8){ctx.strokeStyle='#ffffff18';for(let x=0;x<360;x+=CELL){ctx.strokeRect(x,r*CELL,CELL,CELL)}}
+  if(r>=1&&r<=3){ctx.strokeStyle='#38bdf855';ctx.lineWidth=2;for(let x=0;x<360;x+=48){ctx.beginPath();ctx.moveTo(x+6,r*CELL+20);ctx.quadraticCurveTo(x+14,r*CELL+13,x+22,r*CELL+20);ctx.stroke()}}
+  if(r===4){ctx.strokeStyle='#fbbf24aa';ctx.setLineDash([14,10]);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,r*CELL+20);ctx.lineTo(360,r*CELL+20);ctx.stroke();ctx.setLineDash([])}
+  if(r<=3||r>=6&&r<=8){ctx.strokeStyle='#ffffff18';ctx.lineWidth=1;for(let x=0;x<360;x+=CELL){ctx.strokeRect(x,r*CELL,CELL,CELL)}}
  }
- // bases de chegada
- goalCols.forEach(c=>{ctx.fillStyle=homes.includes(c)?'#fbbf24':'#166534';ctx.fillRect(c*CELL+4,4,32,32);ctx.fillStyle='#dcfce7';ctx.font='22px sans-serif';ctx.textAlign='center';ctx.fillText(homes.includes(c)?'★':'●',c*CELL+20,28)});
+ // setas de direção do trânsito
+ for(let r=6;r<=8;r++){const sp=(lanes[r]&&lanes[r][0])?lanes[r][0].speed:0;if(!sp)continue;ctx.fillStyle='#ffffff55';ctx.font='16px sans-serif';ctx.textAlign='center';ctx.fillText(sp>0?'›':'‹',sp>0?352:8,r*CELL+26)}
+ // bases de chegada (livres pulsam)
+ goalCols.forEach(c=>{const done=homes.includes(c);ctx.fillStyle=done?'#fbbf24':'#166534';ctx.fillRect(c*CELL+4,4,32,32);if(!done&&!REDUCED){const a=.5+.4*Math.sin(Date.now()/250);ctx.strokeStyle='rgba(74,222,128,'+a.toFixed(2)+')';ctx.lineWidth=3;ctx.strokeRect(c*CELL+2,2,36,36)}ctx.fillStyle='#dcfce7';ctx.font='22px sans-serif';ctx.textAlign='center';ctx.fillText(done?'★':'●',c*CELL+20,28)});
  for(let r=1;r<=3;r++)(lanes[r]||[]).forEach(o=>{ctx.fillStyle='#a16207';ctx.fillRect(o.x*CELL,r*CELL+7,o.len*CELL-3,26);ctx.fillStyle='#fbbf24';ctx.fillRect(o.x*CELL+8,r*CELL+11,Math.max(4,o.len*CELL-20),5)});
  for(let r=6;r<=8;r++)(lanes[r]||[]).forEach(o=>{ctx.fillStyle=r===7?'#ef4444':'#f59e0b';ctx.fillRect(o.x*CELL,r*CELL+6,o.len*CELL-4,28);ctx.fillStyle='#111827';ctx.fillRect(o.x*CELL+7,r*CELL+29,10,5);ctx.fillRect(o.x*CELL+o.len*CELL-18,r*CELL+29,10,5)});
- ctx.font='30px sans-serif';ctx.textAlign='left';ctx.fillText('🐸',px*CELL+5,py*CELL+32);
- $('score').textContent=score;$('homes').textContent=homes.length;$('best').textContent=best('frogger');
+ // splash ao cair na água
+ if(splash){const p=splash.t/500;ctx.strokeStyle='rgba(125,211,252,'+(1-p).toFixed(2)+')';ctx.lineWidth=3;for(let i=1;i<=3;i++){ctx.beginPath();ctx.arc(splash.x*CELL+20,splash.y*CELL+20,i*12*p+6,0,Math.PI*2);ctx.stroke()}}
+ // sapo com saltinho
+ const hopAge=Date.now()-hopT,scale=REDUCED||hopAge>130?1:1+.22*(1-hopAge/130);
+ ctx.save();ctx.translate(px*CELL+20,py*CELL+20);ctx.scale(scale,scale);ctx.font='30px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('🐸',0,2);ctx.restore();ctx.textBaseline='alphabetic';
+ if(paused){ctx.fillStyle='rgba(2,6,23,.72)';ctx.fillRect(0,0,360,440);ctx.fillStyle='#dcfce7';ctx.font='bold 26px sans-serif';ctx.textAlign='center';ctx.fillText('⏸ PAUSADO',180,210);ctx.font='15px sans-serif';ctx.fillText('Toque em Continuar ou pressione P',180,240)}
+ if(!alive&&endText){ctx.fillStyle='rgba(2,6,23,.78)';ctx.fillRect(0,0,360,440);ctx.fillStyle=newRecord?'#fde68a':'#fecdd3';ctx.font='bold 24px sans-serif';ctx.textAlign='center';ctx.fillText(endText,180,200);ctx.fillStyle='#e2e8f0';ctx.font='16px sans-serif';ctx.fillText(score+' pontos · Recorde: '+best('frogger'),180,232);ctx.fillText('Nível '+level+' · '+fmtTime(elapsedMs),180,258)}
+ $('score').textContent=score;$('homes').textContent=homes.length+' / 5';$('lives').textContent='♥'.repeat(Math.max(0,lives))||'—';$('level').textContent=level;$('time').textContent=fmtTime(elapsedMs);$('best').textContent=best('frogger');
+ try{cv.setAttribute('aria-label','Travessia Maluca: sapo na linha '+(py+1)+' de 11, coluna '+(px+1)+' de 9, '+homes.length+' de 5 chegadas, nível '+level+', '+lives+' vida(s), '+score+' pontos')}catch(e){}
 }
 function stopTimer(){if(timer){clearInterval(timer);timer=0}}
-function saveFrog(){if(!alive){removeKey(SAVE_KEY);return}if(score>0||homes.length||px!==4||py!==9)writeJSON(SAVE_KEY,{v:1,px,py,homes,score,lanes});else removeKey(SAVE_KEY)}
-function setPaused(v,msg){if(!alive)return;paused=v;const b=$('frogPause');if(b){b.textContent=paused?'▶ Continuar':'⏸ Pausar';b.setAttribute('aria-pressed',String(paused))}if(paused)saveFrog();if(msg)setMsg(msg)}
-function restoreFrog(){const d=readJSON(SAVE_KEY);if(!d||d.v!==1||!Array.isArray(d.homes)||!d.homes.every(c=>goalCols.includes(c))||new Set(d.homes).size!==d.homes.length||d.homes.length>=goalCols.length)return false;px=typeof d.px==='number'&&Number.isFinite(d.px)?Math.max(0,Math.min(COLS-1,d.px)):4;py=typeof d.py==='number'&&Number.isFinite(d.py)?Math.max(0,Math.min(ROWS-1,Math.round(d.py))):9;homes=d.homes;score=Math.max(0,Number(d.score)||0);if(!(score>0||homes.length||px!==4||py!==9))return false;alive=true;paused=false;lanes=[];const laneOk=r=>Array.isArray(d.lanes&&d.lanes[r])&&d.lanes[r].every(o=>!!o&&[o.x,o.len,o.speed].every(Number.isFinite));if([1,2,3,6,7,8].every(laneOk))lanes=d.lanes;else{for(let r=1;r<=3;r++)lanes[r]=Array.from({length:3},(_,i)=>({x:i*4-1,len:2+(r%2),speed:(r%2?1:-1)*(.012+.006*r)}));for(let r=6;r<=8;r++)lanes[r]=Array.from({length:3},(_,i)=>({x:i*5-1,len:r===7?1:1.5,speed:(r%2?1:-1)*(.018+.008*(r-6))}))}draw();timer=setInterval(update,100);const p=$('frogPause');if(p){p.disabled=false;p.textContent='⏸ Pausar';p.setAttribute('aria-pressed','false')}setMsg('💾 Travessia restaurada: '+score+' pontos e '+homes.length+' chegada(s). Continue!');return true}
-function lose(msg){alive=false;paused=false;stopTimer();saveBest('frogger',score);removeKey(SAVE_KEY);const b=$('frogPause');if(b){b.disabled=true;b.textContent='⏸ Pausar';b.setAttribute('aria-pressed','false')}setMsg(msg+' Fim de jogo: '+score+' pontos · Recorde: '+best('frogger')+'. Toque em Reiniciar para tentar novamente.');draw()}
+function saveFrog(){if(!alive){removeKey(SAVE_KEY);return}if(score>0||homes.length||px!==4||py!==9||level>1)writeJSON(SAVE_KEY,{v:1,px,py,homes,score,lanes,level,lives,difficulty,moves,deaths,streak,elapsedMs,levelMs,levelsDone});else removeKey(SAVE_KEY)}
+function setPaused(v,msg){if(!alive)return;paused=v;const b=$('frogPause');if(b){b.textContent=paused?'▶ Continuar':'⏸ Pausar';b.setAttribute('aria-pressed',String(paused))}if(paused)saveFrog();draw();if(msg)setMsg(msg)}
+function restoreFrog(){const d=readJSON(SAVE_KEY);if(!d||d.v!==1||!Array.isArray(d.homes)||!d.homes.every(c=>goalCols.includes(c))||new Set(d.homes).size!==d.homes.length||d.homes.length>=goalCols.length)return false;px=typeof d.px==='number'&&Number.isFinite(d.px)?Math.max(0,Math.min(COLS-1,d.px)):4;py=typeof d.py==='number'&&Number.isFinite(d.py)?Math.max(0,Math.min(ROWS-1,Math.round(d.py))):9;homes=d.homes;score=Math.max(0,Number(d.score)||0);if(!(score>0||homes.length||px!==4||py!==9))return false;alive=true;paused=false;level=Math.max(1,Math.min(99,Number(d.level)||1));lives=Math.max(1,Math.min(3,Number(d.lives)||3));if(d.difficulty&&DIFF_MULT[d.difficulty])difficulty=d.difficulty;moves=Math.max(0,Number(d.moves)||0);deaths=Math.max(0,Number(d.deaths)||0);streak=Math.max(0,Number(d.streak)||0);elapsedMs=Math.max(0,Number(d.elapsedMs)||0);levelMs=Math.max(0,Number(d.levelMs)||0);levelsDone=Math.max(0,Number(d.levelsDone)||0);lanes=[];const laneOk=r=>Array.isArray(d.lanes&&d.lanes[r])&&d.lanes[r].every(o=>!!o&&[o.x,o.len,o.speed].every(Number.isFinite));if([1,2,3,6,7,8].every(laneOk))lanes=d.lanes;else buildLanes();draw();timer=setInterval(update,100);const p=$('frogPause');if(p){p.disabled=false;p.textContent='⏸ Pausar';p.setAttribute('aria-pressed','false')}paintDiff();setMsg('💾 Travessia restaurada: '+score+' pontos, '+homes.length+' chegada(s), nível '+level+', '+lives+' vida(s). Continue!');return true}
+function lose(msg){deaths++;streak=0;lives--;const inWater=/água|corrente/.test(msg);if(inWater){splash={x:px,y:py,t:0};frogTone(300,.25,'sine',120)}else frogTone(140,.2,'square');if(lives>0){px=4;py=9;setMsg(msg+' Você perdeu uma vida! Restam '+lives+' ♥ · '+score+' pontos.');saveFrog();draw();return}
+ alive=false;paused=false;stopTimer();const oldBest=best('frogger');saveBest('frogger',score);newRecord=score>oldBest&&score>0;removeKey(SAVE_KEY);const st=frogStats();saveFrogStats({played:st.played+1,bestLevel:Math.max(st.bestLevel,level)});endText='💀 FIM DE JOGO';const b=$('frogPause');if(b){b.disabled=true;b.textContent='⏸ Pausar';b.setAttribute('aria-pressed','false')}setMsg(msg+' Fim de jogo: '+score+' pontos · Recorde: '+best('frogger')+(newRecord?' 🎉 Novo recorde!':'')+' · Nível '+level+' · '+fmtTime(elapsedMs)+' · Partidas: '+(st.played+1)+' · Níveis completos: '+levelsDone+'. Toque em Reiniciar para tentar novamente.');frogTone(220,.3,'sawtooth',110);draw()}
 function step(dx,dy){
  if(!alive||paused)return;
- const nx=Math.max(0,Math.min(COLS-1,px+dx)),ny=Math.max(0,Math.min(ROWS-1,py+dy));px=nx;py=ny;
+ const nx=Math.max(0,Math.min(COLS-1,px+dx)),ny=Math.max(0,Math.min(ROWS-1,py+dy));if(nx===px&&ny===py)return;px=nx;py=ny;moves++;hopT=Date.now();lastDir=dx>0?'right':dx<0?'left':dy<0?'up':'down';frogTone(500,.06,'triangle');
  if(py===0){
   if(goalCols.includes(px)&&!homes.includes(px)){
-   homes.push(px);score+=100;saveBest('frogger',score);
-   if(homes.length===goalCols.length){score+=500;saveBest('frogger',score);alive=false;paused=false;stopTimer();removeKey(SAVE_KEY);const b=$('frogPause');if(b){b.disabled=true;b.textContent='⏸ Pausar';b.setAttribute('aria-pressed','false')}setMsg('🏆 Você completou todas as chegadas! '+score+' pontos · Recorde: '+best('frogger')+'.');}
-   else{px=4;py=9;setMsg('Boa! Chegada garantida. Continue para a próxima!')}
+   homes.push(px);streak++;const bonus=streak>1?(streak-1)*25:0;score+=100+bonus;saveBest('frogger',score);frogTone(880,.18,'sine');setTimeout(()=>frogTone(1174,.15,'sine'),90);
+   if(homes.length===goalCols.length){score+=500;saveBest('frogger',score);const lt=levelMs;const oldT=Number(localStorage.getItem(TIME_KEY)||0);if(!oldT||lt<oldT){try{localStorage.setItem(TIME_KEY,String(lt))}catch(e){}}levelsDone++;saveFrogStats({levels:levelsDone,bestLevel:Math.max(frogStats().bestLevel,level)});level++;levelMs=0;homes=[];px=4;py=9;buildLanes();frogTone(660,.12,'sine');setTimeout(()=>frogTone(880,.12,'sine'),110);setTimeout(()=>frogTone(990,.2,'sine'),220);setMsg('🏆 Nível '+(level-1)+' completo em '+fmtTime(lt)+'! +500 pontos · Nível '+level+' mais rápido!');}
+   else{px=4;py=9;setMsg('Boa! Chegada garantida'+(bonus?' · Combo x'+streak+' (+'+bonus+')':'')+'. Continue para a próxima!')}
   }else if(homes.includes(px)){lose('Essa chegada já foi ocupada.')}
   else{lose('Você não alcançou uma base segura.')}
  }
@@ -669,10 +706,11 @@ function step(dx,dy){
 }
 function update(){
  if(!alive||paused)return;
+ elapsedMs+=100;levelMs+=100;if(splash){splash.t+=100;if(splash.t>=500)splash=null}
  for(let r=1;r<=3;r++)lanes[r].forEach(o=>{o.x+=o.speed;if(o.speed>0&&o.x>COLS)o.x=-o.len;if(o.speed<0&&o.x+o.len<0)o.x=COLS});
  for(let r=6;r<=8;r++)lanes[r].forEach(o=>{o.x+=o.speed;if(o.speed>0&&o.x>COLS)o.x=-o.len;if(o.speed<0&&o.x+o.len<0)o.x=COLS});
  if(py>=1&&py<=3){
-  const log=lanes[py].find(o=>px+.35>=o.x&&px+.65<=o.x+o.len);
+  const log=lanes[py].find(o=>px+.2>=o.x&&px+.8<=o.x+o.len);
   if(!log){lose('Você caiu na água!');return}
   px+=log.speed;if(px<0||px>COLS-1){lose('A corrente levou você!');return}
  }
@@ -681,18 +719,25 @@ function update(){
 }
 function bindMove(id,dx,dy){
  const el=$(id);if(!el)return;
- el.addEventListener('pointerdown',e=>{e.preventDefault();step(dx,dy);});
- el.addEventListener('click',e=>{if(e.detail===0)step(dx,dy)});
+ el.addEventListener('pointerdown',e=>{e.preventDefault();step(dx,dy);hiDir(id)});
+ el.addEventListener('click',e=>{if(e.detail===0){step(dx,dy);hiDir(id)}});
 }
+function hiDir(id){const el=$(id);if(!el)return;el.classList.add('frog-dir-hi');setTimeout(()=>el.classList.remove('frog-dir-hi'),150)}
 bindMove('up',0,-1);bindMove('down',0,1);bindMove('left',-1,0);bindMove('right',1,0);
-on('new',()=>{removeKey(SAVE_KEY);fresh()});
+function restartFrog(){if((score>0||homes.length||moves>0)&&!window.confirm('Reiniciar a partida? Seu progresso atual será perdido.'))return;removeKey(SAVE_KEY);fresh()}
+function showFrogHelp(){setMsg('🐸 Como jogar: leve o sapinho até as 5 bases verdes no topo. No rio, fique sobre os troncos; na pista, desvie dos veículos. Setas/WASD ou botões movem · P ou Espaço pausa · R reinicia · H mostra esta ajuda. Complete as 5 bases para subir de nível!')}
+on('new',restartFrog);
 on('frogPause',()=>setPaused(!paused,paused?'▶ Vamos continuar!':'⏸ Jogo pausado.'));
+on('frogHelp',showFrogHelp);
+document.querySelectorAll('.frog-diff button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.diff===difficulty)return;if((score>0||homes.length||moves>0)&&!window.confirm('Trocar a dificuldade reinicia a partida. Continuar?'))return;difficulty=b.dataset.diff;try{localStorage.setItem(DIFF_KEY,difficulty)}catch(e){}removeKey(SAVE_KEY);fresh();setMsg('Dificuldade: '+b.textContent.trim()+'. Boa travessia!')}));
 onHidden(()=>{saveFrog();if(alive&&!paused)setPaused(true,'⏸ Pausado automaticamente ao sair da tela. Toque em Continuar.')});
 window.addEventListener('keydown',e=>{
  if(!document.body.dataset.arcadeGame||document.body.dataset.arcadeGame!=='frogger')return;
  const k=e.key.toLowerCase(),m={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]};
- if(k==='p'||k==='escape'){e.preventDefault();setPaused(!paused,paused?'▶ Vamos continuar!':'⏸ Jogo pausado.');return}
- if(m[k]){e.preventDefault();step(...m[k])}
+ if(k==='p'||k==='escape'||k===' '){e.preventDefault();setPaused(!paused,paused?'▶ Vamos continuar!':'⏸ Jogo pausado.');return}
+ if(k==='r'){e.preventDefault();restartFrog();return}
+ if(k==='h'){e.preventDefault();showFrogHelp();return}
+ if(m[k]){e.preventDefault();step(...m[k]);hiDir({arrowup:'up',w:'up',arrowdown:'down',s:'down',arrowleft:'left',a:'left',arrowright:'right',d:'right'}[k])}
 });
 let touchStart=null;
 cv.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;touchStart={x:e.clientX,y:e.clientY};});
