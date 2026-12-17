@@ -1,3 +1,9 @@
+## V4.28 — Correções mobile e salvamento de partidas
+- Caça ao Tesouro atualizado para v1.2: mapa passa a respeitar a largura disponível no celular, com células que encolhem sem estourar a tela; botão “Jogar de novo” responde ao toque; texto da dica usa escala responsiva.
+- Uno da Galera atualizado para v1.2: a rodada é salva imediatamente ao iniciar, além do salvamento periódico; ao restaurar, usa o número exato da rodada gravada.
+- Preservadas as chaves e os formatos existentes do localStorage dos dois jogos.
+- Cabeçalho e seção “Últimas novidades” sincronizados para v5.00; cache offline e versão do backup atualizados.
+
 # Histórico de alterações — Jogos do Jhon
 
 ## V4.27 — Correções nos controles dos jogos
