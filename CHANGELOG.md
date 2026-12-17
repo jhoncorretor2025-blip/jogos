@@ -1,5 +1,13 @@
 # Histórico de alterações — Jogos do Jhon
 
+## V4.27 — Correções nos controles dos jogos
+- Tetris Neon atualizado para v2.5: removido o joystick automático duplicado, mantido um único conjunto de controles na tela e retirados botões repetidos de girar e reiniciar. O conjunto permanece disponível no PC e no celular.
+- Labirinto Fantasma atualizado para v1.5: o botão Pausar agora tem aparência claramente desabilitada quando a partida não pode ser pausada.
+- Voo Desafiador atualizado para v1.4.
+- Substituídos os símbolos de reinício/retorno que podiam aparecer como quadrados por rótulos em texto nos três jogos.
+- Preservados os nomes das chaves e os formatos de dados já usados no localStorage.
+- Atualizados catálogo, versão do Arcade e cache offline para v4.99.
+
 ## V4.26 — Tetris Neon revisado
 - Atualizado Tetris Neon para v2.3.
 - Corrigidos os efeitos de partículas das linhas eliminadas: preservam as cores reais das peças removidas.
