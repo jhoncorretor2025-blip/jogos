@@ -1,7 +1,7 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070b14"><title>Caça ao Tesouro · v1.3</title><style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070b14"><title>Caça ao Tesouro · v1.4</title><style>
 :root{--bg:#070b14;--panel:#101a2b;--line:#27364d;--text:#e5edf8;--muted:#9aa9bd;--cyan:#22d3ee;--violet:#a78bfa;--green:#34d399;--yellow:#fbbf24;--red:#fb7185;--gold:#f59e0b}*{box-sizing:border-box}body{margin:0;background:radial-gradient(700px 300px at 20% 0,#162b49,transparent),var(--bg);color:var(--text);font-family:system-ui,Segoe UI,sans-serif;padding:16px}main{max-width:850px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.top a{color:var(--cyan);text-decoration:none}.version{color:var(--muted);font-size:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}h1{margin:8px 0;font-size:clamp(25px,6vw,36px)}p{color:var(--muted)}button,select,input{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:12px;background:#17243a;color:var(--text);padding:11px 14px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:hover{border-color:var(--cyan)}button:disabled{opacity:.5;cursor:not-allowed}.primary{background:linear-gradient(120deg,#0e7490,#6d28d9);border:0;font-weight:700}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{flex:1;min-width:100px;text-align:center;background:#0b1322;border:1px solid var(--line);border-radius:12px;padding:10px}.stat b{display:block;font-size:22px}.muted{color:var(--muted)}button,select{min-height:44px}.top a{display:inline-flex;align-items:center;min-height:44px}button:focus-visible,select:focus-visible{outline:2px solid #67e8f9;outline-offset:2px}
 #grid{display:grid;width:min(100%,460px);max-width:100%;aspect-ratio:1;gap:clamp(2px,.8vw,5px);margin:12px auto;grid-template-columns:repeat(var(--grid-size,8),minmax(0,1fr))}
-.cell{min-width:0;width:100%;max-width:100%;aspect-ratio:1;border-radius:clamp(5px,1.5vw,10px);background:#0b1322;border:1px solid var(--line);font-size:clamp(10px,3.6vw,24px);padding:0;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
+.cell{min-width:0;width:100%;max-width:100%;aspect-ratio:1;border-radius:clamp(5px,1.5vw,10px);background:#0b1322;border:1px solid var(--line);font-size:clamp(8px,2vw,12px);font-weight:800;padding:0;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
 .cell:hover:not(:disabled){border-color:var(--gold)}
 .cell.cursor{outline:3px solid var(--cyan);outline-offset:1px}
 .cell.dug{background:#17243a}
@@ -20,7 +20,7 @@
 #endModal[hidden],#pauseOverlay[hidden]{display:none}
 @media(max-width:520px){body{padding:10px}.panel{padding:12px}}
 @media(prefers-reduced-motion:reduce){.cell.treasure{animation:none}}
-</style></head><body><main><div class="top"><a href="../index.html">← Arcade</a><span class="version">v1.3</span></div><h1>🗺️ Caça ao Tesouro</h1><p>Um tesouro está escondido no mapa! Cave nas casas e siga as pistas de quente e frio. Ache com o menor número de tentativas.</p>
+</style></head><body><main><div class="top"><a href="../index.html">← Arcade</a><span class="version">v1.4</span></div><h1>🗺️ Caça ao Tesouro</h1><p>Um tesouro está escondido no mapa! Cave nas casas e siga as pistas de quente e frio. Ache com o menor número de tentativas.</p>
 <section class="panel">
 <div class="row"><label>Dificuldade <select id="diff" aria-label="Dificuldade"><option value="facil">Fácil · 6×6 · 12 tentativas</option><option value="normal" selected>Normal · 8×8 · 15 tentativas</option><option value="dificil">Difícil · 10×10 · 18 tentativas</option></select></label><button class="primary" id="newBtn">Novo mapa</button><button id="pauseBtn" aria-pressed="false">⏸️ Pausar</button><button id="soundBtn" aria-pressed="true" aria-label="Som ligado ou desligado">🔊 Som</button></div>
 <div class="stats" style="margin-top:12px"><div class="stat"><b id="tries">0</b>Tentativas</div><div class="stat"><b id="left">15</b>Restantes</div><div class="stat"><b id="best">—</b>Recorde (menos tentativas)</div><div class="stat"><b id="wins">0</b>Tesouros achados</div></div>
@@ -28,7 +28,7 @@
 <div id="grid" role="grid" aria-label="Mapa do tesouro"></div>
 <p class="muted">Dica: use as setas do teclado para mover o cursor e Enter ou Espaço para cavar. Distância 1 = pegando fogo! 🔥</p>
 </section>
-<div id="pauseOverlay" hidden><div class="box"><h2>⏸️ Pausado</h2><p>O mapa está esperando por você.</p><button class="primary" id="resumeBtn">▶️ Continuar</button></div></div>
+<div id="pauseOverlay" hidden><div class="box"><h2>⏸️ Pausado</h2><p>O mapa está esperando por você.</p><button class="primary" id="resumeBtn">▶️ Continuar</button><p style="margin:12px 0 0"><a href="../index.html" style="color:var(--cyan);font-weight:700;text-decoration:none">← Voltar ao Arcade</a></p></div></div>
 <div id="endModal" hidden><div class="box"><h2 id="endTitle">🎉 Tesouro achado!</h2><p id="endText"></p><button class="primary" id="againBtn">▶️ Jogar de novo</button></div></div>
 </main><script>
 let audioCtx=null,soundOn=true;
@@ -41,11 +41,11 @@ let diff='normal',size=8,maxTries=15,treasure={r:0,c:0},tries=0,dug={},over=fals
 function bestKey(){return 'cacaTesouro.best.'+diff}
 function showBest(){const b=store.get(bestKey(),null);$('best').textContent=b===null?'—':b+' tent.'}
 function showWins(){$('wins').textContent=store.get('cacaTesouro.wins',0)}
-function hintFor(d){if(d===0)return{t:'🎉 TESOURO!',cls:'treasure'};if(d===1)return{t:'🔥 Pegando fogo! Muito perto!',cls:'hot1'};if(d===2)return{t:'🥵 Quente! Perto!',cls:'hot2'};if(d<=4)return{t:'🌡️ Morno…',cls:'hot3'};if(d<=6)return{t:'❄️ Frio…',cls:'hot4'};return{t:'🧊 Gelado! Muito longe.',cls:'hot5'}}
+function hintFor(d){if(d===0)return{t:'🎉 TESOURO!',cls:'treasure'};if(d===1)return{t:'🔥 Pegando fogo! Muito perto!',cls:'hot1'};if(d===2)return{t:'🥵 Quente! Perto!',cls:'hot2'};if(d<=4)return{t:'🌡️ Morno…',cls:'hot3'};if(d<=6)return{t:'❄️ Frio…',cls:'hot4'};return{t:'FRIO Gelado! Muito longe.',cls:'hot5'}}
 function saveGame(){if(!over)store.set('cacaTesouro.state',{diff,treasure,tries,dug,cursor})}
-function buildGrid(){const g=$('grid');g.innerHTML='';g.style.setProperty('--grid-size',size);g.style.gridTemplateColumns='repeat('+size+',minmax(0,1fr))';cells=[];for(let r=0;r<size;r++){cells[r]=[];for(let c=0;c<size;c++){const b=document.createElement('button');b.className='cell';b.type='button';b.setAttribute('role','gridcell');b.setAttribute('aria-label','Casa linha '+(r+1)+' coluna '+(c+1));b.textContent='🟫';b.onclick=()=>dig(r,c);g.appendChild(b);cells[r][c]=b;}}markCursor()}
+function buildGrid(){const g=$('grid');g.innerHTML='';g.style.setProperty('--grid-size',size);g.style.gridTemplateColumns='repeat('+size+',minmax(0,1fr))';cells=[];for(let r=0;r<size;r++){cells[r]=[];for(let c=0;c<size;c++){const b=document.createElement('button');b.className='cell';b.type='button';b.setAttribute('role','gridcell');b.setAttribute('aria-label','Casa linha '+(r+1)+' coluna '+(c+1));b.textContent='TERRA';b.onclick=()=>dig(r,c);g.appendChild(b);cells[r][c]=b;}}markCursor()}
 function markCursor(){cells.forEach(row=>row.forEach(b=>b.classList.remove('cursor')));if(cells[cursor.r]&&cells[cursor.r][cursor.c])cells[cursor.r][cursor.c].classList.add('cursor')}
-function paintDug(r,c,d){const b=cells[r][c];const h=hintFor(d);b.classList.add('dug',h.cls);b.textContent=d===0?'💰':(d===1?'🔥':d===2?'🥵':d<=4?'🌡️':d<=6?'❄️':'🧊');b.disabled=true}
+function paintDug(r,c,d){const b=cells[r][c];const h=hintFor(d);b.classList.add('dug',h.cls);b.textContent=d===0?'💰':(d===1?'🔥':d===2?'🥵':d<=4?'🌡️':d<=6?'❄️':'FRIO');b.disabled=true}
 function newGame(restore){const d=DIFFS[diff];size=d.size;maxTries=d.max;over=false;paused=false;$('pauseOverlay').hidden=true;$('endModal').hidden=true;$('pauseBtn').textContent='⏸️ Pausar';$('pauseBtn').setAttribute('aria-pressed','false');
  if(restore){treasure=restore.treasure;tries=restore.tries|0;dug=restore.dug||{};cursor=restore.cursor||{r:0,c:0}}
  else{treasure={r:Math.floor(Math.random()*size),c:Math.floor(Math.random()*size)};tries=0;dug={};cursor={r:0,c:0}}
@@ -56,7 +56,7 @@ function dig(r,c){if(over||paused)return;const k=r+','+c;if(dug[k]!==undefined)r
  tone(d<=2?520:300,.08,'triangle',.04);$('hintBar').textContent=hintFor(d).t;
  if(tries>=maxTries){over=true;tone(180,.3,'sawtooth',.04);store.del('cacaTesouro.state');cells[treasure.r][treasure.c].textContent='💰';cells[treasure.r][treasure.c].classList.add('treasure');$('hintBar').textContent='😢 Acabaram as tentativas! O tesouro estava marcado.';$('endTitle').textContent='😢 Fim de jogo';$('endText').textContent='Suas '+maxTries+' tentativas acabaram. O tesouro estava na linha '+(treasure.r+1)+', coluna '+(treasure.c+1)+'.';$('endModal').hidden=false;$('againBtn').focus();return}
  saveGame()}
-function togglePause(){if(over)return;paused=!paused;$('pauseOverlay').hidden=!paused;$('pauseBtn').textContent=paused?'▶️ Continuar':'⏸️ Pausar';$('pauseBtn').setAttribute('aria-pressed',String(paused))}
+function togglePause(){if(over)return;paused=!paused;$('pauseOverlay').hidden=!paused;$('pauseBtn').textContent=paused?'Pausado':'⏸️ Pausar';$('pauseBtn').hidden=paused;$('pauseBtn').setAttribute('aria-pressed',String(paused))}
 $('newBtn').onclick=()=>{diff=$('diff').value;store.set('cacaTesouro.diff',diff);newGame(null)};
 $('diff').onchange=()=>{diff=$('diff').value;store.set('cacaTesouro.diff',diff);newGame(null)};
 $('pauseBtn').onclick=togglePause;$('resumeBtn').onclick=togglePause;
