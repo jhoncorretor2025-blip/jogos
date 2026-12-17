@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Jogos do Jhon">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Jogos do Jhon · v4.98</title>
+<title>Jogos do Jhon · v4.99</title>
 <meta property="og:title" content="Jogos do Jhon · Arcade">
 <meta property="og:description" content="Arcade de jogos web do Jhon com jogos para jogar no celular ou PC.">
 <meta property="og:type" content="website">
@@ -593,7 +593,7 @@ body{padding:14px 12px calc(104px + env(safe-area-inset-bottom))}.wrap{width:100
     <span class="hero-kicker">ARCADE PESSOAL</span>
     <h1>Jogos do Jhon</h1>
     <p class="sub">🎮 Seu cantinho de diversão: escolha um jogo e comece a jogar no celular ou no PC.</p>
-    <div class="version"><span class="dot"></span> Versão <b>v4.98</b> · atualizado em <b>08/12/2026</b></div>
+    <div class="version"><span class="dot"></span> Versão <b>v4.99</b> · atualizado em <b>17/12/2026</b></div>
     <div class="home-hero-actions">
       <a class="primary-cta" href="#catalogStart">🎮 Explorar jogos <span aria-hidden="true">↓</span></a>
       <span class="hero-count" id="heroGameCount">jogos no catálogo</span>
@@ -797,21 +797,21 @@ body{padding:14px 12px calc(104px + env(safe-area-inset-bottom))}.wrap{width:100
     </div>
 
     <div class="card" data-category="arcade" data-href="games/tetris.html" style="--accent:#22d3ee;--glow:rgba(34,211,238,.20)">
-      <span class="tag new">v2.4</span>
+      <span class="tag new">v2.5</span>
       <span class="ico">🧱</span>
       <p class="name">Tetris Neon </p>
-      <p class="desc">Encaixe peças. No celular, use o joystick e os botões fixos para girar, descer e derrubar.</p>
+      <p class="desc">Encaixe peças. Use o conjunto de controles na tela ou o teclado no PC.</p>
     </div>
 
     <div class="card" data-category="arcade" data-href="games/voo-desafiador.html" style="--accent:#38bdf8;--glow:rgba(56,189,248,.20)">
-      <span class="tag new">v1.3</span>
+      <span class="tag new">v1.4</span>
       <span class="ico">🐦</span>
       <p class="name">Voo Desafiador</p>
       <p class="desc">Desvie dos obstáculos, pause o voo, controle o som e bata seu recorde.</p>
     </div>
 
     <div class="card" data-category="arcade" data-href="games/labirinto.html" style="--accent:#a78bfa;--glow:rgba(167,139,250,.20)">
-      <span class="tag new">v1.4</span>
+      <span class="tag new">v1.5</span>
       <span class="ico">👻</span>
       <p class="name">Labirinto Fantasma</p>
       <p class="desc">Explore mapas aleatórios, use poderes, pause a partida e escape dos fantasmas.</p>
@@ -1655,7 +1655,7 @@ function validateBackup(raw){
 }
 function exportBackup(){
  try{
-  const backup={format:BACKUP_FORMAT,schemaVersion:BACKUP_SCHEMA,appVersion:'v4.97',createdAt:new Date().toISOString(),payload:{family:JSON.parse(JSON.stringify(family)),viewMode,gameStorage:collectGameStorage()}};
+  const backup={format:BACKUP_FORMAT,schemaVersion:BACKUP_SCHEMA,appVersion:'v4.99',createdAt:new Date().toISOString(),payload:{family:JSON.parse(JSON.stringify(family)),viewMode,gameStorage:collectGameStorage()}};
   const content=JSON.stringify(backup,null,2),blob=new Blob([content],{type:'application/json'});
   if(blob.size>MAX_BACKUP_BYTES)throw new Error('O backup ultrapassa 2 MB.');
   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='jogos-do-jhon-backup-'+new Date().toISOString().slice(0,10)+'.json';
@@ -1815,7 +1815,7 @@ installBtn.addEventListener('click',async()=>{
  if(deferredInstall){deferredInstall.prompt();const choice=await deferredInstall.userChoice;deferredInstall=null;installBtn.textContent=choice.outcome==='accepted'?'✅ Instalação solicitada':'📲 Instalar app';}
  else alert('Para instalar no celular:\n\nAndroid: abra o menu do navegador e escolha “Instalar aplicativo” ou “Adicionar à tela inicial”.\niPhone/iPad: no Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”.\n\nA opção aparece quando o navegador oferece suporte à instalação.');
 });
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=4.97',{scope:'./',updateViaCache:'none'}).catch(e=>console.warn('PWA: não foi possível registrar o modo offline.',e)))}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=4.99',{scope:'./',updateViaCache:'none'}).catch(e=>console.warn('PWA: não foi possível registrar o modo offline.',e)))}
 renderAll();
 })();
 </script></body>
