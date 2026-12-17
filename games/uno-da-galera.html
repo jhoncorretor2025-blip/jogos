@@ -91,7 +91,7 @@ function endRound(winner){over=true;tone(660,.15,'triangle',.06);tone(880,.2,'tr
 function saveGame(){if(!over){store.set('unoGalera.state',{hands,deck,discard,curColor,current,dir,round,roundNumber:round});store.set('unoGalera.round',round)}}
 function newRound(restore){over=false;$('endModal').hidden=true;$('colorModal').hidden=true;
  if(restore){hands=restore.hands;deck=restore.deck;discard=restore.discard;curColor=restore.curColor;current=restore.current;dir=restore.dir;const rodadaSalva=Number(restore.roundNumber??restore.round);const rodadaPersistida=Number(store.get('unoGalera.round',rodadaSalva||1));round=Math.max(1,Number.isFinite(rodadaSalva)?Math.floor(rodadaSalva):1,Number.isFinite(rodadaPersistida)?Math.floor(rodadaPersistida):1)}
- else{deck=shuffle(buildDeck());hands=[[],[],[]];for(let i=0;i<7;i++)for(let p=0;p<3;p++)hands[p].push(deck.pop());do{discard=deck.pop()}while(discard.wild);curColor=discard.color;current=0;dir=1}
+ else{round=Math.max(1,Math.floor(Number(store.get('unoGalera.round',round))||1),Math.floor(Number(round)||1));deck=shuffle(buildDeck());hands=[[],[],[]];for(let i=0;i<7;i++)for(let p=0;p<3;p++)hands[p].push(deck.pop());do{discard=deck.pop()}while(discard.wild);curColor=discard.color;current=0;dir=1}
  $('round').textContent=round;logMsg(restore?'Partida restaurada. Continue!':'Nova rodada! Sua vez — jogue uma carta da mesma cor ou número.');render();saveGame();if(!over&&current!==0)scheduleAI()}
 $('newBtn').onclick=()=>{round++;newRound(null)};$('againBtn').onclick=()=>{round++;newRound(null)};
 $('drawBtn').onclick=playerDraw;$('deckPile').onclick=playerDraw;
