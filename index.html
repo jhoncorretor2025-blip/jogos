@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Jogos do Jhon">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Jogos do Jhon · v4.99</title>
+<title>Jogos do Jhon · v5.00</title>
 <meta property="og:title" content="Jogos do Jhon · Arcade">
 <meta property="og:description" content="Arcade de jogos web do Jhon com jogos para jogar no celular ou PC.">
 <meta property="og:type" content="website">
@@ -593,7 +593,7 @@ body{padding:14px 12px calc(104px + env(safe-area-inset-bottom))}.wrap{width:100
     <span class="hero-kicker">ARCADE PESSOAL</span>
     <h1>Jogos do Jhon</h1>
     <p class="sub">🎮 Seu cantinho de diversão: escolha um jogo e comece a jogar no celular ou no PC.</p>
-    <div class="version"><span class="dot"></span> Versão <b>v4.99</b> · atualizado em <b>17/12/2026</b></div>
+    <div class="version"><span class="dot"></span> Versão <b>v5.00</b> · atualizado em <b>17/12/2026</b></div>
     <div class="home-hero-actions">
       <a class="primary-cta" href="#catalogStart">🎮 Explorar jogos <span aria-hidden="true">↓</span></a>
       <span class="hero-count" id="heroGameCount">jogos no catálogo</span>
@@ -755,7 +755,7 @@ body{padding:14px 12px calc(104px + env(safe-area-inset-bottom))}.wrap{width:100
     </div>
 
     <div class="card" data-category="puzzle" data-href="games/caca-tesouro.html" style="--accent:#f59e0b;--glow:rgba(245,158,11,.20)">
-      <span class="tag new">v1.1</span>
+      <span class="tag new">v1.2</span>
       <span class="ico">🗺️</span>
       <p class="name">Caça ao Tesouro</p>
       <p class="desc">Siga as pistas de quente e frio e cave onde está o tesouro escondido.</p>
@@ -769,7 +769,7 @@ body{padding:14px 12px calc(104px + env(safe-area-inset-bottom))}.wrap{width:100
     </div>
 
     <div class="card" data-category="cards" data-href="games/uno-da-galera.html" style="--accent:#ef4444;--glow:rgba(239,68,68,.20)">
-      <span class="tag new">v1.1</span>
+      <span class="tag new">v1.2</span>
       <span class="ico">🃏</span>
       <p class="name">Uno da Galera</p>
       <p class="desc">Cartas coloridas contra Maria e Zé: +2, pular, inverter e coringa.</p>
@@ -988,7 +988,7 @@ body{padding:14px 12px calc(104px + env(safe-area-inset-bottom))}.wrap{width:100
     </div>
   </details>
   <div class="notes" id="notesSection" data-home-section="notes">
-    <h2>📝 Últimas novidades · v4.93</h2>
+    <h2>📝 Últimas novidades · v5.00</h2>
     <ul>
 <li><b>v4.37:</b> Batalha Naval v2.4 com lista de amigos local, apelidos no multiplayer, histórico de adversários e convites por link direto.</li>
 <li><b>v4.36:</b> Batalha Naval v2.3 com Copa Naval online: quartas, semifinal, final e troféu de campeão com bônus de 300 XP.</li>
@@ -1655,7 +1655,7 @@ function validateBackup(raw){
 }
 function exportBackup(){
  try{
-  const backup={format:BACKUP_FORMAT,schemaVersion:BACKUP_SCHEMA,appVersion:'v4.99',createdAt:new Date().toISOString(),payload:{family:JSON.parse(JSON.stringify(family)),viewMode,gameStorage:collectGameStorage()}};
+  const backup={format:BACKUP_FORMAT,schemaVersion:BACKUP_SCHEMA,appVersion:'v5.00',createdAt:new Date().toISOString(),payload:{family:JSON.parse(JSON.stringify(family)),viewMode,gameStorage:collectGameStorage()}};
   const content=JSON.stringify(backup,null,2),blob=new Blob([content],{type:'application/json'});
   if(blob.size>MAX_BACKUP_BYTES)throw new Error('O backup ultrapassa 2 MB.');
   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='jogos-do-jhon-backup-'+new Date().toISOString().slice(0,10)+'.json';
@@ -1815,7 +1815,7 @@ installBtn.addEventListener('click',async()=>{
  if(deferredInstall){deferredInstall.prompt();const choice=await deferredInstall.userChoice;deferredInstall=null;installBtn.textContent=choice.outcome==='accepted'?'✅ Instalação solicitada':'📲 Instalar app';}
  else alert('Para instalar no celular:\n\nAndroid: abra o menu do navegador e escolha “Instalar aplicativo” ou “Adicionar à tela inicial”.\niPhone/iPad: no Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”.\n\nA opção aparece quando o navegador oferece suporte à instalação.');
 });
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=4.99',{scope:'./',updateViaCache:'none'}).catch(e=>console.warn('PWA: não foi possível registrar o modo offline.',e)))}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=5.00',{scope:'./',updateViaCache:'none'}).catch(e=>console.warn('PWA: não foi possível registrar o modo offline.',e)))}
 renderAll();
 })();
 </script></body>
