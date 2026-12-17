@@ -1,3 +1,14 @@
+## V4.29 — Interface, símbolos e pausas revisados
+- Hub atualizado para v5.01: novidades mostram v4.29, v4.28 e v4.27; cards de Caça ao Tesouro e Uno sincronizados com v1.4; Palavras Cruzadas corrigido para 23 palavras; ícone de Acerte o Número fixado; descrições com reticências.
+- Tetris v2.6: durante a pausa, a janela de retomada é a única ação disponível.
+- Labirinto Fantasma v1.6 e Voo Desafiador v1.5: removidos botões de retomada duplicados; rótulos e comandos sem glifos problemáticos.
+- Uno da Galera v1.4: verso das cartas e sentido do jogo em texto; números da mão maiores.
+- Caça ao Tesouro v1.4: gelo e terra em texto, pausa com retorno ao Arcade e sem botão de retomada duplicado.
+- Sudoku v1.4: novo jogo identificado por texto e ajuda com quebra de linha segura.
+- Xadrez v1.3: link de volta ao Arcade e peças brancas com contraste reforçado.
+- Palavras Cruzadas v2.9: pistas sem setas emoji e teclado acessível no rodapé do celular.
+- Preservados os nomes das chaves e os dados de localStorage de todos os jogos.
+
 ## V4.28 — Correções mobile e salvamento de partidas
 - Caça ao Tesouro atualizado para v1.2: mapa passa a respeitar a largura disponível no celular, com células que encolhem sem estourar a tela; botão “Jogar de novo” responde ao toque; texto da dica usa escala responsiva.
 - Uno da Galera atualizado para v1.2: a rodada é salva imediatamente ao iniciar, além do salvamento periódico; ao restaurar, usa o número exato da rodada gravada.
